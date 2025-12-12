@@ -1,3 +1,16 @@
+enum AccountType {
+  CUSTOMER
+  WORKER
+  COMPANY
+  ADMIN
+}
+
+enum AccountStatus {
+  ACTIVE
+  LOCKED
+  DEACTIVATED
+}
+
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -5,4 +18,17 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+model User {
+  id            Int           @id @default(autoincrement())
+  phone         String        @unique
+  email         String        @unique
+  password      String
+  accountType   AccountType
+  accountStatus AccountStatus @default(ACTIVE)
+  isOnline      Boolean
+  lastSeen      DateTime
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
 }

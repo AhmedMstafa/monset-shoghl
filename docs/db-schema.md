@@ -5,6 +5,7 @@
 ### Fields
 
 - id (PK)
+- phone (unique)
 - email (unique)
 - password
 - accountType (customer | worker | company | admin)
@@ -39,7 +40,6 @@
 - country
 - city
 - district
-- phone
 - whatsapp
 - nationalId
 - socialLinks (JSON)
