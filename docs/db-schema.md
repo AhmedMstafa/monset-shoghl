@@ -40,7 +40,6 @@
 - country
 - city
 - district
-- whatsapp
 - nationalId
 - socialLinks (JSON)
 - completionRate
