@@ -6,12 +6,15 @@ import {
 } from '@/lib/services/worker.service';
 import { updateWorker } from '@/lib/services/worker.service';
 import { verifyToken } from '@/lib/services/auth.register.service';
+import {
+  createWorkerSchema,
+  updateWorkerSchema,
+} from '@/lib/validators/worker.validator';
 
 export async function POST(req: Request, context: { params: { id: string } }) {
   try {
     const { id } = await context.params;
     const userId = Number(id);
-    console.log(userId);
     if (isNaN(userId)) {
       return NextResponse.json(
         { success: false, message: 'Invalid user id' },
@@ -31,7 +34,7 @@ export async function POST(req: Request, context: { params: { id: string } }) {
       return NextResponse.json({ message: 'Invalid token' }, { status: 401 });
     }
 
-    const body = await req.json();
+    const body = createWorkerSchema.parse(await req.json());
 
     const worker = await createWorker(userId, {
       ...body,
@@ -112,7 +115,7 @@ export async function PUT(req: Request, context: { params: { id: string } }) {
       );
     }
 
-    const body = await req.json();
+    const body = updateWorkerSchema.parse(await req.json());
     const updated = await updateWorker(userId, body);
 
     return NextResponse.json({ success: true, data: updated });

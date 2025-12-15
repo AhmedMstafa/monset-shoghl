@@ -44,7 +44,7 @@ model WorkerProfile {
   userId         Int     @id @map("user_id")
   firstName      String
   lastName       String
-  gender         String?
+  gender         Gender
   nationality    String?
   country        String?
   city           String?
