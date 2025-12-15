@@ -21,14 +21,35 @@ datasource db {
 }
 
 model User {
-  id            Int           @id @default(autoincrement())
-  phone         String        @unique
-  email         String        @unique
-  password      String
-  accountType   AccountType
-  accountStatus AccountStatus @default(ACTIVE)
-  isOnline      Boolean
-  lastSeen      DateTime
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
+  id             Int            @id @default(autoincrement())
+  phone          String         @unique
+  email          String         @unique
+  password       String
+  accountType    AccountType
+  accountStatus  AccountStatus  @default(ACTIVE)
+  isOnline       Boolean
+  lastSeen       DateTime
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  workerProfiles WorkerProfile?
+}
+
+model WorkerProfile {
+  userId         Int     @id @map("user_id")
+  firstName      String
+  lastName       String
+  gender         String?
+  nationality    String?
+  country        String?
+  city           String?
+  jobTitle       String?
+  bio            String?
+  location       String?
+  completedJobs  Int     @default(0)
+  totalClients   Int     @default(0)
+  ratingQuality  Float   @default(0)
+  ratingPrice    Float   @default(0)
+  ratingDelivery Float   @default(0)
+
+  user User @relation(fields: [userId], references: [id])
 }
