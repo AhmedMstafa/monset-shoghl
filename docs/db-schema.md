@@ -52,6 +52,12 @@
 ### Fields
 
 - userId (PK, FK → Users.id)
+- firstName
+- lastName
+- gender
+- nationality
+- country
+- city
 - jobTitle
 - bio
 - location
