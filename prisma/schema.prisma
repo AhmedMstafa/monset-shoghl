@@ -1,8 +1,12 @@
 enum AccountType {
   CUSTOMER
   WORKER
-  COMPANY
   ADMIN
+}
+
+enum UserEntityType {
+  INDIVIDUAL
+  COMPANY
 }
 
 enum AccountStatus {
@@ -32,12 +36,14 @@ model User {
   password         String
   accountType      AccountType
   accountStatus    AccountStatus    @default(ACTIVE)
+  entityType       UserEntityType
   isOnline         Boolean
   lastSeen         DateTime
   createdAt        DateTime         @default(now())
   updatedAt        DateTime         @updatedAt
   workerProfiles   WorkerProfile?
   customerProfiles CustomerProfile?
+  companyDetails   CompanyDetails?
 }
 
 model WorkerProfile {
@@ -68,11 +74,26 @@ model CustomerProfile {
   nationality    String?
   country        String?
   city           String?
-  district       String?
   nationalId     String?
   socialLinks    Json?
   completionRate Float    @default(0)
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
   user           User     @relation(fields: [userId], references: [id])
+}
+
+model CompanyDetails {
+  userId                 Int      @id @map("user_id")
+  companyName            String
+  shortDescription       String?
+  about                  String?
+  commercialRecordNumber String?
+  nationality            String?
+  country                String?
+  city                   String?
+  district               String?
+  logo                   String?
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+  user                   User     @relation(fields: [userId], references: [id])
 }

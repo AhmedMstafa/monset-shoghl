@@ -39,7 +39,6 @@
 - nationality
 - country
 - city
-- district
 - nationalId
 - socialLinks (JSON)
 - completionRate
@@ -88,6 +87,9 @@
 - about
 - commercialRecordNumber
 - nationality
+- country
+- city
+- district
 - logo
 
 ---
