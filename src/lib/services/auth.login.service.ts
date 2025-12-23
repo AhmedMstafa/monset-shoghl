@@ -33,3 +33,7 @@ export async function loginUser({
 
   return { user, token };
 }
+
+export async function comparePasswords(plain: string, hashed: string) {
+  return compare(plain, hashed);
+}

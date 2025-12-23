@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server';
-import { getUserById } from '@/lib/services/user.service';
+import { findUserById } from '@/lib/services/user.service';
 import { verifyToken } from '@/lib/services/auth.register.service';
 
 export async function GET(req: Request, context: { params: { id: string } }) {
   try {
     const { id } = await context.params;
     const userId = Number(id);
+    
     if (isNaN(userId)) {
       return NextResponse.json(
         { success: false, error: 'Invalid user ID' },
@@ -31,7 +32,7 @@ export async function GET(req: Request, context: { params: { id: string } }) {
       );
     }
 
-    const user = await getUserById(userId);
+    const user = await findUserById(userId);
 
     if (!user) {
       return NextResponse.json(

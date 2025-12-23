@@ -14,6 +14,12 @@ export async function POST(req: Request) {
 
     const user = await isUserExist(phone, email);
 
+    if (!user) {
+      return NextResponse.json(
+        { success: false, error: 'User not found' },
+        { status: 404 }
+      );
+    }
     return NextResponse.json({
       success: true,
       exists: !!user,
