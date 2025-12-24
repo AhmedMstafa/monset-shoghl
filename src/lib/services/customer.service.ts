@@ -19,8 +19,10 @@ export async function createCustomer(
       user: {
         select: {
           id: true,
-          email: true,
-          phone: true,
+          entityType: true,
+          isOnline: true,
+          lastSeen: true,
+          createdAt: true,
           accountType: true,
         },
       },
@@ -40,8 +42,7 @@ export async function findCustomerById(userId: number) {
       user: {
         select: {
           id: true,
-          email: true,
-          phone: true,
+          entityType: true,
           isOnline: true,
           lastSeen: true,
           createdAt: true,
@@ -63,8 +64,9 @@ export async function getAllActiveCustomers() {
       user: {
         select: {
           id: true,
-          email: true,
-          phone: true,
+          entityType: true,
+          isOnline: true,
+          lastSeen: true,
           createdAt: true,
         },
       },
@@ -88,6 +90,7 @@ export async function softDeleteCustomer(userId: number) {
     data: {
       accountStatus: 'DEACTIVATED',
       isOnline: false,
+      lastSeen: new Date(),
     },
   });
 }
