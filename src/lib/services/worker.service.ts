@@ -1,8 +1,8 @@
-import { Prisma, prisma } from '../prisma';
+import { client, prisma } from '../prisma';
 
 export async function createWorker(
   userId: number,
-  data: Prisma.WorkerProfileCreateInput
+  data: client.Prisma.WorkerProfileCreateInput
 ) {
   const user = await prisma.user.findUnique({
     where: { id: userId },
@@ -19,7 +19,7 @@ export async function createWorker(
       user: {
         select: {
           id: true,
-          accountType: true,
+          entityType: true,
           isOnline: true,
           lastSeen: true,
           createdAt: true,
@@ -36,7 +36,7 @@ export async function findWorkerById(userId: number) {
       user: {
         select: {
           id: true,
-          accountType: true,
+          entityType: true,
           isOnline: true,
           lastSeen: true,
           createdAt: true,
@@ -57,7 +57,7 @@ export async function getAllActiveWorkers() {
       user: {
         select: {
           id: true,
-          accountType: true,
+          entityType: true,
           isOnline: true,
           lastSeen: true,
           createdAt: true,
@@ -69,7 +69,7 @@ export async function getAllActiveWorkers() {
 
 export async function updateWorker(
   userId: number,
-  data: Prisma.WorkerProfileUpdateInput
+  data: client.Prisma.WorkerProfileUpdateInput
 ) {
   return prisma.workerProfile.update({
     where: { userId },
@@ -78,7 +78,7 @@ export async function updateWorker(
       user: {
         select: {
           id: true,
-          accountType: true,
+          entityType: true,
           isOnline: true,
           lastSeen: true,
           createdAt: true,
