@@ -1,8 +1,8 @@
-import { prisma, type Prisma } from '../prisma';
+import { prisma, client } from '../prisma';
 
 export async function createCustomer(
   userId: number,
-  data: Prisma.CustomerProfileCreateInput
+  data: client.Prisma.CustomerProfileCreateInput
 ) {
   const user = await prisma.user.findUnique({
     where: { id: userId },
@@ -23,7 +23,6 @@ export async function createCustomer(
           isOnline: true,
           lastSeen: true,
           createdAt: true,
-          accountType: true,
         },
       },
     },
@@ -76,7 +75,7 @@ export async function getAllActiveCustomers() {
 
 export async function updateCustomer(
   userId: number,
-  data: Prisma.CustomerProfileUpdateInput
+  data: client.Prisma.CustomerProfileUpdateInput
 ) {
   return prisma.customerProfile.update({
     where: { userId },
