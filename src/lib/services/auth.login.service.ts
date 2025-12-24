@@ -1,4 +1,4 @@
-import { prisma, type Prisma } from '../prisma';
+import { prisma, client } from '../prisma';
 import { compare } from 'bcryptjs';
 import { generateToken } from './auth.register.service';
 
@@ -13,7 +13,7 @@ export async function loginUser({
 }) {
   if (!email && !phone) throw new Error('Email or phone is required');
 
-  const conditions: Prisma.UserWhereInput[] = [];
+  const conditions: client.Prisma.UserWhereInput[] = [];
 
   if (email) conditions.push({ email });
   if (phone) conditions.push({ phone });
@@ -25,6 +25,8 @@ export async function loginUser({
   });
 
   if (!user) throw new Error('User not found');
+
+  if (!password) throw new Error('Password is required');
 
   const passwordValid = await compare(password, user.password);
   if (!passwordValid) throw new Error('Invalid password');

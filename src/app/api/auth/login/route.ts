@@ -1,24 +1,20 @@
 import { NextResponse } from 'next/server';
-import {
-  getUserByEmail,
-  comparePasswords,
-  updateUserOnlineStatus,
-} from '@/lib/services/user.service';
-import { generateToken } from '@/lib/services/auth.register.service';
+import { updateUserOnlineStatus } from '@/lib/services/user.service';
+import { loginUser } from '@/lib/services/auth.login.service';
 
 export async function POST(req: Request) {
   try {
-    const { email, password } = await req.json();
+    const { email, phone, password } = await req.json();
 
-    if (!email || !password) {
+    if ((!email || !phone || !password) && !password) {
       return NextResponse.json(
-        { success: false, error: 'Email and password are required' },
+        { success: false, error: 'invalid credentials' },
         { status: 400 }
       );
     }
 
-    // جلب المستخدم من قاعدة البيانات
-    const user = await getUserByEmail(email);
+    const { user, token } = await loginUser({ email, phone, password });
+
     if (!user) {
       return NextResponse.json(
         { success: false, error: 'Invalid credentials' },
@@ -26,22 +22,8 @@ export async function POST(req: Request) {
       );
     }
 
-    // تحقق من كلمة السر
-    const isPasswordValid = await comparePasswords(password, user.password);
-    if (!isPasswordValid) {
-      return NextResponse.json(
-        { success: false, error: 'Invalid credentials' },
-        { status: 401 }
-      );
-    }
-
-    // حدث حالة الـ online و lastSeen
     await updateUserOnlineStatus(user.id, true);
 
-    // توليد JWT
-    const token = generateToken(user.id, user.accountType);
-
-    // إرجاع التوكن مع بيانات المستخدم
     return NextResponse.json({ success: true, token, user });
   } catch (error: unknown) {
     if (error instanceof Error) {

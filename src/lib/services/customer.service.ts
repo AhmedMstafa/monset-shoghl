@@ -1,8 +1,8 @@
-import { prisma, type Prisma } from '../prisma';
+import { prisma, client } from '../prisma';
 
 export async function createCustomer(
   userId: number,
-  data: Prisma.CustomerProfileCreateInput
+  data: client.Prisma.CustomerProfileCreateInput
 ) {
   const user = await prisma.user.findUnique({
     where: { id: userId },
@@ -19,9 +19,10 @@ export async function createCustomer(
       user: {
         select: {
           id: true,
-          email: true,
-          phone: true,
-          accountType: true,
+          entityType: true,
+          isOnline: true,
+          lastSeen: true,
+          createdAt: true,
         },
       },
     },
@@ -40,8 +41,7 @@ export async function findCustomerById(userId: number) {
       user: {
         select: {
           id: true,
-          email: true,
-          phone: true,
+          entityType: true,
           isOnline: true,
           lastSeen: true,
           createdAt: true,
@@ -63,8 +63,9 @@ export async function getAllActiveCustomers() {
       user: {
         select: {
           id: true,
-          email: true,
-          phone: true,
+          entityType: true,
+          isOnline: true,
+          lastSeen: true,
           createdAt: true,
         },
       },
@@ -74,7 +75,7 @@ export async function getAllActiveCustomers() {
 
 export async function updateCustomer(
   userId: number,
-  data: Prisma.CustomerProfileUpdateInput
+  data: client.Prisma.CustomerProfileUpdateInput
 ) {
   return prisma.customerProfile.update({
     where: { userId },
@@ -88,6 +89,7 @@ export async function softDeleteCustomer(userId: number) {
     data: {
       accountStatus: 'DEACTIVATED',
       isOnline: false,
+      lastSeen: new Date(),
     },
   });
 }

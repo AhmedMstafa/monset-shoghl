@@ -15,7 +15,6 @@ export async function GET(req: Request) {
     }
     const companies = await getAllActiveCompanies();
 
-    console.log('Companies:', companies);
     if (companies.length === 0) {
       return NextResponse.json(
         { success: false, error: 'No companies found' },

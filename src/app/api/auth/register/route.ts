@@ -15,7 +15,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const exists = await isUserExist(data.email, data.phone);
+    const exists = await isUserExist(data.phone, data.email);
     if (exists) {
       return NextResponse.json(
         { success: false, error: 'User already exists' },
