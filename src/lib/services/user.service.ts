@@ -14,10 +14,6 @@ export async function isUserExist(phone?: string, email?: string) {
   });
 }
 
-export async function getUserByEmail(email: string) {
-  return prisma.user.findUnique({ where: { email } });
-}
-
 export async function updateUserOnlineStatus(
   userId: number,
   isOnline: boolean
