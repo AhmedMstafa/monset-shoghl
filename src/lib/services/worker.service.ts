@@ -19,8 +19,10 @@ export async function createWorker(
       user: {
         select: {
           id: true,
-          email: true,
           accountType: true,
+          isOnline: true,
+          lastSeen: true,
+          createdAt: true,
         },
       },
     },
@@ -34,8 +36,6 @@ export async function findWorkerById(userId: number) {
       user: {
         select: {
           id: true,
-          email: true,
-          phone: true,
           accountType: true,
           isOnline: true,
           lastSeen: true,
@@ -57,8 +57,7 @@ export async function getAllActiveWorkers() {
       user: {
         select: {
           id: true,
-          email: true,
-          phone: true,
+          accountType: true,
           isOnline: true,
           lastSeen: true,
           createdAt: true,
@@ -75,6 +74,17 @@ export async function updateWorker(
   return prisma.workerProfile.update({
     where: { userId },
     data,
+    include: {
+      user: {
+        select: {
+          id: true,
+          accountType: true,
+          isOnline: true,
+          lastSeen: true,
+          createdAt: true,
+        },
+      },
+    },
   });
 }
 
@@ -84,6 +94,7 @@ export async function softDeleteWorker(userId: number) {
     data: {
       accountStatus: 'DEACTIVATED',
       isOnline: false,
+      lastSeen: new Date(),
     },
   });
 }
