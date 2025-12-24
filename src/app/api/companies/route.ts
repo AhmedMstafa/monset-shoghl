@@ -143,7 +143,7 @@ export async function DELETE(req: Request) {
     }
 
     return NextResponse.json(
-      { success: true, message: company },
+      { success: true, message: 'Company account deactivated' },
       { status: 201 }
     );
   } catch (error: unknown) {

@@ -1,10 +1,9 @@
-import { Prisma, prisma } from '../prisma';
+import { client, prisma } from '../prisma';
 
 export async function createCompany(
   userId: number,
-  data: Prisma.CompanyDetailsCreateInput
+  data: client.Prisma.CompanyDetailsCreateInput
 ) {
-  //
   const user = await prisma.user.findUnique({
     where: { id: userId },
     select: { entityType: true },
@@ -20,7 +19,10 @@ export async function createCompany(
       user: {
         select: {
           id: true,
-          email: true,
+          accountType: true,
+          isOnline: true,
+          lastSeen: true,
+          createdAt: true,
         },
       },
     },
@@ -37,7 +39,10 @@ export async function findCompanyById(userId: number) {
       user: {
         select: {
           id: true,
-          email: true,
+          accountType: true,
+          isOnline: true,
+          lastSeen: true,
+          createdAt: true,
         },
       },
     },
@@ -55,7 +60,10 @@ export async function getAllActiveCompanies() {
       user: {
         select: {
           id: true,
-          email: true,
+          accountType: true,
+          isOnline: true,
+          lastSeen: true,
+          createdAt: true,
         },
       },
     },
@@ -64,14 +72,18 @@ export async function getAllActiveCompanies() {
 
 export async function updateCompanyDetails(
   userId: number,
-  data: Prisma.CompanyDetailsUpdateInput
+  data: client.Prisma.CompanyDetailsUpdateInput
 ) {
-  return prisma.companyDetails.update({ where: { userId }, data: data });
+  return prisma.companyDetails.update({ where: { userId }, data: data, });
 }
 
 export async function softDeleteCompany(userId: number) {
   return prisma.user.update({
     where: { id: userId },
-    data: { accountStatus: 'DEACTIVATED', isOnline: false },
+    data: {
+      accountStatus: 'DEACTIVATED',
+      isOnline: false,
+      lastSeen: new Date(),
+    },
   });
 }
