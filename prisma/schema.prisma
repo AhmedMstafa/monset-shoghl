@@ -20,6 +20,13 @@ enum Gender {
   FEMALE
 }
 
+enum OrderStatus {
+  OPEN
+  IN_PROGRESS
+  CLOSED
+  CANCELLED
+}
+
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -80,6 +87,7 @@ model CustomerProfile {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
   user           User     @relation(fields: [userId], references: [id])
+  orders         Order[]
 }
 
 model CompanyDetails {
@@ -96,4 +104,47 @@ model CompanyDetails {
   createdAt              DateTime @default(now())
   updatedAt              DateTime @updatedAt
   user                   User     @relation(fields: [userId], references: [id])
+}
+
+model Order {
+  id                 Int                  @id @default(autoincrement())
+  title              String
+  description        String
+  budget             Float
+  expectedDuration   String
+  status             OrderStatus          @default(OPEN)
+  customerId         Int
+  acceptedProposalId Int?
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  requiredSkills     OrderRequiredSkill[]
+  attachments        OrderAttachment[]
+  customer           CustomerProfile      @relation(fields: [customerId], references: [userId])
+  // proposals      Proposal[]
+  // acceptedProposal   Proposal? @relation(fields: [acceptedProposalId], references: [id])
+}
+
+model OrderRequiredSkill {
+  id      Int   @id @default(autoincrement())
+  orderId Int
+  skillId Int
+  order   Order @relation(fields: [orderId], references: [id])
+  skill   Skill @relation(fields: [skillId], references: [id])
+
+  @@unique([orderId, skillId])
+}
+
+model OrderAttachment {
+  id      Int    @id @default(autoincrement())
+  orderId Int
+  fileUrl String
+  order   Order  @relation(fields: [orderId], references: [id])
+}
+
+model Skill {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  createdAt DateTime @default(now())
+
+  orders OrderRequiredSkill[]
 }
