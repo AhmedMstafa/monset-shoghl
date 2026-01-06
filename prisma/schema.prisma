@@ -27,6 +27,13 @@ enum OrderStatus {
   CANCELLED
 }
 
+enum ProposalStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  CANCELLED
+}
+
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -70,7 +77,8 @@ model WorkerProfile {
   ratingPrice    Float   @default(0)
   ratingDelivery Float   @default(0)
 
-  user User @relation(fields: [userId], references: [id])
+  user      User       @relation(fields: [userId], references: [id])
+  proposals Proposal[]
 }
 
 model CustomerProfile {
@@ -107,21 +115,22 @@ model CompanyDetails {
 }
 
 model Order {
-  id                 Int                  @id @default(autoincrement())
+  id                 Int         @id @default(autoincrement())
   title              String
   description        String
   budget             Float
   expectedDuration   String
-  status             OrderStatus          @default(OPEN)
+  status             OrderStatus @default(OPEN)
   customerId         Int
-  acceptedProposalId Int?
-  createdAt          DateTime             @default(now())
-  updatedAt          DateTime             @updatedAt
-  requiredSkills     OrderRequiredSkill[]
-  attachments        OrderAttachment[]
-  customer           CustomerProfile      @relation(fields: [customerId], references: [userId])
-  // proposals      Proposal[]
-  // acceptedProposal   Proposal? @relation(fields: [acceptedProposalId], references: [id])
+  acceptedProposalId Int?        @unique
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+
+  customer         CustomerProfile      @relation(fields: [customerId], references: [userId], onDelete: Cascade)
+  proposals        Proposal[]           @relation("OrderProposals")
+  acceptedProposal Proposal?            @relation("AcceptedProposal", fields: [acceptedProposalId], references: [id], onDelete: SetNull)
+  requiredSkills   OrderRequiredSkill[]
+  attachments      OrderAttachment[]
 }
 
 model OrderRequiredSkill {
@@ -147,4 +156,23 @@ model Skill {
   createdAt DateTime @default(now())
 
   orders OrderRequiredSkill[]
+}
+
+model Proposal {
+  id          Int            @id @default(autoincrement())
+  orderId     Int
+  workerId    Int
+  price       Float
+  duration    String
+  description String
+  status      ProposalStatus @default(PENDING)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  order  Order         @relation("OrderProposals", fields: [orderId], references: [id], onDelete: Cascade)
+  worker WorkerProfile @relation(fields: [workerId], references: [userId], onDelete: Cascade)
+
+  acceptedInOrder Order? @relation("AcceptedProposal")
+
+  @@unique([orderId, workerId])
 }
