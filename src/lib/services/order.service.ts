@@ -116,10 +116,11 @@ export async function closeOrder(orderId: number, customerId: number) {
 
   if (!order) throw new Error('Order not found');
   if (order.customerId !== customerId) throw new Error('Forbidden');
-  if (order.status !== 'OPEN') throw new Error('Order cannot be closed');
-
+  if (order.status !== 'IN_PROGRESS') {
+    throw new Error('Order must be in progress to be closed');
+  }
   return prisma.order.update({
     where: { id: orderId },
-    data: { status: 'CANCELLED' },
+    data: { status: 'CLOSED' },
   });
 }

@@ -92,11 +92,10 @@ export async function PUT(req: Request) {
     const userId = Number(payload.userId);
     const body = updateOrderSchema.parse(await req.json());
     const { orderId, skills, ...updateData } = body;
-const order = await updateOrder(orderId, userId, {
-  ...updateData,
-  skills,
-});
-
+    const order = await updateOrder(orderId, userId, {
+      ...updateData,
+      skills,
+    });
 
     return NextResponse.json(order, { status: 201 });
   } catch (error: unknown) {
@@ -126,7 +125,6 @@ export async function DELETE(req: Request) {
     const userId = Number(payload.userId);
     const body = deleteOrderSchema.parse(await req.json());
     const orderById = Number(body.orderId);
-    console.log(orderById, userId);
     const order = await closeOrder(orderById, userId);
 
     return NextResponse.json(order, { status: 201 });
