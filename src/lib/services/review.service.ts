@@ -1,0 +1,70 @@
+import { prisma } from '../prisma';
+import { CreateReviewInput } from '@/lib/validators/review.validator';
+
+export async function createReview(
+  orderId: number,
+  customerId: number,
+  data: CreateReviewInput
+) {
+  const order = await prisma.order.findUnique({
+    where: { id: orderId },
+    include: {
+      acceptedProposal: { include: { worker: true } },
+      review: true,
+    },
+  });
+
+  if (!order) {
+    throw new Error('Order not found');
+  }
+  if (order.customerId !== customerId) {
+    throw new Error('Only the customer can review this order');
+  }
+  if (order.status !== 'CLOSED') {
+    throw new Error('Order must be closed to leave a review');
+  }
+  if (order.review) {
+    throw new Error('A review already exists for this order');
+  }
+  if (!order.acceptedProposal) {
+    throw new Error('No accepted proposal for this order');
+  }
+
+  return prisma.review.create({
+    data: {
+      orderId,
+      customerId,
+      workerId: order.acceptedProposal.workerId,
+      rating: data.rating,
+      comment: data.comment,
+    },
+  });
+}
+
+export async function getReviewsForWorker(workerId: number) {
+  const reviews = await prisma.review.findMany({
+    where: { workerId },
+    include: {
+      customer: { select: { firstName: true, lastName: true } },
+      order: { select: { title: true } },
+    },
+    orderBy: { createdAt: 'desc' },
+  });
+
+  const averageRating =
+    reviews.length > 0
+      ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
+      : 0;
+
+  return { reviews, averageRating };
+}
+
+export async function getReviewForOrder(orderId: number) {
+  return prisma.review.findUnique({
+    where: { orderId },
+    include: {
+      customer: { select: { firstName: true, lastName: true } },
+      worker: { select: { firstName: true, lastName: true } },
+    },
+  });
+}
