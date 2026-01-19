@@ -39,6 +39,17 @@ enum ReviewType {
   WORKER_TO_CUSTOMER
 }
 
+enum VerificationType {
+  EMAIL
+  FREELANCE_DOCUMENT
+}
+
+enum VerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -82,9 +93,93 @@ model WorkerProfile {
   ratingPrice    Float   @default(0)
   ratingDelivery Float   @default(0)
 
-  user      User       @relation(fields: [userId], references: [id])
-  proposals Proposal[]
-  reviews   Review[]   @relation("WorkerReviews")
+  user                 User                  @relation(fields: [userId], references: [id])
+  proposals            Proposal[]
+  reviews              Review[]              @relation("WorkerReviews")
+  workerProfileDetails WorkerProfileDetail[]
+}
+
+model WorkerProfileDetail {
+  id                      Int    @id @default(autoincrement())
+  workerId                Int
+  skillId                 Int?
+  skillProficiency        Float?
+  specializationId        Int?
+  languageId              Int?
+  languageProficiency     Float?
+  tagId                   Int?
+  portfolioId             Int?
+  verificationId          Int?
+  workerExternalProfileId Int?
+
+  worker WorkerProfile @relation(fields: [workerId], references: [userId])
+
+  skill                  Skill?                 @relation(fields: [skillId], references: [id])
+  specialization         Specialization?        @relation(fields: [specializationId], references: [id])
+  language               Language?              @relation(fields: [languageId], references: [id])
+  tag                    Tag?                   @relation(fields: [tagId], references: [id])
+  portfolio              PortfolioImage?        @relation(fields: [portfolioId], references: [id])
+  verification           Verification?          @relation(fields: [verificationId], references: [id])
+  workerExternalProfiles WorkerExternalProfile? @relation(fields: [workerExternalProfileId], references: [id])
+}
+
+model SubSkill {
+  id      Int    @id @default(autoincrement())
+  name    String
+  skillId Int
+  skill   Skill  @relation(fields: [skillId], references: [id])
+}
+
+model Specialization {
+  id                   Int                   @id @default(autoincrement())
+  name                 String                @unique
+  workerProfileDetails WorkerProfileDetail[]
+}
+
+model Language {
+  id                   Int                   @id @default(autoincrement())
+  name                 String                @unique
+  workerProfileDetails WorkerProfileDetail[]
+}
+
+model Tag {
+  id                   Int                   @id @default(autoincrement())
+  name                 String                @unique
+  imageUrl             String?
+  workerProfileDetails WorkerProfileDetail[]
+}
+
+model PortfolioImage {
+  id                   Int                   @id @default(autoincrement())
+  url                  String
+  title                String?
+  detail               String?
+  workerProfileDetails WorkerProfileDetail[]
+}
+
+model Verification {
+  id                   Int                   @id @default(autoincrement())
+  type                 VerificationType
+  documentNumber       String?
+  documentUrl          String?
+  email                String?
+  status               VerificationStatus    @default(PENDING)
+  reviewedAt           DateTime?
+  workerProfileDetails WorkerProfileDetail[]
+}
+
+model WorkerExternalProfile {
+  id                    Int      @id @default(autoincrement())
+  workerProfileDetailId Int?
+  platform              String
+  profileUrl            String
+  logoUrl               String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  workerProfileDetail WorkerProfileDetail[]
+
+  @@unique([workerProfileDetailId, platform, profileUrl])
 }
 
 model CustomerProfile {
@@ -159,11 +254,12 @@ model OrderAttachment {
 }
 
 model Skill {
-  id        Int      @id @default(autoincrement())
-  name      String   @unique
-  createdAt DateTime @default(now())
-
-  orders OrderRequiredSkill[]
+  id                   Int                   @id @default(autoincrement())
+  name                 String                @unique
+  createdAt            DateTime              @default(now())
+  subSkills            SubSkill[]
+  orders               OrderRequiredSkill[]
+  workerProfileDetails WorkerProfileDetail[]
 }
 
 model Proposal {
