@@ -1,0 +1,44 @@
+import Stripe from 'stripe';
+import { handleCheckoutCompleted } from '@/lib/services/payment.service';
+import { headers } from 'next/headers';
+
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
+  apiVersion: '2025-12-15.clover',
+});
+
+export async function POST(request: Request) {
+  const payload = await request.text();
+  const headerList = await headers();
+  const sig = headerList.get('stripe-signature');
+
+  if (!sig || !process.env.STRIPE_WEBHOOK_SECRET) {
+    console.error('[WEBHOOK] Missing signature or secret');
+    return new Response('Webhook Secret or Signature missing', { status: 400 });
+  }
+
+  let event: Stripe.Event;
+
+  try {
+    event = stripe.webhooks.constructEvent(
+      payload,
+      sig,
+      process.env.STRIPE_WEBHOOK_SECRET,
+    );
+  } catch (error: unknown) {
+    console.error('[WEBHOOK] Signature verification failed:', error);
+    return new Response('Signature verification failed', { status: 400 });
+  }
+
+  if (event.type === 'checkout.session.completed') {
+    try {
+      await handleCheckoutCompleted(event);
+    } catch (error) {
+      console.error('[WEBHOOK] Handler failed:', error);
+      return new Response('Handler failed', { status: 500 });
+    }
+  }
+
+  return new Response('Success', { status: 200 });
+}
+// stripe listen --forward-to http://localhost:3000/api/stripe/webhook
+// stripe trigger checkout.session.completed

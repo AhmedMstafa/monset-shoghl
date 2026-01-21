@@ -50,6 +50,15 @@ enum VerificationStatus {
   REJECTED
 }
 
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  REFUNDED
+  DISPUTED
+  TRANSFERRED_TO_WORKER
+}
+
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -222,6 +231,7 @@ model Order {
   description        String
   budget             Float
   expectedDuration   String
+  paymentId          String?     @unique // ربط مع Payment.id (uuid)
   status             OrderStatus @default(OPEN)
   customerId         Int
   acceptedProposalId Int?        @unique
@@ -234,6 +244,7 @@ model Order {
   requiredSkills   OrderRequiredSkill[]
   attachments      OrderAttachment[]
   review           Review?
+  payments         Payment?
 }
 
 model OrderRequiredSkill {
@@ -295,4 +306,22 @@ model Review {
   order    Order           @relation(fields: [orderId], references: [id])
   customer CustomerProfile @relation("CustomerReviews", fields: [customerId], references: [userId])
   worker   WorkerProfile   @relation("WorkerReviews", fields: [workerId], references: [userId])
+}
+
+model Payment {
+  id                      String        @id @default(uuid())
+  orderId                 Int           @unique
+  stripeCheckoutSessionId String?       @unique
+  stripePaymentIntentId   String?
+  amount                  Float
+  platformFee             Float?
+  workerAmount            Float?
+  currency                String        @default("usd")
+  status                  PaymentStatus @default(PENDING)
+  createdAt               DateTime      @default(now())
+  updatedAt               DateTime      @updatedAt
+  paidAt                  DateTime?
+  transferredAt           DateTime?
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
 }
