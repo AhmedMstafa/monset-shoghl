@@ -59,6 +59,12 @@ enum PaymentStatus {
   TRANSFERRED_TO_WORKER
 }
 
+enum AttachmentType {
+  IMAGE
+  VIDEO
+  FILE
+}
+
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -106,6 +112,8 @@ model WorkerProfile {
   proposals            Proposal[]
   reviews              Review[]              @relation("WorkerReviews")
   workerProfileDetails WorkerProfileDetail[]
+
+  ads Ad[]
 }
 
 model WorkerProfileDetail {
@@ -324,4 +332,29 @@ model Payment {
   transferredAt           DateTime?
 
   order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model Ad {
+  id          Int           @id @default(autoincrement())
+  workerId    Int
+  title       String
+  description String
+  price       Float?
+  isActive    Boolean       @default(true)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+  worker      WorkerProfile @relation(fields: [workerId], references: [userId])
+  attachments Attachment[]
+}
+
+model Attachment {
+  id        Int            @id @default(autoincrement())
+  adId      Int
+  type      AttachmentType
+  url       String
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  deletedAt DateTime?
+  ad        Ad             @relation(fields: [adId], references: [id], onDelete: Cascade)
 }
