@@ -65,6 +65,20 @@ enum AttachmentType {
   FILE
 }
 
+enum NotificationType {
+  ORDER_CREATED
+  PROPOSAL_SUBMITTED
+  PROPOSAL_ACCEPTED
+  PROPOSAL_REJECTED
+  PAYMENT_SUCCEEDED
+  PAYMENT_FAILED
+  MESSAGE_RECEIVED
+  REVIEW_RECEIVED
+  AD_APPROVED
+  AD_REJECTED
+  SYSTEM_ANNOUNCEMENT
+}
+
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -89,6 +103,8 @@ model User {
   workerProfiles   WorkerProfile?
   customerProfiles CustomerProfile?
   companyDetails   CompanyDetails?
+
+  notifications Notification[]
 }
 
 model WorkerProfile {
@@ -357,4 +373,19 @@ model Attachment {
   updatedAt DateTime       @updatedAt
   deletedAt DateTime?
   ad        Ad             @relation(fields: [adId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    Int
+  type      NotificationType
+  title     String
+  message   String
+  data      Json?
+  isRead    Boolean          @default(false)
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+  deletedAt DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }

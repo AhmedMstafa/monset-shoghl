@@ -60,6 +60,7 @@ export async function createPaymentAndCheckoutSession({
     cancel_url: `${process.env.NEXT_PUBLIC_APP_URL}/orders/${orderId}?payment=cancel`,
     metadata: {
       orderId: orderId.toString(),
+      customerId: order.customerId.toString(),
       paymentId: payment.id,
     },
   });
@@ -98,7 +99,7 @@ export async function handleCheckoutCompleted(event: Stripe.Event) {
 
     await tx.order.update({
       where: { id: orderId },
-      data: { status: 'IN_PROGRESS' },
+      data: { status: 'CLOSED' },
     });
   });
 }

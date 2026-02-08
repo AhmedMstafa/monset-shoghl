@@ -1,4 +1,5 @@
-import { prisma } from '@/lib/prisma';
+import { prisma, client } from '@/lib/prisma';
+import { NotificationService } from './notification.service';
 
 type CreateOrderInput = {
   title: string;
@@ -21,7 +22,7 @@ export async function createOrder(customerId: number, data: CreateOrderInput) {
   //   data: [{ name: 'Design' }, { name: 'Programming' }, { name: 'Marketing' }],
   // });
 
-  return prisma.order.create({
+  const order = await prisma.order.create({
     data: {
       title: data.title,
       description: data.description,
@@ -41,6 +42,16 @@ export async function createOrder(customerId: number, data: CreateOrderInput) {
       customer: true,
     },
   });
+
+  await NotificationService.create({
+    userId: customerId,
+    type: client.NotificationType.ORDER_CREATED,
+    title: 'تم إنشاء أوردر جديد',
+    message: `تم إنشاء أوردرك "${order.title}" بنجاح، انتظر العروض`,
+    data: { orderId: order.id },
+  });
+
+  return order;
 }
 
 export async function findOrderById(orderId: number) {
@@ -80,7 +91,7 @@ export async function findAllOrders() {
 export async function updateOrder(
   orderId: number,
   customerId: number,
-  data: UpdateOrderInput
+  data: UpdateOrderInput,
 ) {
   const order = await prisma.order.findUnique({
     where: { id: orderId },

@@ -1,16 +1,18 @@
-import { prisma } from '../prisma';
+import { client, prisma } from '../prisma';
 import { CreateReviewInput } from '@/lib/validators/review.validator';
+import { NotificationService } from './notification.service';
 
 export async function createReview(
   orderId: number,
   customerId: number,
-  data: CreateReviewInput
+  data: CreateReviewInput,
 ) {
   const order = await prisma.order.findUnique({
     where: { id: orderId },
     include: {
       acceptedProposal: { include: { worker: true } },
       review: true,
+      customer: true,
     },
   });
 
@@ -30,7 +32,7 @@ export async function createReview(
     throw new Error('No accepted proposal for this order');
   }
 
-  return prisma.review.create({
+  const review = await prisma.review.create({
     data: {
       orderId,
       customerId,
@@ -39,6 +41,16 @@ export async function createReview(
       comment: data.comment,
     },
   });
+
+  await NotificationService.create({
+    userId: review.workerId,
+    type: client.NotificationType.REVIEW_RECEIVED,
+    title: 'تقييم جديد',
+    message: `حصلت على تقييم ${review.rating} نجوم من ${order.customer.firstName} ${order.customer.lastName} على الأوردر "${order.title}"`,
+    data: { reviewId: review.id, orderId: review.orderId },
+  });
+
+  return review;
 }
 
 export async function getReviewsForWorker(workerId: number) {
