@@ -1,4 +1,5 @@
-import { prisma } from '../prisma';
+import { prisma, client } from '../prisma';
+import { NotificationService } from './notification.service';
 
 export async function createProposal(
   orderId: number,
@@ -7,7 +8,7 @@ export async function createProposal(
     price: number;
     duration: string;
     description: string;
-  }
+  },
 ) {
   const order = await prisma.order.findUnique({
     where: { id: orderId },
@@ -24,13 +25,23 @@ export async function createProposal(
 
   if (exists) throw new Error('You already sent a proposal');
 
-  return prisma.proposal.create({
+  const proposal = await prisma.proposal.create({
     data: {
       orderId,
       workerId,
       ...data,
     },
   });
+
+  await NotificationService.create({
+    userId: order.customerId,
+    type: client.NotificationType.PROPOSAL_SUBMITTED,
+    title: 'عرض جديد على أوردرك',
+    message: `تم تقديم عرض جديد بقيمة ${data.price} جنيه`,
+    data: { orderId, proposalId: proposal.id },
+  });
+
+  return proposal;
 }
 
 export async function getOrderProposals(orderId: number) {
@@ -54,7 +65,7 @@ export async function acceptProposal(proposalId: number, customerId: number) {
 
   if (proposal.status !== 'PENDING') throw new Error('Invalid proposal state');
 
-  return prisma.$transaction([
+  const [updatedProposal] = await prisma.$transaction([
     prisma.proposal.update({
       where: { id: proposalId },
       data: { status: 'ACCEPTED' },
@@ -76,6 +87,24 @@ export async function acceptProposal(proposalId: number, customerId: number) {
       },
     }),
   ]);
+
+  await NotificationService.create({
+    userId: proposal.workerId,
+    type: client.NotificationType.PROPOSAL_ACCEPTED,
+    title: 'تم قبول عرضك!',
+    message: `تم قبول عرضك على الأوردر "${proposal.order.title}"`,
+    data: { orderId: proposal.orderId, proposalId },
+  });
+
+  await NotificationService.create({
+    userId: customerId,
+    type: client.NotificationType.PROPOSAL_ACCEPTED,
+    title: 'تم قبول عرض',
+    message: `لقد قبلت عرضًا على الأوردر "${proposal.order.title}"`,
+    data: { orderId: proposal.orderId, proposalId },
+  });
+
+  return updatedProposal;
 }
 
 export async function rejectProposal(proposalId: number, customerId: number) {
@@ -87,23 +116,50 @@ export async function rejectProposal(proposalId: number, customerId: number) {
   if (!proposal) throw new Error('Proposal not found');
   if (proposal.order.customerId !== customerId) throw new Error('Forbidden');
 
-  return prisma.proposal.update({
+  const updatedProposal = await prisma.proposal.update({
     where: { id: proposalId },
     data: { status: 'REJECTED' },
   });
+
+  await NotificationService.create({
+    userId: proposal.workerId,
+    type: client.NotificationType.PROPOSAL_REJECTED,
+    title: 'تم رفض عرضك!',
+    message: `تم رفض عرضك على الأوردر "${proposal.order.title}"`,
+    data: { orderId: proposal.orderId, proposalId },
+  });
+
+  return updatedProposal;
 }
 
 export async function cancelProposal(proposalId: number, workerId: number) {
   const proposal = await prisma.proposal.findUnique({
     where: { id: proposalId },
+    include: {
+      order: {
+        select: {
+          title: true,
+        },
+      },
+    },
   });
 
   if (!proposal) throw new Error('Proposal not found');
   if (proposal.workerId !== workerId) throw new Error('Forbidden');
   if (proposal.status !== 'PENDING') throw new Error('Cannot cancel');
 
-  return prisma.proposal.update({
+  const updatedProposal = await prisma.proposal.update({
     where: { id: proposalId },
     data: { status: 'CANCELLED' },
   });
+
+  await NotificationService.create({
+    userId: proposal.workerId,
+    type: client.NotificationType.PROPOSAL_REJECTED,
+    title: 'تم إلغاء عرضك!',
+    message: `تم إلغاء عرضك على الأوردر "${proposal.order.title}"`,
+    data: { orderId: proposal.orderId, proposalId },
+  });
+
+  return updatedProposal;
 }
