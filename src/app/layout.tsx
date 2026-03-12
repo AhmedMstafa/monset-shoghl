@@ -1,13 +1,10 @@
 import type { Metadata } from 'next';
-import { Cairo, Geist } from 'next/font/google';
+import { Cairo } from 'next/font/google';
 import './globals.css';
-import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
-
-const cairo = Cairo({
-  variable: '--font-cairo',
+const fontSans = Cairo({
   subsets: ['latin'],
+  variable: '--font-sans',
   preload: true,
 });
 
@@ -23,8 +20,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ar" dir="rtl" className={cn("font-sans", geist.variable)}>
-      <body className={cairo.className}>{children}</body>
+    <html lang="ar">
+      <body className={`${fontSans.variable} antialiased`}>{children}</body>
     </html>
   );
 }
