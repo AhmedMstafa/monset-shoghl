@@ -3,7 +3,7 @@
 interface ProgressBarProps {
   percentage?: number;
   isStatic?: boolean;
-  height?: string; // هنضيف الـ height هنا (مثلاً h-[3px] أو h-[10px])
+  height?: string;
 }
 
 export const ProgressBar = ({
