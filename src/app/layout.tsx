@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { Cairo } from 'next/font/google';
 import './globals.css';
+import Header from '@/components/header';
+import Footer from '@/components/footer';
+import { ProgressBar } from '@/components/progress-bar';
 
 const fontSans = Cairo({
   subsets: ['latin'],
@@ -20,8 +23,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ar">
-      <body className={`${fontSans.variable} antialiased`}>{children}</body>
+    <html lang="ar" dir="rtl">
+      <body className={`${fontSans.variable} antialiased`}>
+        <ProgressBar isStatic />
+        <Header />
+        {children}
+        <ProgressBar isStatic height="h-[19px]" />
+        <Footer />
+      </body>
     </html>
   );
 }
