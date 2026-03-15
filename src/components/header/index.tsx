@@ -4,7 +4,7 @@ import SearchBar from './search-bar';
 
 export default function Header() {
   return (
-    <header className="flex flex-col gap-2 pt-2">
+    <header className="flex flex-col gap-2 py-2">
       <nav className="container mx-auto min-h-20 flex flex-col lg:flex-row gap-2 justify-between lg:items-center px-4 md:px-8">
         <NavItems />
         <AuthActions />
