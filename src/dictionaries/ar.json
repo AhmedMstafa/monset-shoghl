@@ -11,5 +11,23 @@
     "requestAQuote": "اطلب عرض سعر",
     "searchHere": "ابحث هنا",
     "Or": "أو"
+  },
+  "footer": {
+    "aboutShogl": "معلومات عن شغل",
+    "faq": "الأسئلة الشائعة",
+    "rights": "ضمان حقوقك",
+    "contactUs": "تواصل معنا",
+    "terms": "شروط الاستخدام",
+    "links": "روابط",
+    "partners": "الشركاء",
+    "articles": "المقالات",
+    "helpCenter": "مركز المساعدة",
+    "pages": "صفحات",
+    "register": "تسجيل جديد",
+    "becomePartner": "قدم كشريك",
+    "allCategories": "تصفح كل الفئات",
+    "downloadApp": "حمل تطبيق شغل",
+    "followUs": "تابعنا",
+    "copyRights": "جميع الحقوق محفوظة لمنصة شغل"
   }
 }

@@ -13,12 +13,18 @@ export enum Routs {
   ADVERTISEMENTS = 'advertisements',
   REQUESTS = 'requests',
   WORKERS = 'workers',
+  PROJECTS = 'projects',
   CONTACT_US = 'contact-us',
   BE_A_WORKER = 'be-a-worker',
   LOGIN = 'login',
+  REGISTER = 'register',
   REQUEST_A_QUOTE = 'request-a-quote',
   NOTIFICATIONS = 'notifications',
   MESSAGES = 'messages',
+  FAQ = 'faq',
+  TERMS = 'terms-of-use',
+  PARTNERS = 'partners',
+  BLOG = 'blog',
 }
 
 export enum Pages {
@@ -62,6 +68,7 @@ export enum Navigate {
   NEXT = 'next',
   PREV = 'prev',
 }
+
 export enum Responses {
   SUCCESS = 'success',
   ERROR = 'error',
