@@ -102,7 +102,7 @@ export default function Login() {
             label={t.fields.password.label}
             type="password"
             name="password"
-            autoComplete="current-password"
+            autoComplete="new-password"
             placeholder={t.fields.password.placeholder}
             required
             error={errors.password}

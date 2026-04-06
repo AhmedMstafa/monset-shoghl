@@ -2,10 +2,6 @@ import type { Metadata } from 'next';
 import { Cairo } from 'next/font/google';
 import './globals.css';
 import ReduxProvider from '@/providers/redux-provider';
-import Header from '@/components/header';
-import Footer from '@/components/footer';
-import { ProgressBar } from '@/components/progress-bar';
-
 const fontSans = Cairo({
   subsets: ['latin'],
   variable: '--font-sans',
@@ -27,12 +23,6 @@ export default function RootLayout({
     <html lang="ar" dir="rtl">
       <body className={`${fontSans.variable} antialiased`}>
         <ReduxProvider>{children}</ReduxProvider>
-        <ProgressBar isStatic />
-        <Header />
-
-        {children}
-        <ProgressBar isStatic height="h-[19px]" />
-        <Footer />
       </body>
     </html>
   );
