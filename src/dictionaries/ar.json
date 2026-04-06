@@ -29,6 +29,7 @@
     "downloadApp": "حمل تطبيق شغل",
     "followUs": "تابعنا",
     "copyRights": "جميع الحقوق محفوظة لمنصة شغل"
+<<<<<<< HEAD
   },
   "auth": {
     "register": {
@@ -244,5 +245,7 @@
       "noAccount": "ليس لديك حساب؟",
       "createNewAccount": "أنشئ حساباً الآن"
     }
+=======
+>>>>>>> develop
   }
 }

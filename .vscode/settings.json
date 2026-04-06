@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "cSpell.words": [
     "dkch",
     "fafc",
@@ -11,4 +12,7 @@
     "Shogl",
     "Shogol"
   ]
+=======
+  "cSpell.words": ["Shoghl", "Shogl"]
+>>>>>>> develop
 }

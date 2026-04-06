@@ -117,6 +117,7 @@ export enum UserRole {
   USER = 'USER',
   ADMIN = 'ADMIN',
 }
+<<<<<<< HEAD
 
 export enum RegistrationStep {
   PHONE = 'phone',
@@ -147,3 +148,5 @@ export enum EntityType {
   INDIVIDUAL = 'INDIVIDUAL',
   COMPANY = 'COMPANY',
 }
+=======
+>>>>>>> develop
