@@ -26,12 +26,13 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl">
       <body className={`${fontSans.variable} antialiased`}>
-        <ReduxProvider>
-          <Header />
-          <ProgressBar isStatic height="h-[19px]" />
-          {children}
-          <Footer />
-        </ReduxProvider>
+        <ReduxProvider>{children}</ReduxProvider>
+        <ProgressBar isStatic />
+        <Header />
+
+        {children}
+        <ProgressBar isStatic height="h-[19px]" />
+        <Footer />
       </body>
     </html>
   );
