@@ -113,10 +113,11 @@ model WorkerProfile {
   firstName      String
   lastName       String
   gender         Gender
-  nationality    String?
+  nationality    String
   country        String
   city           String
   district       String?
+  nationalId     String?
   jobTitle       String
   bio            String
   completedJobs  Int     @default(0)
@@ -137,8 +138,8 @@ model CustomerProfile {
   userId         Int      @id @map("user_id")
   firstName      String
   lastName       String
-  gender         Gender?
-  nationality    String?
+  gender         Gender
+  nationality    String
   country        String
   city           String
   district       String?
@@ -183,6 +184,7 @@ model WorkerProfileDetail {
   id                      Int    @id @default(autoincrement())
   workerId                Int
   skillId                 Int?
+  subSkillId              Int?
   skillProficiency        Float?
   specializationId        Int?
   languageId              Int?
@@ -194,6 +196,7 @@ model WorkerProfileDetail {
 
   worker                 WorkerProfile          @relation(fields: [workerId], references: [userId])
   skill                  Skill?                 @relation(fields: [skillId], references: [id])
+  subSkill               SubSkill?              @relation(fields: [subSkillId], references: [id])
   specialization         Specialization?        @relation(fields: [specializationId], references: [id])
   language               Language?              @relation(fields: [languageId], references: [id])
   tag                    Tag?                   @relation(fields: [tagId], references: [id])
@@ -203,10 +206,11 @@ model WorkerProfileDetail {
 }
 
 model SubSkill {
-  id      Int    @id @default(autoincrement())
-  name    String
-  skillId Int
-  skill   Skill  @relation(fields: [skillId], references: [id])
+  id                   Int                   @id @default(autoincrement())
+  name                 String
+  skillId              Int
+  skill                Skill                 @relation(fields: [skillId], references: [id])
+  workerProfileDetails WorkerProfileDetail[]
 }
 
 model Specialization {

@@ -1,80 +1,96 @@
 import { prisma } from '@/lib/prisma';
 
 async function main() {
+  await prisma.subSkill.deleteMany({});
+  await prisma.skill.deleteMany({});
+  await prisma.specialization.deleteMany({});
+  await prisma.language.deleteMany({});
+  await prisma.tag.deleteMany({});
+  await prisma.workerExternalProfile.deleteMany({});
+  await prisma.workerProfileDetail.deleteMany({});
+  await prisma.workerProfile.deleteMany({});
+  await prisma.customerProfile.deleteMany({});
+  await prisma.companyDetails.deleteMany({});
+  await prisma.user.deleteMany({});
+
   await prisma.skill.createMany({
     data: [
-      { id: 1, name: 'Software & Technology' },
-      { id: 2, name: 'Creative Arts & Design' },
-      { id: 3, name: 'Marketing & Sales' },
-      { id: 4, name: 'Engineering & Architecture' },
-      { id: 5, name: 'Manual Trades & Maintenance' },
-      { id: 6, name: 'Healthcare & Nursing' },
-      { id: 7, name: 'Business & Consulting' },
-      { id: 8, name: 'Education & Training' },
+      { id: 1, name: 'أشغال التقنية والبرمجة' },
+      { id: 2, name: 'أشغال التصميم والفنون' },
+      { id: 3, name: 'أشغال التسويق والمبيعات' },
+      { id: 4, name: 'أشغال الهندسة والعمارة' },
+      { id: 5, name: 'أشغال الصيانة والخدمات المنزلية' },
+      { id: 6, name: 'أشغال الرعاية والخدمات الطبية' },
+      { id: 7, name: 'أشغال الاستشارات والأعمال' },
+      { id: 8, name: 'أشغال التعليم والتدريب' },
+      { id: 9, name: 'أشغال النقل والتوصيل' },
+      { id: 10, name: 'أشغال الضيافة والخدمات' },
     ],
     skipDuplicates: true,
   });
 
   await prisma.subSkill.createMany({
     data: [
-      { name: 'React.js & Next.js', skillId: 1 },
-      { name: 'Node.js & NestJS', skillId: 1 },
-      { name: 'Python & Data Science', skillId: 1 },
-      { name: 'Cybersecurity', skillId: 1 },
-      { name: 'DevOps & AWS', skillId: 1 },
-      { name: 'Logo & Branding', skillId: 2 },
-      { name: 'UI/UX Design', skillId: 2 },
-      { name: '3D Modeling & Rendering', skillId: 2 },
-      { name: 'Motion Graphics', skillId: 2 },
-      { name: 'Photography', skillId: 2 },
-      { name: 'SEO Optimization', skillId: 3 },
-      { name: 'Social Media Strategy', skillId: 3 },
-      { name: 'Google Ads Management', skillId: 3 },
-      { name: 'Email Marketing', skillId: 3 },
-      { name: 'Interior Design', skillId: 4 },
-      { name: 'Civil Engineering', skillId: 4 },
-      { name: 'AutoCAD & Revit', skillId: 4 },
-      { name: 'Plumbing', skillId: 5 },
-      { name: 'Electrical Wiring', skillId: 5 },
-      { name: 'Carpentry', skillId: 5 },
-      { name: 'HVAC Maintenance', skillId: 5 },
-      { name: 'Physical Therapy', skillId: 6 },
-      { name: 'Medical Lab Tech', skillId: 6 },
-      { name: 'Nursing Care', skillId: 6 },
-      { name: 'Business Strategy', skillId: 7 },
-      { name: 'Financial Accounting', skillId: 7 },
-      { name: 'Project Management (PMP)', skillId: 7 },
-      { name: 'English Tutoring', skillId: 8 },
-      { name: 'Mathematics Teaching', skillId: 8 },
+      { name: 'تطوير تطبيقات الويب (React & Next.js)', skillId: 1 },
+      { name: 'برمجة السيرفرات (Node.js & NestJS)', skillId: 1 },
+      { name: 'علم البيانات والذكاء الاصطناعي', skillId: 1 },
+      { name: 'الأمن السيبراني', skillId: 1 },
+      { name: 'الحوسبة السحابية (DevOps & AWS)', skillId: 1 },
+      { name: 'تصميم الهوية البصرية والشعارات', skillId: 2 },
+      { name: 'تصميم واجهة المستخدم UI/UX', skillId: 2 },
+      { name: 'التصميم ثلاثي الأبعاد والظهار المعماري', skillId: 2 },
+      { name: 'تصميم الموشن جرافيك', skillId: 2 },
+      { name: 'التصوير الفوتوغرافي', skillId: 2 },
+      { name: 'تحسين محركات البحث SEO', skillId: 3 },
+      { name: 'إدارة منصات التواصل الاجتماعي', skillId: 3 },
+      { name: 'إدارة إعلانات جوجل والمنصات', skillId: 3 },
+      { name: 'التسويق عبر البريد الإلكتروني', skillId: 3 },
+      { name: 'التصميم الداخلي والديكور', skillId: 4 },
+      { name: 'الهندسة المدنية', skillId: 4 },
+      { name: 'الرسم الهندسي (AutoCAD & Revit)', skillId: 4 },
+      { name: 'أعمال السباكة', skillId: 5 },
+      { name: 'التمديدات الكهربائية', skillId: 5 },
+      { name: 'أعمال النجارة', skillId: 5 },
+      { name: 'صيانة أنظمة التكييف HVAC', skillId: 5 },
+      { name: 'العلاج الطبيعي', skillId: 6 },
+      { name: 'التحاليل الطبية', skillId: 6 },
+      { name: 'التمريض والرعاية الصحية', skillId: 6 },
+      { name: 'استراتيجيات الأعمال', skillId: 7 },
+      { name: 'المحاسبة المالية', skillId: 7 },
+      { name: 'إدارة المشاريع (PMP)', skillId: 7 },
+      { name: 'تدريس اللغة الإنجليزية', skillId: 8 },
+      { name: 'تدريس الرياضيات والعلوم', skillId: 8 },
+      { name: 'توصيل الطلبات', skillId: 9 },
+      { name: 'إعداد الطعام والطبخ', skillId: 10 },
     ],
     skipDuplicates: true,
   });
 
   await prisma.specialization.createMany({
     data: [
-      { name: 'Full Stack Web Developer' },
-      { name: 'Cloud Infrastructure Engineer' },
-      { name: 'Brand Identity Designer' },
-      { name: 'Industrial Electrician' },
-      { name: 'Content Marketing Manager' },
-      { name: 'Residential Plumber' },
-      { name: 'Corporate Financial Analyst' },
-      { name: 'AI & Machine Learning Expert' },
-      { name: 'Video Production Specialist' },
+      { name: 'مطور ويب متكامل' },
+      { name: 'مهندس بنية سحابية' },
+      { name: 'مصمم هوية بصرية' },
+      { name: 'كهربائي منشآت' },
+      { name: 'مدير محتوى تسويقي' },
+      { name: 'سباك تمديدات' },
+      { name: 'محلل مالي للشركات' },
+      { name: 'خبير ذكاء اصطناعي' },
+      { name: 'متخصص إنتاج فيديو' },
     ],
     skipDuplicates: true,
   });
 
   await prisma.language.createMany({
     data: [
-      { name: 'Arabic' },
-      { name: 'English' },
-      { name: 'French' },
-      { name: 'Spanish' },
-      { name: 'German' },
-      { name: 'Chinese' },
-      { name: 'Turkish' },
-      { name: 'Italian' },
+      { name: 'العربية' },
+      { name: 'الإنجليزية' },
+      { name: 'الفرنسية' },
+      { name: 'الإسبانية' },
+      { name: 'الألمانية' },
+      { name: 'الصينية' },
+      { name: 'التركية' },
+      { name: 'الإيطالية' },
     ],
     skipDuplicates: true,
   });
@@ -82,27 +98,27 @@ async function main() {
   await prisma.tag.createMany({
     data: [
       {
-        name: 'Verified Identity',
+        name: 'هوية موثقة',
         imageUrl: 'https://cdn-icons-png.flaticon.com/512/7641/7641727.png',
       },
       {
-        name: 'Top Rated Plus',
+        name: 'الأعلى تقييماً بلس',
         imageUrl: 'https://cdn-icons-png.flaticon.com/512/2107/2107957.png',
       },
       {
-        name: 'Quick Response',
+        name: 'سرعة الاستجابة',
         imageUrl: 'https://cdn-icons-png.flaticon.com/512/3241/3241555.png',
       },
       {
-        name: 'Expert Level',
+        name: 'مستوى خبير',
         imageUrl: 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png',
       },
       {
-        name: 'Available Now',
+        name: 'متاح الآن',
         imageUrl: 'https://cdn-icons-png.flaticon.com/512/5610/5610944.png',
       },
       {
-        name: 'Rising Talent',
+        name: 'موهبة صاعدة',
         imageUrl: 'https://cdn-icons-png.flaticon.com/512/1042/1042680.png',
       },
     ],

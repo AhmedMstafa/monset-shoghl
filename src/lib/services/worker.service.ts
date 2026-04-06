@@ -1,20 +1,25 @@
-import { client, prisma } from '../prisma';
+import { prisma } from '../prisma';
 
-export async function createWorker(
-  userId: number,
-  data: client.Prisma.WorkerProfileCreateInput
-) {
+import {
+  UpdateWorkerProfileInput,
+  WorkerProfileInput,
+} from '../validations/worker.validator';
+
+export async function createWorker(userId: number, data: WorkerProfileInput) {
   const user = await prisma.user.findUnique({
     where: { id: userId },
     select: { accountType: true },
   });
 
   if (user?.accountType !== 'WORKER') {
-    throw new Error('Only workers cant create worker profiles');
+    throw new Error('Only workers can create worker profiles');
   }
 
   return prisma.workerProfile.create({
-    data,
+    data: {
+      ...data,
+      user: { connect: { id: userId } },
+    },
     include: {
       user: {
         select: {
@@ -69,7 +74,7 @@ export async function getAllActiveWorkers() {
 
 export async function updateWorker(
   userId: number,
-  data: client.Prisma.WorkerProfileUpdateInput
+  data: UpdateWorkerProfileInput,
 ) {
   return prisma.workerProfile.update({
     where: { userId },

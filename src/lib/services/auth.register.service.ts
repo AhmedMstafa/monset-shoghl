@@ -15,7 +15,7 @@ export interface TokenPayload {
 
 export function generateToken(
   userId: number,
-  accountType: TokenPayload['accountType']
+  accountType: TokenPayload['accountType'],
 ): string {
   try {
     const signOptions: SignOptions = {
@@ -48,7 +48,7 @@ export function verifyToken(token: string): TokenPayload | null {
 
 export function checkRole(
   payload: TokenPayload | null,
-  allowedRoles: TokenPayload['accountType'][]
+  allowedRoles: TokenPayload['accountType'][],
 ): boolean {
   if (!payload) return false;
   return allowedRoles.includes(payload.accountType);

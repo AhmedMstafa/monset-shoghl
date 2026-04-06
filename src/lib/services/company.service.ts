@@ -1,9 +1,10 @@
-import { client, prisma } from '../prisma';
+import { prisma } from '../prisma';
+import {
+  CompanyDetailsInput,
+  UpdateCompanyDetailsInput,
+} from '../validations/company.validator';
 
-export async function createCompany(
-  userId: number,
-  data: client.Prisma.CompanyDetailsCreateInput
-) {
+export async function createCompany(userId: number, data: CompanyDetailsInput) {
   const user = await prisma.user.findUnique({
     where: { id: userId },
     select: { entityType: true },
@@ -13,15 +14,17 @@ export async function createCompany(
     throw new Error('Only companies can add company details');
   }
 
-  return prisma.companyDetails.create({
-    data,
+  return await prisma.companyDetails.create({
+    data: {
+      ...data,
+      user: { connect: { id: userId } },
+    },
     include: {
       user: {
         select: {
           id: true,
           accountType: true,
           isOnline: true,
-          lastSeen: true,
           createdAt: true,
         },
       },
@@ -72,9 +75,9 @@ export async function getAllActiveCompanies() {
 
 export async function updateCompanyDetails(
   userId: number,
-  data: client.Prisma.CompanyDetailsUpdateInput
+  data: UpdateCompanyDetailsInput,
 ) {
-  return prisma.companyDetails.update({ where: { userId }, data: data, });
+  return prisma.companyDetails.update({ where: { userId }, data: data });
 }
 
 export async function softDeleteCompany(userId: number) {

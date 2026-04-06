@@ -117,3 +117,33 @@ export enum UserRole {
   USER = 'USER',
   ADMIN = 'ADMIN',
 }
+
+export enum RegistrationStep {
+  PHONE = 'phone',
+  OTP = 'otp',
+  ACCOUNT_TYPE = 'account-type',
+  IDENTITY = 'identity',
+
+  WORKER_DETAILS = 'worker-details',
+  WORKER_BIO = 'worker-bio',
+  PERSONAL_INFO = 'personal-info',
+
+  COMPANY_DETAILS = 'company-details',
+  COMPANY_BIO = 'company-bio',
+  COMPANY_INFO = 'company-info',
+
+  DETAILS = 'details',
+
+  SKILLS = 'skills',
+  LOCATION = 'location',
+}
+
+export enum AccountType {
+  CUSTOMER = 'CUSTOMER',
+  WORKER = 'WORKER',
+}
+
+export enum EntityType {
+  INDIVIDUAL = 'INDIVIDUAL',
+  COMPANY = 'COMPANY',
+}

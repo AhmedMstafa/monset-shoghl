@@ -1,26 +1,27 @@
 // src/services/portfolio.service.ts
 import { prisma } from '@/lib/prisma';
+
 import {
-  CreatePortfolioImageInput,
+  PortfolioImageInput,
   UpdatePortfolioImageInput,
-} from '@/lib/validators/portfolio-image.validator';
+} from '../validations/portfolio-image.validator';
 
 export async function createPortfolioImage(
   workerId: number,
-  data: CreatePortfolioImageInput,
+  data: PortfolioImageInput,
 ) {
-  const portfolioImage = await prisma.portfolioImage.create({
-    data,
-  });
-
-  await prisma.workerProfileDetail.create({
+  return await prisma.portfolioImage.create({
     data: {
-      workerId,
-      portfolioId: portfolioImage.id,
+      url: data.url,
+      title: data.title,
+      detail: data.detail,
+      workerProfileDetails: {
+        create: {
+          workerId: workerId,
+        },
+      },
     },
   });
-
-  return portfolioImage;
 }
 
 export async function updatePortfolioImage(

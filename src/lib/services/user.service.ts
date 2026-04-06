@@ -1,5 +1,6 @@
 import { prisma, client } from '@/lib/prisma';
 import bcrypt from 'bcryptjs';
+import { UpdateUserInput, UserInput } from '../validations/user.validator';
 
 export async function isUserExist(phone?: string, email?: string) {
   const conditions: client.Prisma.UserWhereInput[] = [];
@@ -16,7 +17,7 @@ export async function isUserExist(phone?: string, email?: string) {
 
 export async function updateUserOnlineStatus(
   userId: number,
-  isOnline: boolean
+  isOnline: boolean,
 ) {
   return prisma.user.update({
     where: { id: userId },
@@ -29,8 +30,8 @@ export async function updateUserOnlineStatus(
 
 export async function updateUser(
   userId: number,
-  data: Partial<client.Prisma.UserUncheckedUpdateInput>,
-  isAdmin = false
+  data: UpdateUserInput,
+  isAdmin = false,
 ) {
   if (!isAdmin && 'accountType' in data) delete data.accountType;
   if (!isAdmin && 'accountStatus' in data) delete data.accountStatus;
@@ -45,7 +46,7 @@ export async function updateUser(
   });
 }
 
-export async function createUser(data: client.Prisma.UserCreateInput) {
+export async function createUser(data: UserInput) {
   const hashedPassword = await bcrypt.hash(data.password, 10);
   return prisma.user.create({
     data: {

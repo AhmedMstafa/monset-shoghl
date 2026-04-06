@@ -2,22 +2,35 @@ import { prisma } from '@/lib/prisma';
 import {
   CreateWorkerProfileDetailInput,
   updateWorkerProfileDetailInput,
-} from '../validators/worker-details-validator';
+} from '../validations/worker-details.validator';
 
 export async function createWorkerProfileDetail(
   workerId: number,
   data: CreateWorkerProfileDetailInput,
 ) {
-  return prisma.workerProfileDetail.create({
-    data: {
-      ...data,
-      workerId,
-    },
-    include: {
-      skill: true,
-      portfolio: true,
-    },
-  });
+  try {
+    return await prisma.workerProfileDetail.create({
+      data: {
+        ...data,
+        workerId,
+      },
+      include: {
+        skill: true,
+        subSkill: true,
+        portfolio: true,
+      },
+    });
+  } catch (error: unknown) {
+    if (
+      typeof error === 'object' &&
+      error !== null &&
+      'code' in error &&
+      error.code === 'P2003'
+    ) {
+      return null;
+    }
+    throw error;
+  }
 }
 
 export async function getWorkerProfileDetails(workerId: number) {

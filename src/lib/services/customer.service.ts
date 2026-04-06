@@ -1,8 +1,12 @@
-import { prisma, client } from '../prisma';
+import { prisma } from '../prisma';
+import {
+  CustomerProfileInput,
+  UpdateCustomerProfileInput,
+} from '../validations/customer.validator';
 
 export async function createCustomer(
   userId: number,
-  data: client.Prisma.CustomerProfileCreateInput
+  data: CustomerProfileInput,
 ) {
   const user = await prisma.user.findUnique({
     where: { id: userId },
@@ -13,18 +17,13 @@ export async function createCustomer(
     throw new Error('Only customers can create customer profiles');
   }
 
-  return prisma.customerProfile.create({
-    data,
+  return await prisma.customerProfile.create({
+    data: {
+      ...data,
+      user: { connect: { id: userId } },
+    },
     include: {
-      user: {
-        select: {
-          id: true,
-          entityType: true,
-          isOnline: true,
-          lastSeen: true,
-          createdAt: true,
-        },
-      },
+      user: { select: { id: true, entityType: true } },
     },
   });
 }
@@ -75,7 +74,7 @@ export async function getAllActiveCustomers() {
 
 export async function updateCustomer(
   userId: number,
-  data: client.Prisma.CustomerProfileUpdateInput
+  data: UpdateCustomerProfileInput,
 ) {
   return prisma.customerProfile.update({
     where: { userId },

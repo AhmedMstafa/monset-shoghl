@@ -29,5 +29,220 @@
     "downloadApp": "حمل تطبيق شغل",
     "followUs": "تابعنا",
     "copyRights": "جميع الحقوق محفوظة لمنصة شغل"
+  },
+  "auth": {
+    "register": {
+      "common": {
+        "next": "التالي",
+        "back": "رجوع",
+        "submit": "تسجيل",
+        "skip": "تخطي",
+        "haveAccount": "لديك حساب بالفعل؟",
+        "login": "تسجيل الدخول",
+        "required": "هذا الحقل مطلوب",
+        "unknownStep": "خطوة غير معروفة",
+        "backToStart": "العودة للبداية",
+        "loading": "جاري التحميل..."
+      },
+      "errors": {
+        "firstName": "الاسم الأول مطلوب",
+        "lastName": "اسم العائلة مطلوب",
+        "email": "البريد الإلكتروني غير صحيح",
+        "password": "كلمة المرور يجب أن تكون 8 أحرف على الأقل",
+        "emailExists": "هذا البريد الإلكتروني مسجل بالفعل",
+        "mismatch": "كلمات المرور غير متطابقة"
+      },
+      "validations": {
+        "phone_invalid": "رقم الجوال يجب أن يكون 10 أرقام على الأقل",
+        "email_invalid": "البريد الإلكتروني غير صحيح",
+        "password_min": "كلمة المرور يجب أن تكون 8 أحرف على الأقل",
+        "password_upper": "يجب أن تحتوي على حرف كبير واحد على الأقل",
+        "password_number": "يجب أن تحتوي على رقم واحد على الأقل",
+        "name_min": "الاسم يجب أن يكون حرفين على الأقل",
+        "bio_min": "النبذة التعريفية يجب أن تكون 10 أحرف على الأقل",
+        "skills_min": "يجب اختيار مهارة واحدة على الأقل",
+        "required": "هذا الحقل مطلوب"
+      },
+      "phone": {
+        "title": "رقم الجوال",
+        "createAccount": "إنشاء حساب",
+        "placeholder": "05xxxxxxxx",
+        "hint": "برجاء إدخال رقم الجوال لإرسال رمز التأكيد",
+        "agreeTerms": "أوافق على الشروط والأحكام",
+        "termsLink": "الشروط والأحكام",
+        "send": "إرسال",
+        "invalidPhone": "رقم الجوال غير صحيح",
+        "alert": "حدث خطأ في إرسال الكود",
+        "alreadyRegistered": "هذا الرقم مسجل بالفعل، يرجى تسجيل الدخول."
+      },
+      "otp": {
+        "title": "رمز التحقق",
+        "hint": "تم إرسال الرمز إلى",
+        "resendHint": "تم إرسال الكود إلى",
+        "didNotReceive": "لم يصلك الرمز؟",
+        "resend": "إعادة إرسال رمز التأكيد",
+        "seconds": "ثانية",
+        "next": "التالي",
+        "invalidCode": "الكود غير صحيح",
+        "alreadyHaveAccount": "لديك حساب بالفعل؟",
+        "login": "تسجيل الدخول"
+      },
+      "accountType": {
+        "title": "نوع الحساب",
+        "description": "حدد نوع الحساب، لا تقلق يمكن تغيير هذا لاحقاً",
+        "worker": "حساب مشتغل",
+        "customer": "حساب مستخدم",
+        "back": "رجوع",
+        "next": "التالي"
+      },
+      "entity": {
+        "title": "هوية المشتغل",
+        "description": "هل أنت فرد أم مؤسسة/شركة؟",
+        "individual": "حساب فرد",
+        "company": "حساب شركة",
+        "back": "رجوع",
+        "next": "التالي",
+        "submit": "متابعة"
+      },
+      "customerDetails": {
+        "title": "بيانات الحساب",
+        "workerTitle": "بيانات العامل",
+        "description": "من فضلك أدخل بياناتك الشخصية لإنشاء الحساب",
+        "workerDescription": "أدخل بياناتك الشخصية لإنشاء حساب عامل جديد",
+        "firstName": "الاسم الأول",
+        "lastName": "اسم العائلة",
+        "email": "البريد الإلكتروني",
+        "password": "كلمة المرور",
+        "confirmPassword": "تأكيد كلمة المرور",
+        "next": "التالي",
+        "back": "رجوع",
+        "placeholders": {
+          "firstName": "اسمك الأول",
+          "lastName": "اسم العائلة",
+          "email": "example@mail.com",
+          "password": "••••••••"
+        },
+        "errors": {
+          "mismatch": "كلمات المرور غير متطابقة",
+          "invalidEmail": "يرجى إدخال بريد إلكتروني صحيح"
+        }
+      },
+      "customerLocation": {
+        "title": "معلومات الموقع",
+        "description": "يرجى تحديد موقعك الجغرافي وجنسيتك لإكمال ملفك الشخصي",
+        "nationality": "الجنسية",
+        "country": "دولة الإقامة",
+        "city": "مدينة الإقامة",
+        "placeholder": "اختيار البلد",
+        "loading": "جاري التسجيل...",
+
+        "submit": "تسجيل",
+        "back": "رجوع"
+      },
+      "workerSkills": {
+        "title": "أخبرنا على مهاراتك",
+        "searchPlaceholder": "ابحث هنا...",
+        "chooseSkill": "اختيار المهارة",
+        "or": "أو",
+        "selectedCount": "مهارات",
+        "instruction": "اختر على الأقل مهارة واحدة لنساعدك على ترشيح الوظائف المناسبة إليك",
+        "categoryTitle": "اختيار التصنيف",
+        "noSkillsSelected": "لم يتم اختيار مهارات بعد...",
+        "next": "التالي",
+        "back": "رجوع"
+      },
+      "stepIndividualBio": {
+        "title": "الاسم والنبذة",
+        "subtitle": "من فضلك استخدم اسمك الحقيقي",
+        "fullNameLabel": "اسم الفرد",
+        "fullNamePlaceholder": "الاسم الأول والأخير",
+        "jobTitleLabel": "الوصف المختصر",
+        "jobTitlePlaceholder": "مثال - مطور ويب - خبير صيانة",
+        "bioLabel": "نبذة عني",
+        "bioPlaceholder": "أكتب نبذة",
+        "next": "التالي",
+        "prev": "رجوع"
+      },
+      "stepIndividualInfo": {
+        "title": "معلومات الفرد",
+        "subtitle": " أكمل بياناتك الشخصية للتحقق من الحساب",
+        "genderLabel": "النوع",
+        "male": "ذكر",
+        "female": "أنثى",
+        "idLabel": "رقم الهوية",
+        "idPlaceholder": "ادخل رقم الهوية",
+        "nationalityLabel": "الجنسية",
+        "nationalityPlaceholder": "سعودي",
+        "attachmentsLabel": "صور الاعمال والشهادات",
+        "uploadBtn": "تحميل الملفات",
+        "next": "التالي",
+        "prev": "رجوع"
+      },
+      "stepCompanyBio": {
+        "title": "بيانات الشركة",
+        "subtitle": "أدخل الاسم التجاري الرسمي للمؤسسة",
+        "companyNameLabel": "اسم الشركة",
+        "companyNamePlaceholder": "اسم الشركة الرسمي",
+        "shortDescriptionLabel": "تخصص الشركة",
+        "shortDescriptionPlaceholder": "مثال - شركة مقاولات - صيانة إلكترونيات",
+        "aboutLabel": "نبذة عن الشركة",
+        "aboutPlaceholder": "اكتب نبذة عن الشركة",
+        "next": "التالي",
+        "prev": "رجوع"
+      },
+      "stepCompanyInfo": {
+        "title": "معلومات الشركة (اختياري)",
+        "subtitle": "بيانات توثيق اختيارية لتأكيد هوية الشركة ومصداقيتها",
+        "commercialIdLabel": "رقم السجل التجاري",
+        "commercialIdPlaceholder": "ادخل رقم السجل التجاري",
+        "nationalityLabel": "الجنسية",
+        "nationalityPlaceholder": "سعودي",
+        "attachmentsLabel": "صور الاعمال والشهادات",
+        "uploadBtn": "تحميل الملفات",
+        "skip": "تخطي",
+        "next": "التالي",
+        "prev": "رجوع"
+      },
+      "sharedLocation": {
+        "title": "معلومات الموقع",
+        "description": "أين تقع منطقة عملك المفضلة؟",
+        "countryLabel": "الدولة",
+        "countryPlaceholder": "اختيار الدولة",
+        "cityLabel": "المدينة/المحافظة",
+        "cityPlaceholder": "اختيار المدينة",
+        "districtLabel": "الحي",
+        "districtPlaceholder": "اختيار الحي",
+        "loading": "جاري التسجيل...",
+        "submit": "تسجيل",
+        "prev": "رجوع",
+        "company": {
+          "verificationSubtitle": "بيانات توثيق اختيارية لتأكيد هوية الشركة ومصداقيتها",
+          "locationSubtitle": "حدد مقر عمل الشركة الرئيسي لتسهيل وصول الباحثين عن عمل إليكم"
+        }
+      }
+    },
+    "login": {
+      "title": "تسجيل الدخول",
+      "subtitle": "سجل دخولك للمتابعة",
+      "success": "تم تسجيل الدخول بنجاح",
+      "serverError": "حدث خطأ أثناء الاتصال بالسيرفر",
+      "fields": {
+        "email": {
+          "label": "البريد الإلكتروني",
+          "placeholder": "example@mail.com",
+          "errorRequired": "البريد الإلكتروني مطلوب",
+          "errorInvalid": "صيغة البريد الإلكتروني غير صحيحة"
+        },
+        "password": {
+          "label": "كلمة المرور",
+          "placeholder": "********",
+          "errorRequired": "كلمة المرور مطلوبة"
+        }
+      },
+      "forgotPassword": "نسيت كلمة المرور؟",
+      "submit": "دخول",
+      "noAccount": "ليس لديك حساب؟",
+      "createNewAccount": "أنشئ حساباً الآن"
+    }
   }
 }
