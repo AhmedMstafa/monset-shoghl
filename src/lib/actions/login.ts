@@ -1,7 +1,8 @@
 'use server';
 
 import { ActionResponse } from '@/types/api';
-import { loginUser } from '../services/auth.login.service';
+import { signIn } from '@/lib/auth';
+import { AuthError } from 'next-auth';
 
 export async function loginUserAction(formData: {
   email?: string;
@@ -9,30 +10,28 @@ export async function loginUserAction(formData: {
   password: string;
 }): Promise<ActionResponse> {
   try {
-    const { user, token } = await loginUser(formData);
+    await signIn('credentials', {
+      email: formData.email,
+      phone: formData.phone,
+      password: formData.password,
+      redirect: false,
+    });
 
     return {
       success: true,
       message: 'Login successful',
-      data: {
-        user: {
-          id: user.id,
-          email: user.email,
-          accountType: user.accountType,
-        },
-        token,
-      },
     };
   } catch (error: unknown) {
-    const errorMessage =
-      error instanceof Error
-        ? error.message
-        : 'Invalid credentials or server error';
+    if (error instanceof AuthError) {
+      return {
+        success: false,
+        message: 'Invalid email or password',
+      };
+    }
 
     return {
       success: false,
-      message: errorMessage,
-      errors: undefined,
+      message: 'Something went wrong',
     };
   }
 }

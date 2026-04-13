@@ -25,6 +25,11 @@ export enum Routs {
   TERMS = 'terms-of-use',
   PARTNERS = 'partners',
   BLOG = 'blog',
+  ADD_POST = 'add-post',
+  PROFILE = 'profile',
+  DASHBOARD = 'dashboard',
+  SETTINGS = 'settings',
+  LOGOUT = '/api/auth/signout',
 }
 
 export enum Pages {
@@ -117,7 +122,6 @@ export enum UserRole {
   USER = 'USER',
   ADMIN = 'ADMIN',
 }
-<<<<<<< HEAD
 
 export enum RegistrationStep {
   PHONE = 'phone',
@@ -148,5 +152,3 @@ export enum EntityType {
   INDIVIDUAL = 'INDIVIDUAL',
   COMPANY = 'COMPANY',
 }
-=======
->>>>>>> develop

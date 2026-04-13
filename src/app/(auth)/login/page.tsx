@@ -62,6 +62,7 @@ export default function Login() {
 
       if (result.success) {
         router.refresh();
+        router.push('/');
       } else {
         setErrors({ email: result.message });
       }

@@ -11,7 +11,8 @@ import { createCustomer } from '../services/customer.service';
 import { createCompany } from '../services/company.service';
 import { createWorkerProfileDetail } from '../services/worker-details.service';
 import { createPortfolioImage } from '../services/portfolio-image.service';
-import { generateToken } from '../services/auth.register.service';
+
+import { signIn } from '@/lib/auth';
 
 export async function registerUserAction(
   input: MasterRegistrationInput,
@@ -27,6 +28,25 @@ export async function registerUserAction(
   }
 
   const { location, skills, subSkills, portfolioImages, ...data } = result.data;
+
+  let determinedFullName = '';
+  if (
+    data.accountType === 'WORKER' &&
+    data.entityType === 'INDIVIDUAL' &&
+    data.workerProfile
+  ) {
+    determinedFullName = `${data.workerProfile.firstName} ${data.workerProfile.lastName}`;
+  } else if (
+    data.accountType === 'WORKER' &&
+    data.entityType === 'COMPANY' &&
+    data.companyDetails
+  ) {
+    determinedFullName = data.companyDetails.companyName;
+  } else if (data.accountType === 'CUSTOMER' && data.customerProfile) {
+    determinedFullName = `${data.customerProfile.firstName} ${data.customerProfile.lastName}`;
+  } else {
+    determinedFullName = data.email.split('@')[0];
+  }
 
   const commonLocation = {
     country: location.country || '',
@@ -46,6 +66,7 @@ export async function registerUserAction(
       phone: data.phone,
       email: data.email,
       password: data.password,
+      fullName: determinedFullName,
       accountType: data.accountType,
       entityType: data.entityType,
       image: data.image || '',
@@ -74,7 +95,9 @@ export async function registerUserAction(
               skillId: id,
               subSkillId: undefined,
             });
-          } catch {}
+          } catch (e) {
+            console.error('Skill Error:', e);
+          }
         }
       }
 
@@ -85,7 +108,9 @@ export async function registerUserAction(
               skillId: undefined,
               subSkillId: id,
             });
-          } catch {}
+          } catch (e) {
+            console.error('SubSkill Error:', e);
+          }
         }
       }
 
@@ -97,7 +122,9 @@ export async function registerUserAction(
               title: img.title || undefined,
               detail: img.detail || undefined,
             });
-          } catch {}
+          } catch (e) {
+            console.error('Image Error:', e);
+          }
         }
       }
     } else if (
@@ -120,12 +147,14 @@ export async function registerUserAction(
       });
     }
 
+    await signIn('credentials', {
+      email: data.email,
+      password: data.password,
+      redirect: false,
+    });
+
     return {
       success: true,
-      data: {
-        user,
-        token: generateToken(user.id, user.accountType),
-      },
       message: 'Account created successfully',
     };
   } catch (error: unknown) {

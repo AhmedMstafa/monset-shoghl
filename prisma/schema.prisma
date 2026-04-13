@@ -93,6 +93,7 @@ model User {
   phone         String          @unique
   email         String          @unique
   password      String
+  fullName      String?
   image         String?
   accountType   AccountType
   accountStatus AccountStatus   @default(ACTIVE)

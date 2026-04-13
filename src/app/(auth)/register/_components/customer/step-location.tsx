@@ -10,6 +10,7 @@ import arabicLocale from 'i18n-iso-countries/langs/ar.json';
 import {
   updateLocation,
   updateCustomerProfile,
+  resetRegistration,
 } from '@/redux/features/auth-registration-slice';
 import { registerUserAction } from '@/lib/actions/register';
 import { MasterRegistrationInput } from '@/lib/validations/auth';
@@ -23,7 +24,7 @@ import FormFooter from '../form/form-footer';
 import FormBTN from '../form/form-btn';
 import FormLabel from '../form/form-label';
 import LocationFields from '../form/location-input';
-
+import router from 'next/router';
 countriesIcons.registerLocale(arabicLocale);
 const ALL_COUNTRIES_STATIC = Country.getAllCountries();
 
@@ -106,7 +107,9 @@ export default function CustomerLocation({
 
         if (result.success) {
           toast.success(result.message);
-          window.location.assign('/login');
+          window.location.assign('/');
+
+          dispatch(resetRegistration());
         } else {
           toast.error(result.message);
         }
