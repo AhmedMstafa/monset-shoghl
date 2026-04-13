@@ -7,6 +7,7 @@ const v = arMessages.auth.register.validations;
 export const userSchema = z.object({
   phone: z.string().min(10, v.phone_invalid),
   email: z.email(v.email_invalid),
+  fullName: z.string().min(2).max(100).optional(),
   password: z.string().min(8, v.password_min),
   accountType: z.enum(client.AccountType),
   entityType: z.enum(client.UserEntityType).optional(),

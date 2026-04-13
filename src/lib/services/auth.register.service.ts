@@ -9,6 +9,7 @@ const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN
 export interface TokenPayload {
   userId: number;
   accountType: client.AccountType;
+  image?: string;
   iat?: number;
   exp?: number;
 }

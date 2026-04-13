@@ -9,7 +9,10 @@ import arabicLocale from 'i18n-iso-countries/langs/ar.json';
 
 import { registerUserAction } from '@/lib/actions/register';
 import { MasterRegistrationInput } from '@/lib/validations/auth';
-import { updateLocation } from '@/redux/features/auth-registration-slice';
+import {
+  resetRegistration,
+  updateLocation,
+} from '@/redux/features/auth-registration-slice';
 import { toast } from 'sonner';
 
 import Form from '../form';
@@ -20,6 +23,7 @@ import FormBTN from '../form/form-btn';
 import LocationFields from '../form/location-input';
 import FormLabel from '../form/form-label';
 import dictData from '@/dictionaries/ar.json';
+import router from 'next/router';
 
 countriesIcons.registerLocale(arabicLocale);
 
@@ -98,7 +102,9 @@ export default function CompanyLocation({ onPrev }: CompanyLocationProps) {
 
         if (result.success) {
           toast.success(result.message);
-          window.location.assign('/login');
+          window.location.assign('/');
+
+          dispatch(resetRegistration());
         } else {
           toast.error(result.message);
           if (result.errors) {
