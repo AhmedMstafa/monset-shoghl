@@ -18,6 +18,24 @@
     "userName": " ",
     "Or": "أو"
   },
+  "ad": {
+    "pageTitle": "أضف إعلان..",
+    "pageDescription": "هناك حقيقة مثبتة منذ زمن طويل وهي أن المحتوى المقروء لصفحة ما سيلهي القارئ عن التركيز على الشكل الخارجي للنص أو شكل توضع الفقرات.",
+    "publishSuccess": "تم نشر الإعلان بنجاح",
+    "dbError": "خطأ في قاعدة البيانات: تأكد من صلاحية الحساب",
+    "serverError": "فشل الاتصال بالسيرفر",
+    "titleLabel": "عنوان الإعلان *",
+    "titlePlaceholder": "على سبيل المثال: بناء موقع على منصة الانترنت",
+    "descriptionLabel": "اكتب تفاصيل إعلان *",
+    "descriptionPlaceholder": "صف مشروعك هنا",
+    "priceLabel": "السعر",
+    "currency": "ريال",
+    "imagesLabel": "الصور",
+    "categoryLabel": "اختر التصنيف *",
+    "categoryPlaceholder": "التصنيف",
+    "publishing": "جاري النشر...",
+    "publish": "نشر"
+  },
   "footer": {
     "aboutShogl": "معلومات عن شغل",
     "faq": "الأسئلة الشائعة",
@@ -103,7 +121,7 @@
       },
       "entity": {
         "title": "هوية المشتغل",
-        "description": "هل أنت فرد أم مؤسسة/شركة؟",
+        "description": "هل أنت فرد أم مؤسسة/ شركة؟",
         "individual": "حساب فرد",
         "company": "حساب شركة",
         "back": "رجوع",

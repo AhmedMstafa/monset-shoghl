@@ -1,8 +1,24 @@
-import { prisma } from '@/lib/prisma';
+import { Pool } from 'pg';
+import { PrismaPg } from '@prisma/adapter-pg';
+import * as client from '../generated/prisma/client';
+import * as dotenv from 'dotenv';
+
+dotenv.config();
+
+const connectionString = process.env.DATABASE_URL;
+
+if (!connectionString) {
+  throw new Error('DATABASE_URL is not defined in .env file');
+}
+
+const pool = new Pool({ connectionString });
+const adapter = new PrismaPg(pool);
+const prisma = new client.PrismaClient({ adapter });
 
 async function main() {
   await prisma.subSkill.deleteMany({});
   await prisma.skill.deleteMany({});
+  await prisma.category.deleteMany({});
   await prisma.specialization.deleteMany({});
   await prisma.language.deleteMany({});
   await prisma.tag.deleteMany({});
@@ -12,6 +28,22 @@ async function main() {
   await prisma.customerProfile.deleteMany({});
   await prisma.companyDetails.deleteMany({});
   await prisma.user.deleteMany({});
+
+  await prisma.category.createMany({
+    data: [
+      { id: 1, name: 'برمجة وتطوير' },
+      { id: 2, name: 'تصميم وجرافيك' },
+      { id: 3, name: 'تسويق ومبيعات' },
+      { id: 4, name: 'كتابة وترجمة' },
+      { id: 5, name: 'هندسة وعمارة' },
+      { id: 6, name: 'حرف وصيانة منزلية' },
+      { id: 7, name: 'خدمات طبية' },
+      { id: 8, name: 'استشارات قانونية ومالية' },
+      { id: 9, name: 'تعليم وتدريب' },
+      { id: 10, name: 'توصيل ونقل' },
+    ],
+    skipDuplicates: true,
+  });
 
   await prisma.skill.createMany({
     data: [

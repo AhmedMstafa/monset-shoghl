@@ -25,7 +25,7 @@ export enum Routs {
   TERMS = 'terms-of-use',
   PARTNERS = 'partners',
   BLOG = 'blog',
-  ADD_POST = 'add-post',
+  ADD_POST = 'ad',
   PROFILE = 'profile',
   DASHBOARD = 'dashboard',
   SETTINGS = 'settings',
