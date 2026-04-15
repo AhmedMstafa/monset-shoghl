@@ -11,7 +11,6 @@ import { createCustomer } from '../services/customer.service';
 import { createCompany } from '../services/company.service';
 import { createWorkerProfileDetail } from '../services/worker-details.service';
 import { createPortfolioImage } from '../services/portfolio-image.service';
-
 import { signIn } from '@/lib/auth';
 
 export async function registerUserAction(
@@ -132,11 +131,67 @@ export async function registerUserAction(
       data.entityType === 'COMPANY' &&
       data.companyDetails
     ) {
+      // ✅ أنشئ WorkerProfile للشركة عشان تقدر تعمل Ads وProposals
+      await createWorker(user.id, {
+        firstName: data.companyDetails.companyName,
+        lastName: '',
+        gender: 'MALE',
+        nationality: data.companyDetails.nationality || '',
+        ...commonLocation,
+        ...connectUser,
+        jobTitle: 'Company',
+        bio: data.companyDetails.shortDescription || '',
+      });
+
+      // ✅ أنشئ CompanyDetails
       await createCompany(user.id, {
         ...data.companyDetails,
         ...commonLocation,
         ...connectUser,
       });
+
+      // ✅ أضف Skills للشركة
+      if (skills && skills.length > 0) {
+        for (const id of skills) {
+          try {
+            await createWorkerProfileDetail(user.id, {
+              skillId: id,
+              subSkillId: undefined,
+            });
+          } catch (e) {
+            console.error('Skill Error:', e);
+          }
+        }
+      }
+
+      // ✅ أضف SubSkills للشركة
+      if (subSkills && subSkills.length > 0) {
+        for (const id of subSkills) {
+          try {
+            await createWorkerProfileDetail(user.id, {
+              skillId: undefined,
+              subSkillId: id,
+            });
+          } catch (e) {
+            console.error('SubSkill Error:', e);
+          }
+        }
+      }
+
+      // ✅ أضف Portfolio للشركة
+      if (portfolioImages && portfolioImages.length > 0) {
+        for (const img of portfolioImages) {
+          try {
+            await createPortfolioImage(user.id, {
+              url: img.url,
+              title: img.title || undefined,
+              detail: img.detail || undefined,
+            });
+          } catch (e) {
+            console.error('Image Error:', e);
+          }
+        }
+      }
     } else if (data.accountType === 'CUSTOMER' && data.customerProfile) {
       const { gender, ...customerData } = data.customerProfile;
       await createCustomer(user.id, {

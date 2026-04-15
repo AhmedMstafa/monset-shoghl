@@ -3,8 +3,8 @@ import {
   CreateAdsInput,
   UpdateAdInput,
   CreateAttachmentInput,
-  UpdateAttachmentSchema,
-} from '../validators/ad.validator';
+  UpdateAttachmentInput,
+} from '../validations/ad.validator';
 
 export const AdService = {
   async create(workerId: number, data: CreateAdsInput) {
@@ -47,6 +47,7 @@ export const AdService = {
         deletedAt: null,
       },
       include: {
+        category: true,
         attachments: {
           where: { deletedAt: null },
           orderBy: { createdAt: 'desc' },
@@ -60,18 +61,22 @@ export const AdService = {
     return prisma.ad.findMany({
       where: {
         deletedAt: null,
+        isActive: true,
       },
       include: {
+        category: true,
         attachments: {
           where: { deletedAt: null },
           orderBy: { createdAt: 'desc' },
         },
         worker: {
-          select: {
-            userId: true,
-            firstName: true,
-            lastName: true,
-            jobTitle: true,
+          include: {
+            user: {
+              select: {
+                fullName: true,
+                image: true,
+              },
+            },
           },
         },
       },
@@ -88,17 +93,19 @@ export const AdService = {
       throw new Error('Ad not found or not owned by you');
     }
 
-    await prisma.ad.update({
-      where: { id: adId },
-      data: { deletedAt: new Date() },
-    });
-
-    await prisma.attachment.updateMany({
-      where: { adId, deletedAt: null },
-      data: { deletedAt: new Date() },
-    });
-
-    return { success: true };
+    return prisma.$transaction([
+      prisma.ad.update({
+        where: { id: adId },
+        data: {
+          deletedAt: new Date(),
+          isActive: false,
+        },
+      }),
+      prisma.attachment.updateMany({
+        where: { adId, deletedAt: null },
+        data: { deletedAt: new Date() },
+      }),
+    ]);
   },
 
   async addAttachment(
@@ -132,10 +139,11 @@ export const AdService = {
     });
   },
 
+  // تحديث مرفق
   async updateAttachment(
     attachmentId: number,
     workerId: number,
-    data: UpdateAttachmentSchema,
+    data: UpdateAttachmentInput,
   ) {
     const attachment = await prisma.attachment.findFirst({
       where: {
