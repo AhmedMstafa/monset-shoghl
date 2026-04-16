@@ -212,6 +212,7 @@ model SubSkill {
   skillId              Int
   skill                Skill                 @relation(fields: [skillId], references: [id])
   workerProfileDetails WorkerProfileDetail[]
+  orderRequiredSkills  OrderRequiredSkill[]
 }
 
 model Specialization {
@@ -270,39 +271,55 @@ model Order {
   id                 Int         @id @default(autoincrement())
   title              String
   description        String
-  budget             Float
-  expectedDuration   String
-  paymentId          String?     @unique
+  budget             Float?
+  expectedDuration   String?
   status             OrderStatus @default(OPEN)
   customerId         Int
   acceptedProposalId Int?        @unique
   createdAt          DateTime    @default(now())
   updatedAt          DateTime    @updatedAt
 
-  customer         CustomerProfile      @relation(fields: [customerId], references: [userId], onDelete: Cascade)
-  proposals        Proposal[]           @relation("OrderProposals")
-  acceptedProposal Proposal?            @relation("AcceptedProposal", fields: [acceptedProposalId], references: [id], onDelete: SetNull)
-  requiredSkills   OrderRequiredSkill[]
-  attachments      OrderAttachment[]
-  review           Review?
-  payments         Payment?
+  customer         CustomerProfile @relation(fields: [customerId], references: [userId], onDelete: Cascade)
+  proposals        Proposal[]      @relation("OrderProposals")
+  acceptedProposal Proposal?       @relation("AcceptedProposal", fields: [acceptedProposalId], references: [id], onDelete: SetNull)
+
+  requiredSkills OrderRequiredSkill[]
+
+  attachments OrderAttachment[]
+
+  review   Review?
+  payments Payment?
+
+  @@index([status])
+  @@index([customerId])
 }
 
 model OrderRequiredSkill {
-  id      Int   @id @default(autoincrement())
+  id      Int @id @default(autoincrement())
   orderId Int
-  skillId Int
-  order   Order @relation(fields: [orderId], references: [id])
-  skill   Skill @relation(fields: [skillId], references: [id])
 
-  @@unique([orderId, skillId])
+  skillId    Int?
+  subSkillId Int?
+
+  order    Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  skill    Skill?    @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  subSkill SubSkill? @relation(fields: [subSkillId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@index([skillId])
+  @@index([subSkillId])
 }
 
 model OrderAttachment {
-  id      Int    @id @default(autoincrement())
-  orderId Int
-  fileUrl String
-  order   Order  @relation(fields: [orderId], references: [id])
+  id        Int            @id @default(autoincrement())
+  orderId   Int
+  fileUrl   String
+  fileType  AttachmentType @default(FILE)
+  createdAt DateTime       @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
 }
 
 model Proposal {

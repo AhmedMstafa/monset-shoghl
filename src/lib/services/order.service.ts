@@ -1,43 +1,57 @@
 import { prisma, client } from '@/lib/prisma';
 import { NotificationService } from './notification.service';
-
-type CreateOrderInput = {
-  title: string;
-  description: string;
-  budget: number;
-  expectedDuration: string;
-  skills?: number[];
-};
-
-type UpdateOrderInput = {
-  title?: string;
-  description?: string;
-  budget?: number;
-  expectedDuration?: string;
-  skills?: number[];
-};
+import {
+  CreateOrderInput,
+  UpdateOrderInput,
+} from '@/lib/validations/order.validator';
 
 export async function createOrder(customerId: number, data: CreateOrderInput) {
-  // await prisma.skill.createMany({
-  //   data: [{ name: 'Design' }, { name: 'Programming' }, { name: 'Marketing' }],
-  // });
+  let skillsData: { skillId: number; subSkillId: number | null }[] = [];
+
+  if (data.subSkillIds && data.subSkillIds.length > 0 && data.skillIds?.[0]) {
+    const mainSkillId = data.skillIds[0];
+
+    skillsData = data.subSkillIds.map((subId) => ({
+      skillId: mainSkillId,
+      subSkillId: subId,
+    }));
+  } else if (data.skillIds && data.skillIds.length > 0) {
+    skillsData = data.skillIds.map((skillId) => ({
+      skillId: skillId,
+      subSkillId: null,
+    }));
+  }
 
   const order = await prisma.order.create({
     data: {
       title: data.title,
       description: data.description,
-      budget: data.budget,
+      budget: data.budget ? Number(data.budget) : null,
       expectedDuration: data.expectedDuration,
+      status: data.status,
       customerId: customerId,
+
       requiredSkills:
-        data.skills && data.skills.length > 0
+        skillsData.length > 0
           ? {
-              create: data.skills.map((skillId) => ({ skillId })),
+              create: skillsData,
+            }
+          : undefined,
+
+      attachments:
+        data.attachments && data.attachments.length > 0
+          ? {
+              createMany: {
+                data: data.attachments.map((att) => ({
+                  fileUrl: att.url,
+                  fileType: att.type,
+                })),
+              },
             }
           : undefined,
     },
     include: {
-      requiredSkills: { include: { skill: true } },
+      requiredSkills: { include: { skill: true, subSkill: true } },
       attachments: true,
       customer: true,
     },
@@ -58,7 +72,7 @@ export async function findOrderById(orderId: number) {
   return prisma.order.findUnique({
     where: { id: orderId },
     include: {
-      requiredSkills: { include: { skill: true } },
+      requiredSkills: { include: { skill: true, subSkill: true } },
       attachments: true,
       customer: true,
     },
@@ -69,7 +83,7 @@ export async function findCustomerOrders(customerId: number) {
   return prisma.order.findMany({
     where: { customerId },
     include: {
-      requiredSkills: { include: { skill: true } },
+      requiredSkills: { include: { skill: true, subSkill: true } },
       attachments: true,
       customer: true,
     },
@@ -81,7 +95,7 @@ export async function findAllOrders() {
   return prisma.order.findMany({
     orderBy: { createdAt: 'desc' },
     include: {
-      requiredSkills: { include: { skill: true } },
+      requiredSkills: { include: { skill: true, subSkill: true } },
       attachments: true,
       customer: true,
     },
@@ -107,13 +121,26 @@ export async function updateOrder(
     data: {
       title: data.title,
       description: data.description,
-      budget: data.budget,
+      budget: data.budget ? Number(data.budget) : undefined,
       expectedDuration: data.expectedDuration,
+      status: data.status,
 
-      ...(data.skills && {
+      ...(data.skillIds && {
         requiredSkills: {
           deleteMany: {},
-          create: data.skills.map((skillId) => ({ skillId })),
+          create: data.skillIds.map((skillId) => ({ skillId })),
+        },
+      }),
+
+      ...(data.attachments && {
+        attachments: {
+          deleteMany: {},
+          createMany: {
+            data: data.attachments.map((att) => ({
+              fileUrl: att.url,
+              fileType: att.type,
+            })),
+          },
         },
       }),
     },
@@ -130,6 +157,7 @@ export async function closeOrder(orderId: number, customerId: number) {
   if (order.status !== 'IN_PROGRESS') {
     throw new Error('Order must be in progress to be closed');
   }
+
   return prisma.order.update({
     where: { id: orderId },
     data: { status: 'CLOSED' },
