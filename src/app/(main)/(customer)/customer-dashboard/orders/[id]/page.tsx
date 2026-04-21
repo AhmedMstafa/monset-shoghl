@@ -1,0 +1,330 @@
+import {
+  Clock,
+  Paperclip,
+  Share2,
+  Facebook,
+  Twitter,
+  Linkedin,
+  ChevronLeft,
+  Star,
+  Globe,
+  ShieldCheck,
+} from 'lucide-react';
+import * as OrderService from '@/lib/services/order.service';
+import * as ProposalService from '@/lib/services/proposal.service';
+import { auth } from '@/lib/auth';
+import { notFound, redirect } from 'next/navigation';
+import Link from 'next/link';
+import OrderActions from '@/components/order-actions';
+import ProposalActions from '@/components/proposal-actions';
+import dictionary from '@/dictionaries/ar.json';
+
+type Props = {
+  params: Promise<{ id: string }>;
+};
+
+export default async function CustomerOrderPage({ params }: Props) {
+  const t = dictionary.orderPage;
+  const tp = dictionary.proposals;
+
+  const { id } = await params;
+  const orderId = parseInt(id);
+  const session = await auth();
+
+  if (!session?.user || session.user.accountType !== 'CUSTOMER') {
+    redirect('/login');
+  }
+
+  const [order, proposals] = await Promise.all([
+    OrderService.findOrderById(orderId),
+    ProposalService.getOrderProposals(orderId),
+  ]);
+
+  if (!order) return notFound();
+
+  const customerId = parseInt(session.user.id);
+  const isOwner = order.customerId === customerId;
+
+  if (!isOwner) redirect('/customer-dashboard/orders');
+
+  // Logic لترجمة الحالة والألوان
+  const statusLabel =
+    t.statuses[order.status as keyof typeof t.statuses] || t.statuses.CANCELLED;
+
+  const statusColor =
+    order.status === 'OPEN'
+      ? 'text-[#1ebba3]'
+      : order.status === 'IN_PROGRESS'
+        ? 'text-blue-500'
+        : 'text-[#A0AEC0]';
+
+  return (
+    <div className="min-h-screen bg-[#F4F7F6] pb-16 pt-4 font-sans antialiased">
+      <div className="container mx-auto px-4 max-w-[1100px]">
+        {/* Breadcrumbs */}
+        <nav className="flex items-center gap-1 text-[11px] text-[#A0AEC0] mb-4 justify-start">
+          <Link
+            href="/customer-dashboard/orders"
+            className="hover:text-[#1ebba3] transition-colors"
+          >
+            {t.breadcrumb.orders}
+          </Link>
+          <ChevronLeft size={10} />
+          <Link href="#" className="hover:text-[#1ebba3] transition-colors">
+            {t.breadcrumb.programming}
+          </Link>
+          <ChevronLeft size={10} />
+          <span className="text-[#718096]">{t.breadcrumb.webDesign}</span>
+        </nav>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          {/* الشريط الجانبي */}
+          <div className="lg:col-span-3 space-y-4">
+            <div className="bg-white rounded-md shadow-sm border border-[#EDF2F7] p-5 text-right">
+              <h3 className="font-bold text-[#4A5568] text-[13px] mb-4 border-b border-[#F7FAFC] pb-2">
+                {t.sidebar.detailsTitle}
+              </h3>
+              <div className="space-y-4">
+                <div className="flex justify-between items-center text-[12px]">
+                  <span className={`font-bold ${statusColor}`}>
+                    {statusLabel}
+                  </span>
+                  <span className="text-[#A0AEC0]">
+                    {t.sidebar.statusLabel}
+                  </span>
+                </div>
+                <div className="flex justify-between items-center text-[12px]">
+                  <span className="font-bold text-[#4A5568]">
+                    {proposals.length}
+                  </span>
+                  <span className="text-[#A0AEC0]">
+                    {t.sidebar.proposalsCount}
+                  </span>
+                </div>
+                {order.budget && (
+                  <div className="flex justify-between items-center text-[12px]">
+                    <span className="font-bold text-[#4A5568]">
+                      {order.budget} {t.sidebar.currency}
+                    </span>
+                    <span className="text-[#A0AEC0]">
+                      {t.sidebar.budgetLabel}
+                    </span>
+                  </div>
+                )}
+                <div className="flex justify-between items-center text-[12px]">
+                  <span className="font-bold text-[#4A5568]">
+                    {t.sidebar.locationValue}
+                  </span>
+                  <span className="text-[#A0AEC0]">
+                    {t.sidebar.locationLabel}
+                  </span>
+                </div>
+                <div className="flex justify-between items-center text-[12px]">
+                  <span className="font-bold text-[#4A5568]">
+                    {t.sidebar.timeAgo}
+                  </span>
+                  <span className="text-[#A0AEC0]">
+                    {t.sidebar.publishDateLabel}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex justify-center gap-3 mt-8 pt-4 border-t border-[#F7FAFC]">
+                {[Facebook, Twitter, Linkedin, Share2].map((Icon, i) => (
+                  <div
+                    key={i}
+                    className="w-8 h-8 rounded border border-[#E2E8F0] flex items-center justify-center text-[#A0AEC0] hover:text-[#1ebba3] hover:border-[#1ebba3] transition-colors cursor-pointer"
+                  >
+                    <Icon size={14} />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <OrderActions
+              orderId={order.id}
+              customerId={order.customerId}
+              status={order.status}
+              initialData={{
+                title: order.title,
+                description: order.description,
+                budget: order.budget ?? 0,
+              }}
+            />
+          </div>
+
+          {/* المحتوى الرئيسي */}
+          <div className="lg:col-span-9 space-y-5 text-right">
+            <div className="bg-white rounded-md shadow-sm border border-[#EDF2F7] overflow-hidden">
+              <div className="p-8">
+                <h1 className="text-[16px] font-bold text-[#2D3748] mb-4">
+                  {order.title}
+                </h1>
+                <p className="text-[#718096] leading-[1.9] text-[13px] mb-8 whitespace-pre-wrap">
+                  {order.description}
+                </p>
+
+                {order.requiredSkills?.length > 0 && (
+                  <div className="flex flex-wrap gap-2 mb-4 justify-end">
+                    {order.requiredSkills.map((skillItem: any) => (
+                      <span
+                        key={skillItem.id}
+                        className="text-[#A0AEC0] text-[12px] hover:text-[#1ebba3] cursor-pointer transition-colors"
+                      >
+                        {skillItem.skill?.name} ,
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {order.attachments?.length > 0 && (
+                <div className="bg-[#FBFDFD] px-8 py-5 border-t border-[#F7FAFC]">
+                  <h4 className="text-[13px] font-bold mb-3 text-[#4A5568]">
+                    {t.content.attachmentsTitle}
+                  </h4>
+                  <div className="space-y-2">
+                    {order.attachments.map((file: any) => (
+                      <a
+                        key={file.id}
+                        href={file.fileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 justify-end text-[#718096] hover:text-[#1ebba3] cursor-pointer transition-colors"
+                      >
+                        <span className="text-[11px] underline">
+                          {file.fileUrl.split('/').pop() ||
+                            t.content.defaultFileName}
+                        </span>
+                        <Paperclip size={14} />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="mt-2">
+              <h3 className="text-[14px] font-bold text-[#2D3748] mb-4">
+                {t.content.proposalsTitle}
+              </h3>
+
+              {proposals.length === 0 ? (
+                <div className="bg-white rounded-md border border-[#EDF2F7] shadow-sm p-8 text-center text-[#A0AEC0] text-[13px]">
+                  {t.content.noProposals}
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {proposals.map((bid: any) => (
+                    <div
+                      key={bid.id}
+                      className={`bg-white rounded-md border shadow-sm p-6 transition-all ${bid.status === 'ACCEPTED' ? 'border-[#1ebba3]/40' : 'border-[#EDF2F7]'}`}
+                    >
+                      <div className="flex justify-between items-start mb-6">
+                        <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-1 text-[#F6AD55] text-[11px] font-bold">
+                            <span>
+                              {bid.worker.ratingQuality?.toFixed(1) || '0.0'}(
+                              {bid.worker.completedJobs || 0})
+                            </span>
+                            <Star size={12} fill="currentColor" />
+                          </div>
+                          <ShieldCheck size={16} className="text-[#1ebba3]" />
+                        </div>
+
+                        <div className="flex gap-3 items-center">
+                          <div className="text-right">
+                            <h4 className="font-bold text-[#2D3748] text-[13px]">
+                              {bid.worker.firstName} {bid.worker.lastName}
+                            </h4>
+                            <span className="text-[11px] text-[#A0AEC0]">
+                              {bid.worker.jobTitle || tp.freelancer}
+                            </span>
+                          </div>
+                          <div className="w-11 h-11 rounded-full overflow-hidden border border-[#EDF2F7] bg-[#F7FAFC] flex items-center justify-center shrink-0">
+                            {bid.worker.user?.image ? (
+                              <img
+                                src={bid.worker.user.image}
+                                alt="avatar"
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              <span className="text-[#A0AEC0] text-[15px] font-bold">
+                                {bid.worker.firstName?.[0]}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex border border-[#EDF2F7] rounded-md overflow-hidden mb-6">
+                        <div className="flex-1 p-3 bg-[#FBFDFD] border-l border-[#EDF2F7] text-center">
+                          <p className="text-[10px] text-[#A0AEC0] mb-1">
+                            {tp.durationLabel}
+                          </p>
+                          <div className="flex items-center justify-center gap-2">
+                            <span className="text-[13px] font-bold text-[#4A5568]">
+                              {bid.duration} {tp.durationValue}
+                            </span>
+                            <Clock size={14} className="text-[#1ebba3]" />
+                          </div>
+                        </div>
+                        <div className="flex-1 p-3 bg-[#FBFDFD] text-center">
+                          <p className="text-[10px] text-[#A0AEC0] mb-1">
+                            {tp.priceLabel}
+                          </p>
+                          <div className="flex items-center justify-center gap-2">
+                            <span className="text-[13px] font-bold text-[#1ebba3]">
+                              {bid.price} {tp.currency}
+                            </span>
+                            <Globe size={14} className="text-[#1ebba3]" />
+                          </div>
+                        </div>
+                      </div>
+
+                      {bid.status === 'PENDING' &&
+                        (order.status === 'OPEN' ||
+                          order.status === 'PAUSED') && (
+                          <ProposalActions
+                            proposalId={bid.id}
+                            orderId={order.id}
+                            customerId={order.customerId}
+                          />
+                        )}
+
+                      {bid.status !== 'PENDING' && (
+                        <div
+                          className={`text-center py-2 rounded-md text-[12px] font-bold mb-6 ${bid.status === 'ACCEPTED' ? 'bg-green-50 text-green-600' : bid.status === 'REJECTED' ? 'bg-red-50 text-red-500' : 'bg-gray-50 text-[#A0AEC0]'}`}
+                        >
+                          {bid.status === 'ACCEPTED'
+                            ? tp.accepted
+                            : bid.status === 'REJECTED'
+                              ? tp.rejected
+                              : tp.cancelled}
+                        </div>
+                      )}
+
+                      <p className="text-[12px] text-[#718096] leading-relaxed mb-4">
+                        {bid.description}
+                      </p>
+
+                      <div className="flex items-center justify-between border-t border-[#F7FAFC] pt-4">
+                        <button className="text-[11px] text-[#1ebba3] font-bold hover:underline transition-all">
+                          {tp.writeInquiry}
+                        </button>
+                        <div className="flex items-center gap-2 text-[#A0AEC0] text-[10px]">
+                          <span>{tp.timeAgo}</span>
+                          <Clock size={12} />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
