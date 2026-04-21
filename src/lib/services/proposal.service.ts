@@ -1,14 +1,10 @@
 import { prisma, client } from '../prisma';
 import { NotificationService } from './notification.service';
-
+import { CreateProposalInput } from '@/lib/validations/proposal.validator';
 export async function createProposal(
   orderId: number,
   workerId: number,
-  data: {
-    price: number;
-    duration: string;
-    description: string;
-  },
+  data: CreateProposalInput,
 ) {
   const order = await prisma.order.findUnique({
     where: { id: orderId },

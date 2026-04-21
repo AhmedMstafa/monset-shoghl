@@ -54,6 +54,260 @@
     "serverError": "حدث خطأ في السيرفر",
     "dbError": "حدث خطأ أثناء إرسال الطلب"
   },
+  "ordersList": {
+    "pageTitle": "الطلبات المتاحة",
+    "searchPlaceholder": "ابحث في الطلبات...",
+    "filterTitle": "الأشغال والمجالات",
+    "priceFilter": "تحديد السعر",
+    "from": "من",
+    "to": "إلى",
+    "resetFilters": "إعادة ضبط الفلاتر",
+    "noProjects": "مفيش مشاريع مطابقة للبحث حالياً",
+    "myOrder": "طلبي",
+    "openProject": "مشروع مفتوح",
+    "offers": "عروض",
+    "postedSince": "نُشر",
+    "sortLatest": "الترتيب: الأحدث",
+    "currency": "ريال"
+  },
+  "orderStatus": {
+    "OPEN": "مفتوح",
+    "PAUSED": "متوقف",
+    "IN_PROGRESS": "قيد التنفيذ",
+    "CLOSED": "مغلق",
+    "CANCELLED": "ملغي"
+  },
+  "durations": {
+    "LESS_THAN_A_WEEK": "أقل من أسبوع",
+    "ONE_TO_TWO_WEEKS": "أسبوع إلى أسبوعين",
+    "TWO_TO_FOUR_WEEKS": "أسبوعين إلى شهر",
+    "ONE_TO_THREE_MONTHS": "شهر إلى 3 أشهر",
+    "MORE_THAN_THREE_MONTHS": "أكثر من 3 أشهر"
+  },
+  "orderPage": {
+    "details": "التفاصيل",
+    "statusLabel": "حالة العرض",
+    "offersCount": "عدد العروض",
+    "budget": "الميزانية",
+    "duration": "المدة المتوقعة",
+    "publishDate": "تاريخ النشر",
+    "owner": "صاحب الطلب",
+    "verifiedCustomer": "عميل موثق",
+    "attachments": "الملفات المرفقة",
+    "attachment": "ملف مرفق",
+    "addOfferNow": "أضف عرضك الآن",
+    "loginToOffer": "لتقديم عرض لهذا الطلب تأكد من تسجيل الدخول أولاً",
+    "loginBtn": "تسجيل الدخول",
+    "noAccount": "ليس لديك حساب؟",
+    "registerNow": "سجل الآن مجاناً",
+    "proposals": "العروض المقدمة",
+    "proposal": "عرض مقدم",
+    "loginToSeeOffers": "سجّل دخولك لعرض تفاصيل العروض المقدمة",
+    "time": {
+      "now": "الآن",
+      "before": "قبل",
+      "minute": "دقيقة",
+      "hour": "ساعة",
+      "day": "يوم",
+      "month": "شهر"
+    },
+    "breadcrumb": {
+      "orders": "الاعلانات",
+      "programming": "برمجة",
+      "webDesign": "تصميم مواقع"
+    },
+    "sidebar": {
+      "detailsTitle": "التفاصيل",
+      "statusLabel": "حالة العرض",
+      "proposalsCount": "عدد العروض",
+      "budgetLabel": "الميزانية",
+      "locationLabel": "المكان",
+      "publishDateLabel": "تاريخ النشر",
+      "currency": "ريال",
+      "locationValue": "السعودية، الرياض",
+      "timeAgo": "قبل 30 دقيقة"
+    },
+    "content": {
+      "attachmentsTitle": "الملفات المرفقة",
+      "defaultFileName": "ملف مرفق",
+      "proposalsTitle": "العروض المقدمة",
+      "noProposals": "لا توجد عروض حتى الآن"
+    },
+    "statuses": {
+      "OPEN": "تلقي العروض",
+      "PAUSED": "متوقف",
+      "IN_PROGRESS": "قيد التنفيذ",
+      "CLOSED": "مغلق",
+      "CANCELLED": "ملغي"
+    }
+  },
+  "proposals": {
+    "freelancer": "فريلانسر",
+    "durationLabel": "مدة التنفيذ",
+    "durationValue": "ايام",
+    "priceLabel": "قيمة العرض",
+    "currency": "ريال",
+    "accepted": "✓ تم قبول هذا العرض",
+    "rejected": "✗ تم رفض هذا العرض",
+    "cancelled": "ملغي من الفريلانسر",
+    "writeInquiry": "اكتب استفسارك",
+    "timeAgo": "قبل 30 دقيقة"
+  },
+  "proposalStatus": {
+    "ACCEPTED": "تم قبول هذا العرض",
+    "REJECTED": "تم رفض هذا العرض",
+    "CANCELLED": "ملغي من الفريلانسر",
+    "PENDING": "قيد الانتظار"
+  },
+  "customerOrder": {
+    "breadcrumbBase": "لوحة التحكم",
+    "sidebar": {
+      "location": "المكان",
+      "saudiArabia": "السعودية",
+      "riyadh": "الرياض"
+    },
+    "proposalsSection": {
+      "title": "العروض المقدمة",
+      "noProposals": "لا توجد عروض حتى الآن",
+      "days": "أيام",
+      "executionPeriod": "مدة التنفيذ",
+      "proposalValue": "قيمة العرض",
+      "freelancer": "فريلانسر",
+      "writeInquiry": "اكتب استفسارك"
+    }
+  },
+
+  "customerCard": {
+    "title": "صاحب الطلب",
+    "verified": "عميل موثق",
+    "completionRate": "نسبة الإتمام",
+    "country": "الدولة"
+  },
+  "workerOrder": {
+    "expectedDuration": "المدة المتوقعة"
+  },
+
+  "orderActions": {
+    "editOrder": "تعديل الإعلان",
+    "cancelEdit": "إلغاء التعديل",
+    "titleLabel": "عنوان الإعلان",
+    "titlePlaceholder": "أدخل عنوان الإعلان",
+    "budgetLabel": "الميزانية (ريال)",
+    "budgetPlaceholder": "أدخل الميزانية",
+    "descLabel": "وصف الإعلان",
+    "descPlaceholder": "أدخل وصف الإعلان",
+    "save": "حفظ التعديلات",
+    "saving": "جاري الحفظ...",
+    "cancel": "إلغاء",
+    "activate": "تفعيل",
+    "pause": "إيقاف",
+    "delete": "حذف",
+    "deleting": "جاري...",
+    "confirmDelete": "هل أنت متأكد من حذف هذا الإعلان؟",
+    "messages": {
+      "updateSuccess": "تم تحديث الإعلان بنجاح",
+      "updateError": "حدث خطأ أثناء التحديث",
+      "serverError": "فشل الاتصال بالسيرفر",
+      "activateSuccess": "تم تفعيل الإعلان",
+      "pauseSuccess": "تم إيقاف الإعلان مؤقتاً",
+      "statusError": "حدث خطأ أثناء تغيير الحالة",
+      "deleteSuccess": "تم حذف الإعلان",
+      "deleteError": "حدث خطأ أثناء الحذف"
+    }
+  },
+
+  "proposalActions": {
+    "accept": "قبول",
+    "accepting": "جاري القبول...",
+    "reject": "رفض",
+    "rejecting": "جاري الرفض...",
+    "messages": {
+      "acceptSuccess": "تم قبول العرض بنجاح ✓",
+      "acceptError": "حدث خطأ أثناء القبول",
+      "rejectSuccess": "تم رفض العرض",
+      "rejectError": "حدث خطأ أثناء الرفض",
+      "serverError": "فشل الاتصال بالسيرفر"
+    }
+  },
+
+  "workerProposal": {
+    "validation": {
+      "invalidPrice": "أدخل قيمة صحيحة",
+      "priceMin": "القيمة يجب أن تكون أكبر من 0",
+      "durationRequired": "أدخل مدة التنفيذ",
+      "descMin": "اكتب تفاصيل عرضك (10 أحرف على الأقل)"
+    },
+    "messages": {
+      "sendSuccess": "تم إرسال عرضك بنجاح!",
+      "sendError": "حدث خطأ أثناء إرسال العرض",
+      "cancelConfirm": "هل أنت متأكد من إلغاء عرضك؟",
+      "cancelSuccess": "تم إلغاء عرضك",
+      "error": "حدث خطأ",
+      "serverError": "فشل الاتصال بالسيرفر",
+      "notOpen": "هذا الإعلان لا يقبل عروضاً حالياً"
+    },
+    "states": {
+      "acceptedTitle": "تم قبول عرضك!",
+      "rejectedTitle": "تم رفض عرضك",
+      "cancelledTitle": "تم إلغاء عرضك",
+      "newOfferTitle": "أضف عرضك الآن",
+      "currentOfferTitle": "عرضك الحالي",
+      "waiting": "في انتظار رد صاحب الإعلان",
+      "tryOtherOrders": "يمكنك تقديم عرض جديد على إعلانات أخرى"
+    },
+    "form": {
+      "priceLabel": "قيمة العرض",
+      "durationLabel": "مدة التنفيذ",
+      "descLabel": "تفاصيل العرض",
+      "pricePlaceholder": "000",
+      "durationPlaceholder": "000",
+      "currency": "ريال",
+      "day": "يوم",
+      "days": "ايام",
+      "sendBtn": "ارسال",
+      "sending": "جاري الإرسال...",
+      "cancelBtn": "إلغاء عرضي",
+      "cancelling": "جاري الإلغاء..."
+    }
+  },
+
+  "workerOrderPage": {
+    "breadcrumbs": {
+      "ads": "الاعلانات",
+      "programming": "برمجة",
+      "webDesign": "تصميم مواقع"
+    },
+    "detailsCard": {
+      "title": "التفاصيل",
+      "statusLabel": "حالة العرض",
+      "proposalsCount": "عدد العروض",
+      "budget": "الميزانية",
+      "expectedDuration": "المدة المتوقعة",
+      "locationLabel": "المكان",
+      "locationValue": "السعودية، الرياض",
+      "publishDateLabel": "تاريخ النشر",
+      "publishDateValue": "قبل 30 دقيقة",
+      "currency": "ريال"
+    },
+    "customerCard": {
+      "title": "صاحب الطلب",
+      "verified": "عميل موثق",
+      "completionRate": "نسبة الإتمام",
+      "countryLabel": "الدولة",
+      "defaultCountry": "السعودية"
+    },
+    "projectCard": {
+      "attachments": "الملفات المرفقة",
+      "fallbackFileName": "ملف مرفق"
+    },
+    "statuses": {
+      "OPEN": "تلقي العروض",
+      "PAUSED": "متوقف",
+      "IN_PROGRESS": "قيد التنفيذ",
+      "CLOSED": "مغلق",
+      "CANCELLED": "ملغي"
+    }
+  },
   "footer": {
     "aboutShogl": "معلومات عن شغل",
     "faq": "الأسئلة الشائعة",

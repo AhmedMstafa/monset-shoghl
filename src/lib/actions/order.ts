@@ -10,6 +10,7 @@ import {
 import * as OrderService from '@/lib/services/order.service';
 import { ActionResponse } from '@/types/api';
 import { auth } from '../auth';
+import { client } from '../prisma';
 
 export async function createOrderAction(
   data: CreateOrderInput,
@@ -91,23 +92,62 @@ export async function updateOrderAction(
   }
 }
 
-export async function deleteOrderAction(
-  orderId: number,
-  customerId: number,
-): Promise<ActionResponse> {
+// export async function deleteOrderAction(
+//   orderId: number,
+//   customerId: number,
+// ): Promise<ActionResponse> {
+//   try {
+//     await OrderService.closeOrder(orderId, customerId);
+//     revalidatePath(`/orders/${orderId}`);
+//     revalidatePath('/orders');
+//     return { success: true, message: 'Order deleted successfully!' };
+//   } catch (error: unknown) {
+//     console.error('Delete Order Action Error:', error);
+//     return {
+//       success: false,
+//       message:
+//         error instanceof Error ? error.message : 'Failed to delete order',
+//     };
+//   }
+// }
+
+export async function getCustomerOrdersAction(): Promise<ActionResponse> {
+  const session = await auth();
+
+  if (!session?.user || session.user.accountType !== 'CUSTOMER') {
+    return { success: false, message: 'Unauthorized' };
+  }
+
   try {
-    await OrderService.closeOrder(orderId, customerId);
-    revalidatePath(`/orders/${orderId}`);
-    revalidatePath('/orders');
-    return { success: true, message: 'Order deleted successfully!' };
-  } catch (error: unknown) {
-    console.error('Delete Order Action Error:', error);
+    const customerId = parseInt(session.user.id);
+    const orders = await OrderService.findCustomerOrders(customerId);
+
+    return {
+      success: true,
+      data: orders,
+      message: 'Orders fetched successfully',
+    };
+  } catch (error) {
     return {
       success: false,
-      message:
-        error instanceof Error ? error.message : 'Failed to delete order',
+      message: 'Failed to fetch orders',
     };
   }
+}
+
+export async function deleteOrderAction(orderId: number, customerId: number) {
+  await OrderService.deleteOrder(orderId, customerId);
+  revalidatePath('/orders');
+}
+
+export async function toggleOrderAction(
+  orderId: number,
+  customerId: number,
+  currentStatus: client.OrderStatus,
+) {
+  const newStatus = currentStatus === 'PAUSED' ? 'OPEN' : 'PAUSED';
+  await OrderService.toggleOrderStatus(orderId, customerId, newStatus);
+  revalidatePath(`/orders/${orderId}`);
 }
 
 export async function closeOrderAction(
@@ -122,6 +162,22 @@ export async function closeOrderAction(
     return {
       success: false,
       message: error instanceof Error ? error.message : 'Failed to close order',
+    };
+  }
+}
+
+export async function getPublicOrdersAction(): Promise<ActionResponse> {
+  try {
+    const orders = await OrderService.findAllOrders();
+    return {
+      success: true,
+      data: orders,
+      message: 'Orders fetched successfully',
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message: 'Failed to fetch orders',
     };
   }
 }

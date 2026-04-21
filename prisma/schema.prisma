@@ -7,6 +7,324 @@ datasource db {
   provider = "postgresql"
 }
 
+model User {
+  id              Int              @id @default(autoincrement())
+  phone           String           @unique
+  email           String           @unique
+  password        String
+  accountType     AccountType
+  accountStatus   AccountStatus    @default(ACTIVE)
+  entityType      UserEntityType?
+  isOnline        Boolean          @default(false)
+  lastSeen        DateTime?        @default(now())
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  image           String?
+  fullName        String?
+  companyDetails  CompanyDetails?
+  customerProfile CustomerProfile?
+  notifications   Notification[]
+  workerProfile   WorkerProfile?
+}
+
+model WorkerProfile {
+  userId               Int                   @id @map("user_id")
+  firstName            String
+  lastName             String
+  gender               Gender
+  nationality          String
+  country              String
+  city                 String
+  jobTitle             String
+  bio                  String
+  completedJobs        Int                   @default(0)
+  totalClients         Int                   @default(0)
+  ratingQuality        Float                 @default(0)
+  ratingPrice          Float                 @default(0)
+  ratingDelivery       Float                 @default(0)
+  district             String?
+  nationalId           String?
+  ads                  Ad[]
+  proposals            Proposal[]
+  reviews              Review[]              @relation("WorkerReviews")
+  user                 User                  @relation(fields: [userId], references: [id])
+  workerProfileDetails WorkerProfileDetail[]
+  skills               Skill[]               @relation("WorkerSkills")
+}
+
+model CustomerProfile {
+  userId         Int      @id @map("user_id")
+  firstName      String
+  lastName       String
+  gender         Gender
+  nationality    String
+  country        String
+  city           String
+  nationalId     String?
+  socialLinks    Json?
+  completionRate Float    @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  district       String?
+  user           User     @relation(fields: [userId], references: [id])
+  orders         Order[]
+  reviews        Review[] @relation("CustomerReviews")
+}
+
+model CompanyDetails {
+  userId                 Int      @id @map("user_id")
+  companyName            String
+  shortDescription       String?
+  about                  String?
+  commercialRecordNumber String?
+  nationality            String?
+  country                String
+  city                   String
+  district               String?
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+  user                   User     @relation(fields: [userId], references: [id])
+}
+
+model Skill {
+  id                   Int                   @id @default(autoincrement())
+  name                 String                @unique
+  createdAt            DateTime              @default(now())
+  orders               OrderRequiredSkill[]
+  subSkills            SubSkill[]
+  workerProfileDetails WorkerProfileDetail[]
+  workers              WorkerProfile[]       @relation("WorkerSkills")
+}
+
+model WorkerProfileDetail {
+  id                      Int                    @id @default(autoincrement())
+  workerId                Int
+  skillId                 Int?
+  skillProficiency        Float?
+  specializationId        Int?
+  languageId              Int?
+  languageProficiency     Float?
+  tagId                   Int?
+  portfolioId             Int?
+  verificationId          Int?
+  workerExternalProfileId Int?
+  subSkillId              Int?
+  language                Language?              @relation(fields: [languageId], references: [id])
+  portfolio               PortfolioImage?        @relation(fields: [portfolioId], references: [id])
+  skill                   Skill?                 @relation(fields: [skillId], references: [id])
+  specialization          Specialization?        @relation(fields: [specializationId], references: [id])
+  subSkill                SubSkill?              @relation(fields: [subSkillId], references: [id])
+  tag                     Tag?                   @relation(fields: [tagId], references: [id])
+  verification            Verification?          @relation(fields: [verificationId], references: [id])
+  workerExternalProfiles  WorkerExternalProfile? @relation(fields: [workerExternalProfileId], references: [id])
+  worker                  WorkerProfile          @relation(fields: [workerId], references: [userId])
+}
+
+model SubSkill {
+  id                   Int                   @id @default(autoincrement())
+  name                 String
+  skillId              Int
+  orderRequiredSkills  OrderRequiredSkill[]
+  skill                Skill                 @relation(fields: [skillId], references: [id])
+  workerProfileDetails WorkerProfileDetail[]
+}
+
+model Specialization {
+  id                   Int                   @id @default(autoincrement())
+  name                 String                @unique
+  workerProfileDetails WorkerProfileDetail[]
+}
+
+model Language {
+  id                   Int                   @id @default(autoincrement())
+  name                 String                @unique
+  workerProfileDetails WorkerProfileDetail[]
+}
+
+model Tag {
+  id                   Int                   @id @default(autoincrement())
+  name                 String                @unique
+  imageUrl             String?
+  workerProfileDetails WorkerProfileDetail[]
+}
+
+model PortfolioImage {
+  id                   Int                   @id @default(autoincrement())
+  url                  String
+  title                String?
+  detail               String?
+  workerProfileDetails WorkerProfileDetail[]
+}
+
+model Verification {
+  id                   Int                   @id @default(autoincrement())
+  type                 VerificationType
+  documentNumber       String?
+  documentUrl          String?
+  email                String?
+  status               VerificationStatus    @default(PENDING)
+  reviewedAt           DateTime?
+  workerProfileDetails WorkerProfileDetail[]
+}
+
+model WorkerExternalProfile {
+  id                    Int                   @id @default(autoincrement())
+  workerProfileDetailId Int?
+  platform              String
+  profileUrl            String
+  logoUrl               String?
+  createdAt             DateTime              @default(now())
+  updatedAt             DateTime              @updatedAt
+  workerProfileDetail   WorkerProfileDetail[]
+
+  @@unique([workerProfileDetailId, platform, profileUrl])
+}
+
+model Order {
+  id                 Int                  @id @default(autoincrement())
+  title              String
+  description        String
+  budget             Float?
+  expectedDuration   String?
+  status             OrderStatus          @default(OPEN)
+  customerId         Int
+  acceptedProposalId Int?                 @unique
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  deletedAt          DateTime?
+  acceptedProposal   Proposal?            @relation("AcceptedProposal", fields: [acceptedProposalId], references: [id])
+  customer           CustomerProfile      @relation(fields: [customerId], references: [userId], onDelete: Cascade)
+  attachments        OrderAttachment[]
+  requiredSkills     OrderRequiredSkill[]
+  payments           Payment?
+  proposals          Proposal[]           @relation("OrderProposals")
+  review             Review?
+
+  @@index([status])
+  @@index([customerId])
+}
+
+model OrderRequiredSkill {
+  id         Int       @id @default(autoincrement())
+  orderId    Int
+  skillId    Int?
+  subSkillId Int?
+  order      Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  skill      Skill?    @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  subSkill   SubSkill? @relation(fields: [subSkillId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@index([skillId])
+  @@index([subSkillId])
+}
+
+model OrderAttachment {
+  id        Int            @id @default(autoincrement())
+  orderId   Int
+  fileUrl   String
+  createdAt DateTime       @default(now())
+  fileType  AttachmentType @default(FILE)
+  order     Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+}
+
+model Proposal {
+  id              Int            @id @default(autoincrement())
+  orderId         Int
+  workerId        Int
+  price           Float
+  duration        String
+  description     String
+  status          ProposalStatus @default(PENDING)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  acceptedInOrder Order?         @relation("AcceptedProposal")
+  order           Order          @relation("OrderProposals", fields: [orderId], references: [id], onDelete: Cascade)
+  worker          WorkerProfile  @relation(fields: [workerId], references: [userId], onDelete: Cascade)
+
+  @@unique([orderId, workerId])
+}
+
+model Review {
+  id         Int             @id @default(autoincrement())
+  orderId    Int             @unique
+  customerId Int
+  workerId   Int
+  type       ReviewType      @default(CUSTOMER_TO_WORKER)
+  rating     Int
+  comment    String?
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+  customer   CustomerProfile @relation("CustomerReviews", fields: [customerId], references: [userId])
+  order      Order           @relation(fields: [orderId], references: [id])
+  worker     WorkerProfile   @relation("WorkerReviews", fields: [workerId], references: [userId])
+}
+
+model Payment {
+  id                      String        @id @default(uuid())
+  orderId                 Int           @unique
+  stripeCheckoutSessionId String?       @unique
+  stripePaymentIntentId   String?
+  amount                  Float
+  platformFee             Float?
+  workerAmount            Float?
+  currency                String        @default("usd")
+  status                  PaymentStatus @default(PENDING)
+  createdAt               DateTime      @default(now())
+  updatedAt               DateTime      @updatedAt
+  paidAt                  DateTime?
+  transferredAt           DateTime?
+  order                   Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model Ad {
+  id          Int           @id @default(autoincrement())
+  workerId    Int
+  title       String
+  description String
+  price       Float?
+  isActive    Boolean       @default(true)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+  categoryId  Int?
+  category    Category?     @relation(fields: [categoryId], references: [id])
+  worker      WorkerProfile @relation(fields: [workerId], references: [userId])
+  attachments Attachment[]
+}
+
+model Category {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+  ads  Ad[]
+}
+
+model Attachment {
+  id        Int            @id @default(autoincrement())
+  adId      Int
+  type      AttachmentType
+  url       String
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  deletedAt DateTime?
+  ad        Ad             @relation(fields: [adId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    Int
+  type      NotificationType
+  title     String
+  message   String
+  data      Json?
+  isRead    Boolean          @default(false)
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+  deletedAt DateTime?
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
 enum AccountType {
   CUSTOMER
   WORKER
@@ -34,6 +352,7 @@ enum OrderStatus {
   IN_PROGRESS
   CLOSED
   CANCELLED
+  PAUSED
 }
 
 enum ProposalStatus {
@@ -86,338 +405,4 @@ enum NotificationType {
   AD_APPROVED
   AD_REJECTED
   SYSTEM_ANNOUNCEMENT
-}
-
-model User {
-  id            Int             @id @default(autoincrement())
-  phone         String          @unique
-  email         String          @unique
-  password      String
-  fullName      String?
-  image         String?
-  accountType   AccountType
-  accountStatus AccountStatus   @default(ACTIVE)
-  entityType    UserEntityType?
-  isOnline      Boolean         @default(false)
-  lastSeen      DateTime?       @default(now())
-  createdAt     DateTime        @default(now())
-  updatedAt     DateTime        @updatedAt
-
-  workerProfile   WorkerProfile?
-  customerProfile CustomerProfile?
-  companyDetails  CompanyDetails?
-  notifications   Notification[]
-}
-
-model WorkerProfile {
-  userId         Int     @id @map("user_id")
-  firstName      String
-  lastName       String
-  gender         Gender
-  nationality    String
-  country        String
-  city           String
-  district       String?
-  nationalId     String?
-  jobTitle       String
-  bio            String
-  completedJobs  Int     @default(0)
-  totalClients   Int     @default(0)
-  ratingQuality  Float   @default(0)
-  ratingPrice    Float   @default(0)
-  ratingDelivery Float   @default(0)
-
-  user                 User                  @relation(fields: [userId], references: [id])
-  skills               Skill[]               @relation("WorkerSkills")
-  proposals            Proposal[]
-  reviews              Review[]              @relation("WorkerReviews")
-  ads                  Ad[]
-  workerProfileDetails WorkerProfileDetail[]
-}
-
-model CustomerProfile {
-  userId         Int      @id @map("user_id")
-  firstName      String
-  lastName       String
-  gender         Gender
-  nationality    String
-  country        String
-  city           String
-  district       String?
-  nationalId     String?
-  socialLinks    Json?
-  completionRate Float    @default(0)
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
-
-  user    User     @relation(fields: [userId], references: [id])
-  orders  Order[]
-  reviews Review[] @relation("CustomerReviews")
-}
-
-model CompanyDetails {
-  userId                 Int      @id @map("user_id")
-  companyName            String
-  shortDescription       String?
-  about                  String?
-  commercialRecordNumber String?
-  nationality            String?
-  country                String
-  city                   String
-  district               String?
-  createdAt              DateTime @default(now())
-  updatedAt              DateTime @updatedAt
-
-  user User @relation(fields: [userId], references: [id])
-}
-
-model Skill {
-  id                   Int                   @id @default(autoincrement())
-  name                 String                @unique
-  createdAt            DateTime              @default(now())
-  subSkills            SubSkill[]
-  orders               OrderRequiredSkill[]
-  workers              WorkerProfile[]       @relation("WorkerSkills")
-  workerProfileDetails WorkerProfileDetail[]
-}
-
-model WorkerProfileDetail {
-  id                      Int    @id @default(autoincrement())
-  workerId                Int
-  skillId                 Int?
-  subSkillId              Int?
-  skillProficiency        Float?
-  specializationId        Int?
-  languageId              Int?
-  languageProficiency     Float?
-  tagId                   Int?
-  portfolioId             Int?
-  verificationId          Int?
-  workerExternalProfileId Int?
-
-  worker                 WorkerProfile          @relation(fields: [workerId], references: [userId])
-  skill                  Skill?                 @relation(fields: [skillId], references: [id])
-  subSkill               SubSkill?              @relation(fields: [subSkillId], references: [id])
-  specialization         Specialization?        @relation(fields: [specializationId], references: [id])
-  language               Language?              @relation(fields: [languageId], references: [id])
-  tag                    Tag?                   @relation(fields: [tagId], references: [id])
-  portfolio              PortfolioImage?        @relation(fields: [portfolioId], references: [id])
-  verification           Verification?          @relation(fields: [verificationId], references: [id])
-  workerExternalProfiles WorkerExternalProfile? @relation(fields: [workerExternalProfileId], references: [id])
-}
-
-model SubSkill {
-  id                   Int                   @id @default(autoincrement())
-  name                 String
-  skillId              Int
-  skill                Skill                 @relation(fields: [skillId], references: [id])
-  workerProfileDetails WorkerProfileDetail[]
-  orderRequiredSkills  OrderRequiredSkill[]
-}
-
-model Specialization {
-  id                   Int                   @id @default(autoincrement())
-  name                 String                @unique
-  workerProfileDetails WorkerProfileDetail[]
-}
-
-model Language {
-  id                   Int                   @id @default(autoincrement())
-  name                 String                @unique
-  workerProfileDetails WorkerProfileDetail[]
-}
-
-model Tag {
-  id                   Int                   @id @default(autoincrement())
-  name                 String                @unique
-  imageUrl             String?
-  workerProfileDetails WorkerProfileDetail[]
-}
-
-model PortfolioImage {
-  id                   Int                   @id @default(autoincrement())
-  url                  String
-  title                String?
-  detail               String?
-  workerProfileDetails WorkerProfileDetail[]
-}
-
-model Verification {
-  id                   Int                   @id @default(autoincrement())
-  type                 VerificationType
-  documentNumber       String?
-  documentUrl          String?
-  email                String?
-  status               VerificationStatus    @default(PENDING)
-  reviewedAt           DateTime?
-  workerProfileDetails WorkerProfileDetail[]
-}
-
-model WorkerExternalProfile {
-  id                    Int      @id @default(autoincrement())
-  workerProfileDetailId Int?
-  platform              String
-  profileUrl            String
-  logoUrl               String?
-  createdAt             DateTime @default(now())
-  updatedAt             DateTime @updatedAt
-
-  workerProfileDetail WorkerProfileDetail[]
-
-  @@unique([workerProfileDetailId, platform, profileUrl])
-}
-
-model Order {
-  id                 Int         @id @default(autoincrement())
-  title              String
-  description        String
-  budget             Float?
-  expectedDuration   String?
-  status             OrderStatus @default(OPEN)
-  customerId         Int
-  acceptedProposalId Int?        @unique
-  createdAt          DateTime    @default(now())
-  updatedAt          DateTime    @updatedAt
-
-  customer         CustomerProfile @relation(fields: [customerId], references: [userId], onDelete: Cascade)
-  proposals        Proposal[]      @relation("OrderProposals")
-  acceptedProposal Proposal?       @relation("AcceptedProposal", fields: [acceptedProposalId], references: [id], onDelete: SetNull)
-
-  requiredSkills OrderRequiredSkill[]
-
-  attachments OrderAttachment[]
-
-  review   Review?
-  payments Payment?
-
-  @@index([status])
-  @@index([customerId])
-}
-
-model OrderRequiredSkill {
-  id      Int @id @default(autoincrement())
-  orderId Int
-
-  skillId    Int?
-  subSkillId Int?
-
-  order    Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  skill    Skill?    @relation(fields: [skillId], references: [id], onDelete: Cascade)
-  subSkill SubSkill? @relation(fields: [subSkillId], references: [id], onDelete: Cascade)
-
-  @@index([orderId])
-  @@index([skillId])
-  @@index([subSkillId])
-}
-
-model OrderAttachment {
-  id        Int            @id @default(autoincrement())
-  orderId   Int
-  fileUrl   String
-  fileType  AttachmentType @default(FILE)
-  createdAt DateTime       @default(now())
-
-  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
-
-  @@index([orderId])
-}
-
-model Proposal {
-  id          Int            @id @default(autoincrement())
-  orderId     Int
-  workerId    Int
-  price       Float
-  duration    String
-  description String
-  status      ProposalStatus @default(PENDING)
-  createdAt   DateTime       @default(now())
-  updatedAt   DateTime       @updatedAt
-
-  order           Order         @relation("OrderProposals", fields: [orderId], references: [id], onDelete: Cascade)
-  worker          WorkerProfile @relation(fields: [workerId], references: [userId], onDelete: Cascade)
-  acceptedInOrder Order?        @relation("AcceptedProposal")
-
-  @@unique([orderId, workerId])
-}
-
-model Review {
-  id         Int        @id @default(autoincrement())
-  orderId    Int        @unique
-  customerId Int
-  workerId   Int
-  type       ReviewType @default(CUSTOMER_TO_WORKER)
-  rating     Int
-  comment    String?
-  createdAt  DateTime   @default(now())
-  updatedAt  DateTime   @updatedAt
-
-  order    Order           @relation(fields: [orderId], references: [id])
-  customer CustomerProfile @relation("CustomerReviews", fields: [customerId], references: [userId])
-  worker   WorkerProfile   @relation("WorkerReviews", fields: [workerId], references: [userId])
-}
-
-model Payment {
-  id                      String        @id @default(uuid())
-  orderId                 Int           @unique
-  stripeCheckoutSessionId String?       @unique
-  stripePaymentIntentId   String?
-  amount                  Float
-  platformFee             Float?
-  workerAmount            Float?
-  currency                String        @default("usd")
-  status                  PaymentStatus @default(PENDING)
-  createdAt               DateTime      @default(now())
-  updatedAt               DateTime      @updatedAt
-  paidAt                  DateTime?
-  transferredAt           DateTime?
-
-  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
-}
-
-model Ad {
-  id          Int           @id @default(autoincrement())
-  workerId    Int
-  title       String
-  description String
-  price       Float?
-  isActive    Boolean       @default(true)
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
-  deletedAt   DateTime?
-  worker      WorkerProfile @relation(fields: [workerId], references: [userId])
-  attachments Attachment[]
-  category    Category?     @relation(fields: [categoryId], references: [id])
-  categoryId  Int?
-}
-
-model Category {
-  id   Int    @id @default(autoincrement())
-  name String @unique
-  ads  Ad[]
-}
-
-model Attachment {
-  id        Int            @id @default(autoincrement())
-  adId      Int
-  type      AttachmentType
-  url       String
-  createdAt DateTime       @default(now())
-  updatedAt DateTime       @updatedAt
-  deletedAt DateTime?
-  ad        Ad             @relation(fields: [adId], references: [id], onDelete: Cascade)
-}
-
-model Notification {
-  id        String           @id @default(uuid())
-  userId    Int
-  type      NotificationType
-  title     String
-  message   String
-  data      Json?
-  isRead    Boolean          @default(false)
-  readAt    DateTime?
-  createdAt DateTime         @default(now())
-  deletedAt DateTime?
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
