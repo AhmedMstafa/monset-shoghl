@@ -71,12 +71,8 @@ export const AdService = {
         },
         worker: {
           include: {
-            user: {
-              select: {
-                fullName: true,
-                image: true,
-              },
-            },
+            user: true,
+            reviews: { select: { rating: true } },
           },
         },
       },
@@ -139,7 +135,6 @@ export const AdService = {
     });
   },
 
-  // تحديث مرفق
   async updateAttachment(
     attachmentId: number,
     workerId: number,
@@ -179,5 +174,50 @@ export const AdService = {
       where: { id: attachmentId },
       data: { deletedAt: new Date() },
     });
+  },
+
+  async getAdById(adId: number) {
+    return prisma.ad.findFirst({
+      where: { id: adId, deletedAt: null, isActive: true },
+      include: {
+        category: true,
+        attachments: {
+          where: { deletedAt: null },
+          orderBy: { createdAt: 'asc' },
+        },
+        worker: {
+          include: {
+            user: { select: { image: true, isOnline: true, phone: true } },
+            reviews: { select: { rating: true } },
+          },
+        },
+      },
+    });
+  },
+
+  async getSimilarAds(categoryId: number, excludeId: number, limit = 4) {
+    return prisma.ad.findMany({
+      where: {
+        deletedAt: null,
+        isActive: true,
+        categoryId,
+        id: { not: excludeId },
+      },
+      take: limit,
+      include: {
+        attachments: { where: { deletedAt: null }, take: 1 },
+        worker: {
+          include: {
+            user: { select: { image: true } },
+            reviews: { select: { rating: true } },
+          },
+        },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+  },
+
+  async getCategories() {
+    return prisma.category.findMany({ orderBy: { name: 'asc' } });
   },
 };

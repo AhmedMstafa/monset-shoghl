@@ -36,6 +36,58 @@
     "publishing": "جاري النشر...",
     "publish": "نشر"
   },
+  "adDetails": {
+    "nextAd": "الإعلان التالي",
+    "breadcrumbAds": "الإعلانات",
+    "breadcrumbGeneral": "عام",
+    "adDetailsTitle": "تفاصيل الإعلان",
+    "report": "إرسال بلاغ",
+    "share": "مشاركة",
+    "favorite": "مفضلة",
+    "call": "اتصال",
+    "whatsapp": "واتس اب",
+    "sendMessage": "إرسال رسالة",
+    "askPlaceholder": "اكتب سؤالك للمعلن هنا",
+    "send": "إرسال",
+    "similarAds": "إعلانات مشابهة",
+    "time": {
+      "mins": "دقيقة",
+      "hours": "ساعة",
+      "days": "يوم",
+      "ago": "قبل"
+    },
+    "general": "عام",
+    "verified": "موثق",
+    "details": "تفاصيل الإعلان"
+  },
+  "adsList": {
+    "breadcrumbAds": "الإعلانات",
+    "breadcrumbAll": "كل الإعلانات",
+    "searchByWorker": "البحث باسم المشتغل",
+    "searchPlaceholder": "ابحث هنا...",
+    "categories": "الأشغال والمجالات",
+    "all": "الكل",
+    "rating": "التقييم",
+    "starsOrMore": "نجوم فأكثر",
+    "online": "متصل",
+    "onlineOnly": "مشتغلين متصلين بالإنترنت فقط",
+    "priceRange": "تحديد السعر",
+    "from": "من",
+    "to": "إلى",
+    "reviews": "مراجعة",
+    "popular": "الأكثر استخداماً",
+    "resetFilters": "إعادة تعيين الفلاتر",
+    "newestFirst": "الأحدث أولاً",
+    "noResults": "لا توجد إعلانات مطابقة",
+    "noImage": "لا توجد صورة",
+    "usageOptions": {
+      "individuals": "الأفراد",
+      "companies": "الشركات",
+      "lessThanMe": "ناقص مني",
+      "accounts": "حسابات مواقف",
+      "mostResponsive": "الأكثر رد على الطلبات"
+    }
+  },
   "order": {
     "pageTitle": "طلب عرض سعر ..",
     "pageDescription": "هناك حقيقة مثبتة منذ زمن طويل وهي أن المحتوى المقروء لصفحة ما سيلهي القارئ عن التركيز على الشكل الخارجي للنص أو شكل توضع الفقرات في الصفحة التي يقرأها.",
