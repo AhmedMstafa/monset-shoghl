@@ -10,7 +10,7 @@ export enum Languages {
 
 export enum Routs {
   ROOT = '/',
-  ADVERTISEMENTS = 'advertisements',
+  ADVERTISEMENTS = '/ads',
   REQUESTS = '/orders',
   WORKERS = 'workers',
   PROJECTS = 'projects',
