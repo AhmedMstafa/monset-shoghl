@@ -1,8 +1,9 @@
 'use server';
 
 import { ActionResponse } from '@/types/api';
-import { signIn } from '@/lib/auth';
+import { signIn, signOut } from '@/lib/auth';
 import { AuthError } from 'next-auth';
+import { Routs } from '@/constants/enums';
 
 export async function loginUserAction(formData: {
   email?: string;
@@ -34,4 +35,10 @@ export async function loginUserAction(formData: {
       message: 'Something went wrong',
     };
   }
+}
+
+export async function logoutAction(route?: string) {
+  await signOut({
+    redirectTo: route ?? `/${Routs.LOGIN}`,
+  });
 }

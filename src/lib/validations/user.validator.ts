@@ -11,8 +11,10 @@ export const userSchema = z.object({
   password: z.string().min(8, v.password_min),
   accountType: z.enum(client.AccountType),
   entityType: z.enum(client.UserEntityType).optional(),
+  isOnline: z.boolean().optional(),
   image: z.string().optional(),
 });
 
 export type UserInput = z.infer<typeof userSchema>;
 export type UpdateUserInput = z.infer<ReturnType<typeof userSchema.partial>>;
+export const updateUserSchema = userSchema.partial();

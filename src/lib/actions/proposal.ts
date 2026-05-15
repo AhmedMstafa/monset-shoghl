@@ -125,3 +125,43 @@ export async function cancelProposalAction(
     };
   }
 }
+
+export async function getWorkerProposalsAction(
+  orderStatus?: string,
+): Promise<ActionResponse> {
+  const session = await auth();
+
+  if (!session?.user || session.user.accountType !== 'WORKER') {
+    return { success: false, message: 'Unauthorized' };
+  }
+
+  try {
+    const workerId = parseInt(session.user.id);
+
+    const statusMap: Record<string, 'IN_PROGRESS' | 'OPEN' | 'CLOSED'> = {
+      IN_PROGRESS: 'IN_PROGRESS',
+      PENDING: 'OPEN',
+      CLOSED: 'CLOSED',
+    };
+
+    const mappedStatus =
+      statusMap[orderStatus ?? 'IN_PROGRESS'] ?? 'IN_PROGRESS';
+
+    const proposals = await ProposalService.findWorkerProposalsByOrderStatus(
+      workerId,
+      mappedStatus,
+    );
+
+    return {
+      success: true,
+      data: proposals,
+      message: 'Proposals fetched successfully',
+    };
+  } catch (error) {
+    console.error('Get Worker Proposals Error:', error);
+    return {
+      success: false,
+      message: 'Failed to fetch proposals',
+    };
+  }
+}

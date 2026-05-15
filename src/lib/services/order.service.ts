@@ -5,9 +5,6 @@ import {
   UpdateOrderInput,
 } from '@/lib/validations/order.validator';
 
-/**
- * إنشاء طلب جديد
- */
 export async function createOrder(customerId: number, data: CreateOrderInput) {
   let skillsData: { skillId: number; subSkillId: number | null }[] = [];
 
@@ -64,9 +61,6 @@ export async function createOrder(customerId: number, data: CreateOrderInput) {
   return order;
 }
 
-/**
- * جلب طلب واحد (يستثني الممسوح سوفت ديليت)
- */
 export async function findOrderById(orderId: number) {
   const order = await prisma.order.findUnique({
     where: { id: orderId },
@@ -81,20 +75,16 @@ export async function findOrderById(orderId: number) {
     },
   });
 
-  // التحقق من وجود الطلب وأنه لم يحذف (Soft Delete)
   if (!order || order.deletedAt !== null) return null;
 
   return order;
 }
 
-/**
- * جلب طلبات الكاستمر (تجاهل المحذوف)
- */
 export async function findCustomerOrders(customerId: number) {
   return prisma.order.findMany({
     where: {
       customerId,
-      deletedAt: null, // جلب الغير ممسوح فقط
+      deletedAt: null,
     },
     include: {
       requiredSkills: { include: { skill: true, subSkill: true } },
@@ -105,9 +95,6 @@ export async function findCustomerOrders(customerId: number) {
   });
 }
 
-/**
- * جلب كافة الطلبات المتاحة (للوركرز - يتجاهل المحذوف والمتوقف)
- */
 export async function findAllOrders() {
   return prisma.order.findMany({
     where: {
@@ -123,9 +110,6 @@ export async function findAllOrders() {
   });
 }
 
-/**
- * تحديث الطلب
- */
 export async function updateOrder(
   orderId: number,
   customerId: number,
@@ -167,9 +151,6 @@ export async function updateOrder(
   });
 }
 
-/**
- * حذف الطلب (Soft Delete) باستخدام deletedAt
- */
 export async function deleteOrder(orderId: number, customerId: number) {
   const order = await findOrderById(orderId);
 
@@ -184,14 +165,11 @@ export async function deleteOrder(orderId: number, customerId: number) {
     where: { id: orderId },
     data: {
       deletedAt: new Date(),
-      status: 'CANCELLED', // تغيير الحالة لضمان عدم ظهوره في لوجيك الشغل
+      status: 'CANCELLED',
     },
   });
 }
 
-/**
- * تغيير حالة الطلب (إيقاف مؤقت / تفعيل)
- */
 export async function toggleOrderStatus(
   orderId: number,
   customerId: number,
@@ -208,9 +186,6 @@ export async function toggleOrderStatus(
   });
 }
 
-/**
- * إغلاق الطلب (اكتمال المشروع)
- */
 export async function closeOrder(orderId: number, customerId: number) {
   const order = await findOrderById(orderId);
 
@@ -220,5 +195,24 @@ export async function closeOrder(orderId: number, customerId: number) {
   return prisma.order.update({
     where: { id: orderId },
     data: { status: 'CLOSED' },
+  });
+}
+
+export async function findCustomerOrdersByStatus(
+  customerId: number,
+  status?: 'IN_PROGRESS' | 'OPEN' | 'CLOSED',
+) {
+  return prisma.order.findMany({
+    where: {
+      customerId,
+      deletedAt: null,
+      ...(status && { status }),
+    },
+    include: {
+      requiredSkills: { include: { skill: true, subSkill: true } },
+      attachments: true,
+      _count: { select: { proposals: true } },
+    },
+    orderBy: { createdAt: 'desc' },
   });
 }

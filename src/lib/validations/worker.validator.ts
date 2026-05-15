@@ -8,6 +8,7 @@ export const workerProfileSchema = z.object({
   firstName: z.string().min(2, v.name_min),
   lastName: z.string().min(2, v.name_min),
   jobTitle: z.string().min(1, v.required),
+  categoryId: z.number().int().optional(),
   bio: z.string().min(10, v.bio_min),
   gender: z.enum(client.Gender),
   nationality: z.string().min(1, v.required),
@@ -20,3 +21,4 @@ export const workerProfileSchema = z.object({
 
 export type WorkerProfileInput = z.infer<typeof workerProfileSchema>;
 export type UpdateWorkerProfileInput = Partial<WorkerProfileInput>;
+export const updateWorkerProfileSchema = workerProfileSchema.partial();

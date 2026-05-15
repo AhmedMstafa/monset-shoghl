@@ -159,3 +159,37 @@ export async function cancelProposal(proposalId: number, workerId: number) {
 
   return updatedProposal;
 }
+
+export async function findWorkerProposalsByOrderStatus(
+  workerId: number,
+  orderStatus: 'IN_PROGRESS' | 'OPEN' | 'CLOSED',
+) {
+  return prisma.proposal.findMany({
+    where: {
+      workerId,
+      order: {
+        status: orderStatus,
+        deletedAt: null,
+      },
+    },
+    include: {
+      order: {
+        include: {
+          requiredSkills: {
+            include: { skill: true, subSkill: true },
+          },
+          customer: {
+            select: {
+              userId: true,
+              firstName: true,
+              lastName: true,
+              country: true,
+              city: true,
+            },
+          },
+        },
+      },
+    },
+    orderBy: { createdAt: 'desc' },
+  });
+}

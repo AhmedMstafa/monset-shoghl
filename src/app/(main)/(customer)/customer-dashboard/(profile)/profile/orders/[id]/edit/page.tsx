@@ -1,0 +1,40 @@
+import EditOrderForm from '@/components/profile/edit-order-form';
+import { getAllLookupsAction } from '@/lib/actions/lookup';
+import { getCustomerOrdersByStatusAction } from '@/lib/actions/order';
+import { redirect, notFound } from 'next/navigation';
+
+interface Props {
+  params: Promise<{ id: string }>;
+}
+
+export default async function EditOrderPage({ params }: Props) {
+  const { id } = await params;
+  const orderId = parseInt(id);
+  if (isNaN(orderId)) notFound();
+
+  const [lookupsResult, openOrdersResult] = await Promise.all([
+    getAllLookupsAction(),
+    getCustomerOrdersByStatusAction('OPEN'),
+  ]);
+
+  if (!lookupsResult.success) redirect('/customer-dashboard/requests');
+
+  const orders = openOrdersResult.success ? (openOrdersResult.data ?? []) : [];
+  const order = orders.find((o: { id: number }) => o.id === orderId);
+
+  if (!order) notFound();
+
+  const availableSkills = lookupsResult.data?.skills ?? [];
+
+  return (
+    <div className="space-y-6 animate-in fade-in duration-300" dir="rtl">
+      <div>
+        <h2 className="text-xl font-bold text-[#003a56]">تعديل الطلب</h2>
+        <p className="text-sm text-slate-400 mt-1">
+          يمكنك تعديل بيانات طلبك أو حذفه
+        </p>
+      </div>
+      <EditOrderForm order={order} availableSkills={availableSkills} />
+    </div>
+  );
+}
