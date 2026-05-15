@@ -42,7 +42,7 @@ export default function Footer() {
               <ul className="space-y-2 text-sm text-sky-100/80">
                 <li>
                   <Link
-                    href={Routs.TERMS}
+                    href={`/${Routs.TERMS}`}
                     className="hover:text-white transition-colors"
                   >
                     {footer.terms}
@@ -50,7 +50,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
-                    href={Routs.ROOT}
+                    href={`/${Routs.GUARANTEE}`}
                     className="hover:text-white transition-colors"
                   >
                     {footer.rights}
@@ -58,7 +58,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
-                    href={Routs.FAQ}
+                    href={`/${Routs.FAQ}`}
                     className="hover:text-white transition-colors"
                   >
                     {footer.faq}
@@ -73,7 +73,7 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-sky-100/80">
               <li>
                 <Link
-                  href={Routs.ROOT}
+                  href={`/${Routs.HELP}`}
                   className="hover:text-white transition-colors"
                 >
                   {footer.helpCenter}
@@ -81,7 +81,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href={Routs.BLOG}
+                  href={`/${Routs.ARTICLES}`}
                   className="hover:text-white transition-colors"
                 >
                   {footer.articles}
@@ -89,7 +89,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href={Routs.PARTNERS}
+                  href={`/${Routs.PARTNERS}`}
                   className="hover:text-white transition-colors"
                 >
                   {footer.partners}
@@ -103,7 +103,7 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-sky-100/80">
               <li>
                 <Link
-                  href={Routs.REGISTER}
+                  href={`/${Routs.REGISTER}`}
                   className="hover:text-white transition-colors"
                 >
                   {footer.register}
@@ -111,7 +111,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href={Routs.BE_A_WORKER}
+                  href={`/${Routs.BECOME_PARTNER}`}
                   className="hover:text-white transition-colors"
                 >
                   {footer.becomePartner}
@@ -119,7 +119,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href={Routs.ROOT}
+                  href={`/${Routs.CATEGORIES}`}
                   className="hover:text-white transition-colors"
                 >
                   {footer.allCategories}
@@ -127,7 +127,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href={Routs.CONTACT_US}
+                  href={`/${Routs.CONTACT_US}`}
                   className="hover:text-white transition-colors"
                 >
                   {footer.contactUs}
