@@ -23,8 +23,11 @@ export async function createCompany(userId: number, data: CompanyDetailsInput) {
       user: {
         select: {
           id: true,
-          accountType: true,
+          email: true,
+          phone: true,
+          image: true,
           isOnline: true,
+          fullName: true,
           createdAt: true,
         },
       },
@@ -42,9 +45,11 @@ export async function findCompanyById(userId: number) {
       user: {
         select: {
           id: true,
-          accountType: true,
+          email: true,
+          phone: true,
+          image: true,
           isOnline: true,
-          lastSeen: true,
+          fullName: true,
           createdAt: true,
         },
       },
@@ -63,9 +68,11 @@ export async function getAllActiveCompanies() {
       user: {
         select: {
           id: true,
-          accountType: true,
+          email: true,
+          phone: true,
+          image: true,
           isOnline: true,
-          lastSeen: true,
+          fullName: true,
           createdAt: true,
         },
       },

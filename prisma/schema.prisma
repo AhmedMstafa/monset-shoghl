@@ -21,6 +21,7 @@ model User {
   updatedAt       DateTime         @updatedAt
   image           String?
   fullName        String?
+  completionRate  Float            @default(0)
   companyDetails  CompanyDetails?
   customerProfile CustomerProfile?
   notifications   Notification[]

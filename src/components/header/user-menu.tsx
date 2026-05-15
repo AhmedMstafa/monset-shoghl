@@ -1,5 +1,5 @@
-import { signOut } from '@/lib/auth';
-import { Routs } from '@/constants/enums';
+import { auth, signOut } from '@/lib/auth';
+import { AccountType, Routs } from '@/constants/enums';
 import Link from '@/components/link';
 import Image from 'next/image';
 import {
@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Settings, User, LogOut } from 'lucide-react';
 import { header } from '@/dictionaries/ar.json';
+import Logout from './logout';
 
 interface UserMenuProps {
   user: {
@@ -21,7 +22,9 @@ interface UserMenuProps {
   };
 }
 
-export default function UserMenu({ user }: UserMenuProps) {
+export default async function UserMenu({ user }: UserMenuProps) {
+  const session = await auth();
+
   return (
     <DropdownMenu dir="rtl">
       <DropdownMenuTrigger asChild>
@@ -50,7 +53,10 @@ export default function UserMenu({ user }: UserMenuProps) {
         </DropdownMenuLabel>
 
         <DropdownMenuItem asChild className="cursor-pointer mt-1">
-          <Link href={Routs.PROFILE} className="flex items-center gap-2 w-full">
+          <Link
+            href={`${session?.user.accountType === AccountType.CUSTOMER ? Routs.CUSTOMER_DASHBOARD : Routs.WORKER_DASHBOARD}/${Routs.PROFILE}`}
+            className="flex items-center gap-2 w-full"
+          >
             <User className="w-4 h-4" />
             <span>{header.profile}</span>
           </Link>
@@ -58,7 +64,7 @@ export default function UserMenu({ user }: UserMenuProps) {
 
         <DropdownMenuItem asChild className="cursor-pointer">
           <Link
-            href={Routs.SETTINGS}
+            href={`${session?.user.accountType === AccountType.CUSTOMER ? Routs.CUSTOMER_DASHBOARD : Routs.WORKER_DASHBOARD}/${Routs.PROFILE}/${Routs.EDIT}`}
             className="flex items-center gap-2 w-full"
           >
             <Settings className="w-4 h-4" />
@@ -68,20 +74,7 @@ export default function UserMenu({ user }: UserMenuProps) {
 
         <DropdownMenuSeparator />
 
-        <form
-          action={async () => {
-            'use server';
-            await signOut({ redirectTo: `/${Routs.LOGIN}` });
-          }}
-        >
-          <button
-            type="submit"
-            className="flex items-center gap-2 w-full text-right text-destructive p-2 text-sm hover:bg-destructive/10 rounded-sm transition-colors"
-          >
-            <LogOut className="w-4 h-4" />
-            <span>{header.logout}</span>
-          </button>
-        </form>
+        <Logout route={`/${Routs.LOGIN}`} />
       </DropdownMenuContent>
     </DropdownMenu>
   );

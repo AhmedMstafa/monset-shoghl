@@ -26,10 +26,13 @@ export enum Routs {
   PARTNERS = 'partners',
   BLOG = 'blog',
   ADD_POST = 'ad',
+  ADD_REQUEST = 'order',
   PROFILE = 'profile',
   DASHBOARD = 'dashboard',
-  SETTINGS = 'settings',
+  EDIT = 'edit',
   LOGOUT = '/api/auth/signout',
+  CUSTOMER_DASHBOARD = '/customer-dashboard',
+  WORKER_DASHBOARD = '/worker-dashboard',
 }
 
 export enum Pages {

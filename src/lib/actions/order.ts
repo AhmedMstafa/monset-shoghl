@@ -92,25 +92,6 @@ export async function updateOrderAction(
   }
 }
 
-// export async function deleteOrderAction(
-//   orderId: number,
-//   customerId: number,
-// ): Promise<ActionResponse> {
-//   try {
-//     await OrderService.closeOrder(orderId, customerId);
-//     revalidatePath(`/orders/${orderId}`);
-//     revalidatePath('/orders');
-//     return { success: true, message: 'Order deleted successfully!' };
-//   } catch (error: unknown) {
-//     console.error('Delete Order Action Error:', error);
-//     return {
-//       success: false,
-//       message:
-//         error instanceof Error ? error.message : 'Failed to delete order',
-//     };
-//   }
-// }
-
 export async function getCustomerOrdersAction(): Promise<ActionResponse> {
   const session = await auth();
 
@@ -127,7 +108,7 @@ export async function getCustomerOrdersAction(): Promise<ActionResponse> {
       data: orders,
       message: 'Orders fetched successfully',
     };
-  } catch (error) {
+  } catch {
     return {
       success: false,
       message: 'Failed to fetch orders',
@@ -174,10 +155,32 @@ export async function getPublicOrdersAction(): Promise<ActionResponse> {
       data: orders,
       message: 'Orders fetched successfully',
     };
-  } catch (error) {
+  } catch {
     return {
       success: false,
       message: 'Failed to fetch orders',
+    };
+  }
+}
+
+export async function getCustomerOrdersByStatusAction(
+  status?: 'IN_PROGRESS' | 'OPEN' | 'CLOSED',
+): Promise<ActionResponse> {
+  const session = await auth();
+  if (!session?.user || session.user.accountType !== 'CUSTOMER') {
+    return { success: false, message: 'Unauthorized' };
+  }
+  try {
+    const customerId = parseInt(session.user.id);
+    const orders = await OrderService.findCustomerOrdersByStatus(
+      customerId,
+      status as 'IN_PROGRESS' | 'OPEN' | 'CLOSED' | undefined,
+    );
+    return { success: true, data: orders };
+  } catch {
+    return {
+      success: false,
+      message: 'Failed to fetch orders by status',
     };
   }
 }

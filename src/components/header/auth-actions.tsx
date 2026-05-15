@@ -1,5 +1,5 @@
 import { auth } from '@/lib/auth';
-import { Routs } from '@/constants/enums';
+import { AccountType, Routs } from '@/constants/enums';
 import Link from '@/components/link';
 import { Button } from '../ui/button';
 import { header } from '@/dictionaries/ar.json';
@@ -18,7 +18,11 @@ export default async function AuthActions() {
           {isLoggedIn ? (
             <>
               <Button className="bg-foreground hover:bg-foreground/90 text-primary-foreground font-normal px-6 rounded-lg transition-all duration-300 active:scale-95 shadow-sm">
-                <Link href={Routs.ADD_POST}>{header.addPost}</Link>
+                {session.user.accountType === AccountType.WORKER ? (
+                  <Link href={Routs.ADD_POST}>{header.addPost}</Link>
+                ) : (
+                  <Link href={`/${Routs.ADD_REQUEST}`}>{header.addOrder}</Link>
+                )}
               </Button>
 
               <UserMenu user={session.user} />

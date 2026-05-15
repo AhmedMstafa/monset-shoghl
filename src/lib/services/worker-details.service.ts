@@ -62,3 +62,9 @@ export async function updateWorkerProfileDetail(
     },
   });
 }
+
+export async function deleteWorkerProfileDetail(detailId: number) {
+  return prisma.workerProfileDetail.delete({
+    where: { id: detailId },
+  });
+}
