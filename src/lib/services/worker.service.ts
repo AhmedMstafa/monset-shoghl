@@ -3,6 +3,7 @@ import {
   UpdateWorkerProfileInput,
   WorkerProfileInput,
 } from '../validations/worker.validator';
+import { getReviewsForWorker } from './review.service';
 
 const COMPLETION_FIELDS: {
   key: string;
@@ -142,20 +143,78 @@ export async function findWorkerById(userId: number) {
 }
 
 export async function getAllActiveWorkers() {
-  return prisma.workerProfile.findMany({
+  const workers = await prisma.workerProfile.findMany({
     where: { user: { accountStatus: 'ACTIVE' } },
     include: {
       user: {
         select: {
           id: true,
-          entityType: true,
+          email: true,
+          phone: true,
+          image: true,
           isOnline: true,
-          lastSeen: true,
+          fullName: true,
+          completionRate: true,
           createdAt: true,
+        },
+      },
+      skills: true,
+      workerProfileDetails: {
+        include: {
+          skill: true,
+          subSkill: true,
+          language: true,
+          tag: true,
+          verification: true,
+          specialization: true,
+          portfolio: true,
+          workerExternalProfiles: true,
+        },
+      },
+      // جلب معرفات طلبات العروض المقبولة والمنجزة لحساب عدد الأشغال والعملاء الفريدين
+      proposals: {
+        where: {
+          status: 'ACCEPTED',
+          order: { status: 'CLOSED' },
+        },
+        select: {
+          order: {
+            select: {
+              customerId: true,
+            },
+          },
         },
       },
     },
   });
+
+  // نقوم الآن بدمج وعمل Mapping لحساب العدادات والريفيوهات بشكل نظيف جداً وسريع
+  return Promise.all(
+    workers.map(async (worker) => {
+      // 1. حساب الأشغال المنجزة (عدد العروض المقبولة والمغلقة بنجاح)
+      const completedJobsCount = worker.proposals.length;
+
+      // 2. حساب عدد العملاء الفريدين بدون تكرار
+      const customerIds = worker.proposals
+        .map((p) => p.order?.customerId)
+        .filter(Boolean);
+      const totalClientsCount = new Set(customerIds).size;
+
+      // 3. استدعاء السيرفس الخاصة بك لجلب المتوسط الحقيقي للتقييم والنجوم مباشرة لـ هذا المشتغل
+      const reviewData = await getReviewsForWorker(worker.userId);
+
+      // فصل كائن الـ proposals لتجنب إرسال بيانات إضافية غير مستخدمة إلى العميل
+      const { proposals, ...cleanWorkerProfile } = worker;
+
+      return {
+        ...cleanWorkerProfile,
+        completedJobs: completedJobsCount,
+        totalClients: totalClientsCount,
+        ratingQuality: reviewData.averageRating, // استخدام متوسط الريفيوهات الفعلي القادم من دالتك
+        reviewsList: reviewData.reviews, // قائمة التقييمات كاملة جاهزة للاستخدام
+      };
+    }),
+  );
 }
 
 export async function updateWorker(

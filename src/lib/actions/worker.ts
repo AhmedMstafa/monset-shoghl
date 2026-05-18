@@ -8,6 +8,7 @@ import {
   findWorkerById,
   updateWorker,
   recalculateWorkerCompletion,
+  getAllActiveWorkers,
 } from '@/lib/services/worker.service';
 import { updateUser } from '@/lib/services/user.service';
 import {
@@ -21,6 +22,7 @@ import {
   updateWorkerExternalProfile,
 } from '@/lib/services/external-profile.service';
 import { updateVerification } from '@/lib/services/verification.service';
+import { getReviewsForWorker } from '../services/review.service';
 
 const PROFILE_PATH = '/worker-dashboard/profile';
 
@@ -345,5 +347,46 @@ export async function saveWorkerImageAction(
     return { success: true, message: 'تم تحديث الصورة بنجاح' };
   } catch {
     return { success: false, message: 'فشل حفظ الصورة' };
+  }
+}
+
+export async function getAllWorkersAction(): Promise<ActionResponse> {
+  try {
+    const workers = await getAllActiveWorkers();
+
+    return { success: true, data: workers };
+  } catch {
+    return { success: false, message: 'Failed to fetch workers.' };
+  }
+}
+
+export async function getWorkerDetailByIdAction(
+  workerId: number,
+): Promise<ActionResponse> {
+  if (!workerId || isNaN(workerId)) {
+    return { success: false, message: 'معرف المشتغل غير صحيح.' };
+  }
+  try {
+    const worker = await findWorkerById(workerId);
+    if (!worker) {
+      return { success: false, message: 'لم يتم العثور على ملف المشتغل.' };
+    }
+
+    const reviewData = await getReviewsForWorker(workerId).catch(() => ({
+      averageRating: 0,
+      reviews: [],
+    }));
+
+    // دمج بيانات التقييمات والعدادات داخل كائن البيانات المرجعة
+    const fullWorkerData = {
+      ...worker,
+      ratingQuality: reviewData.averageRating || 0,
+      reviewsList: reviewData.reviews || [],
+    };
+
+    return { success: true, data: fullWorkerData };
+  } catch (error) {
+    console.error('Error in getWorkerDetailByIdAction:', error);
+    return { success: false, message: 'فشل في جلب تفاصيل المشتغل.' };
   }
 }

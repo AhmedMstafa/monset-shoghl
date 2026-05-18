@@ -362,6 +362,46 @@
       "CANCELLED": "ملغي"
     }
   },
+  "workers": {
+    "detailTitle": "بيانات الحساب",
+    "searchPlaceholder": "ابحث باسم المشتغل أو المهنة",
+    "searchCityPlaceholder": "ابحث بالمدينة (مثال: الرياض)",
+    "filtersTitle": "الأشغال والمجالات",
+    "locationTitle": "الموقع",
+    "loadingSkills": "جاري تحميل المجالات المتاحة...",
+    "noResults": "لا توجد نتائج تطابق خيارات البحث الحالية.",
+    "profileCompletion": "نسبة اكتمال الحساب:",
+    "defaultJobTitle": "مشتغل مستقل",
+    "noBio": "لا توجد نبذة تعريفية مضافة لهذا المشتغل حالياً.",
+    "contactTitle": "التواصل",
+    "specialtiesTitle": "مجالات الاختصاص",
+    "certificationsTitle": "الشهادات والدورات",
+    "languagesTitle": "اللغات",
+    "verificationsTitle": "توثيقات",
+    "badgesTitle": "أوسمة",
+    "externalProfilesTitle": "مواقع شغلي الأخري",
+    "aboutMeTitle": "نبذة عني",
+    "portfolioTitle": "صور الاعمال والشهادات",
+    "portfolioEmpty": "لا توجد صور أعمال مضافة.",
+    "myAdsTitle": "إعلاناتي",
+    "adsEmpty": "لا توجد إعلانات حالياً.",
+    "loadingPage": "جاري التحميل...",
+    "notFoundWorker": "لم يتم العثور على المشتغل.",
+    "lastSeen": "آخر تواجد:",
+    "stats": {
+      "clients": "عدد العملاء",
+      "completedJobs": "الأشغال المنجزة",
+      "requestsResponse": "الرد على الطلبات",
+      "doneNotices": "الإشعار المنجز",
+      "reviews": "التقييمات"
+    },
+    "actionButtons": {
+      "chat": "شغلي",
+      "phone": "الهاتف",
+      "email": "البريد",
+      "message": "رسالة"
+    }
+  },
   "footer": {
     "aboutShogl": "معلومات عن شغل",
     "faq": "الأسئلة الشائعة",

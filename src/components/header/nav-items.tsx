@@ -67,7 +67,7 @@ export default function NavItems() {
               <li key={href}>
                 <SheetClose asChild>
                   <Link
-                    href={href}
+                    href={`/${href}`}
                     className="text-foreground hover:text-primary text-lg transition-colors block border-b border-border/50 pb-2"
                   >
                     {title}
