@@ -187,7 +187,6 @@ export default function WorkerDetailPage({
                   )}
                 </div>
 
-                {/* الاسم */}
                 <div className="flex items-center gap-1.5 justify-center mb-0.5">
                   <span className="font-bold text-gray-800 text-[15px]">
                     {name}

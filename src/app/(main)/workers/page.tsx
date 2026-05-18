@@ -176,7 +176,6 @@ function WorkerCard({ worker }: { worker: WorkerType }) {
               <Stars rating={worker.ratingQuality} />
             </div>
 
-            {/* شريط نسبة اكتمال الحساب */}
             <div className="flex items-center gap-2.5 mb-3">
               <span className="text-slate-400 text-[11px] font-medium">
                 {dictionary.workers.profileCompletion} {completion}%
@@ -219,7 +218,6 @@ function WorkerCard({ worker }: { worker: WorkerType }) {
   );
 }
 
-// ── المكون الرئيسي المطور بالكامل ──────────────────────────────────────────────────
 export default function WorkersPage() {
   const t = dictionary.workers;
   const [workers, setWorkers] = useState<WorkerType[]>([]);
@@ -263,7 +261,6 @@ export default function WorkersPage() {
     }
   };
 
-  // ── منطق فلترة البيانات البرمجي الفوري ──
   const filtered = workers.filter((w) => {
     const fullName = (
       w.user?.fullName || `${w.firstName} ${w.lastName}`
@@ -298,9 +295,8 @@ export default function WorkersPage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 items-start">
-          {/* ── الفلاتر الجانبية بنظام Shadcn UI ── */}
           <div className="md:col-span-1 bg-white rounded-xl border border-slate-100 p-5 shadow-[0_1px_3px_rgba(0,0,0,0.01)] space-y-6 md:sticky md:top-6">
-            {/* مربع البحث الرئيسي */}
+            <div className="relative">
             <div className="relative">
               <Input
                 type="text"
@@ -315,7 +311,6 @@ export default function WorkersPage() {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
             </div>
 
-            {/* قائمة الأشغال والمجالات الديناميكية المدعومة بـ Checkbox من Shadcn */}
             <FilterSection title={t.filtersTitle}>
               {skills.length === 0 ? (
                 <p className="text-xs text-slate-400/80 py-0.5">
@@ -348,7 +343,6 @@ export default function WorkersPage() {
               )}
             </FilterSection>
 
-            {/* فلتر البحث بالمدينة */}
             <FilterSection title={t.locationTitle}>
               <div className="relative">
                 <Input
@@ -366,7 +360,6 @@ export default function WorkersPage() {
             </FilterSection>
           </div>
 
-          {/* ── شبكة عرض كروت المشتغلين ── */}
           <div className="md:col-span-3 space-y-4">
             {loading ? (
               <div className="space-y-4">
@@ -389,7 +382,6 @@ export default function WorkersPage() {
                   ))}
                 </div>
 
-                {/* نظام التنقل والـ Pagination */}
                 {totalPages > 1 && (
                   <div
                     className="flex items-center justify-center gap-1.5 pt-8 font-medium"
