@@ -297,6 +297,10 @@ export default function WorkersPage() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 items-start">
           <div className="md:col-span-1 bg-white rounded-xl border border-slate-100 p-5 shadow-[0_1px_3px_rgba(0,0,0,0.01)] space-y-6 md:sticky md:top-6">
             <div className="relative">
+<<<<<<< HEAD
+=======
+            <div className="relative">
+>>>>>>> 583b303db6966ffc92466d4bdef3d3caa00de8ce
               <Input
                 type="text"
                 placeholder={t.searchPlaceholder}
