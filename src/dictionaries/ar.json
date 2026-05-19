@@ -240,7 +240,21 @@
   "workerOrder": {
     "expectedDuration": "المدة المتوقعة"
   },
-
+  "topActionNavbar": {
+    "shareCopied": "تم نسخ رابط العامل بنجاح!",
+    "mobileMenuDescription": "قائمة التنقل الجانبية لمنصة شغل"
+  },
+  "qrCodeModal": {
+    "printTitle": "طباعة رمز QR",
+    "customerLabel": "عميل",
+    "downloadNormal": "تحميل كصورة عادية",
+    "downloadLarge": "تحميل كصورة كبيرة",
+    "print": "طباعة"
+  },
+  "profileLayouts": {
+    "workerProfileTitle": "الملف الشخصي",
+    "customerProfileTitle": "حسابي الشخصي"
+  },
   "orderActions": {
     "editOrder": "تعديل الإعلان",
     "cancelEdit": "إلغاء التعديل",

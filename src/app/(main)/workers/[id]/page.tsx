@@ -1,12 +1,21 @@
 'use client';
 
 import { useEffect, useState, use } from 'react';
+import { useDispatch } from 'react-redux';
 import Link from 'next/link';
 import { MapPin, Mail, Phone, CheckCircle, Clock } from 'lucide-react';
 import dictionary from '@/dictionaries/ar.json';
 import { getWorkerDetailByIdAction } from '@/lib/actions/worker';
 import { getAllAdsAction } from '@/lib/actions/ad';
+
+// استيراد الـ Actions الخاصة بـ Redux
+import {
+  setCurrentWorker,
+  clearCurrentWorker,
+} from '@/redux/features/worker-ui-slice';
+// استيراد المكونات العالمية (Global Components)
 import TopActionNavbar from '@/components/top-action-navbar';
+import QRCodeModal from '@/components/qr-code-modal';
 
 function GridBlocks({ level }: { level: number }) {
   const filled = Math.min(Math.max(Math.round(level) * 2, 0), 10);
@@ -15,7 +24,7 @@ function GridBlocks({ level }: { level: number }) {
       {Array.from({ length: 10 }).map((_, i) => (
         <div
           key={i}
-          className={`h-2 rounded-[2px] ${i < filled ? 'bg-[#00bfa5]' : 'bg-gray-200'}`}
+          className={`h-2 rounded-[2px] ${i < filled ? 'bg-[#1EAAAD]' : 'bg-gray-200'}`}
         />
       ))}
     </div>
@@ -30,6 +39,7 @@ export default function WorkerDetailPage({
   const t = dictionary.workers;
   const { id } = use(params);
   const workerId = Number(id);
+  const dispatch = useDispatch();
 
   const [worker, setWorker] = useState<any>(null);
   const [workerAds, setWorkerAds] = useState<any[]>([]);
@@ -42,16 +52,30 @@ export default function WorkerDetailPage({
       ([workerRes, adsRes]) => {
         if (workerRes.success && workerRes.data) {
           setWorker(workerRes.data);
+
+          // 🚀 تحويل حقول التواريخ المعقدة (Non-serializable) كـ createdAt إلى نصوص عادية
+          // لتجنب خطأ Redux Toolkit الشائع في المتصفح
+          const serializableWorkerData = JSON.parse(
+            JSON.stringify(workerRes.data),
+          );
+
+          // حفظ البيانات النظيفة والمجهزة في Redux تلقائياً للـ Navbar والـ Modal
+          dispatch(setCurrentWorker(serializableWorkerData));
         }
         if (adsRes.success && Array.isArray(adsRes.data)) {
           setWorkerAds(
             adsRes.data.filter((ad: any) => ad.worker?.userId === workerId),
           );
         }
-        setLoading(false);
+        loading && setLoading(false);
       },
     );
-  }, [workerId]);
+
+    // 🧹 دالة التنظيف لتصفير المخزن عند التنقل خارج الصفحة
+    return () => {
+      dispatch(clearCurrentWorker());
+    };
+  }, [workerId, dispatch]);
 
   if (loading) {
     return (
@@ -60,7 +84,7 @@ export default function WorkerDetailPage({
         dir="rtl"
         style={{ fontFamily: "'Cairo', 'Tajawal', sans-serif" }}
       >
-        <div className="animate-pulse text-[#00bfa5] text-sm font-bold">
+        <div className="animate-pulse text-[#1EAAAD] text-sm font-bold">
           {t.loadingPage}
         </div>
       </div>
@@ -154,12 +178,11 @@ export default function WorkerDetailPage({
 
   return (
     <div
-      className="min-h-screen bg-[#f4f6f8] pb-16"
+      className="min-h-screen bg-[#f4f6f8] pb-16 relative"
       dir="rtl"
       style={{ fontFamily: "'Cairo', 'Tajawal', sans-serif" }}
     >
       <TopActionNavbar
-        title={t.detailTitle}
         backLink="/workers"
         shareLink={`/share/worker/${workerId}`}
         settingsLink="/worker-dashboard/profile"
@@ -167,11 +190,11 @@ export default function WorkerDetailPage({
 
       <div className="max-w-5xl mx-auto px-4 -mt-6 relative z-10">
         <div className="flex flex-col md:flex-row gap-5 items-start">
-          <div className="w-full md:w-[260px] flex-shrink-0">
-            <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-              <div className="flex flex-col items-center pt-5 pb-4 px-4">
-                <div className="relative mb-3">
-                  <div className="w-[85px] h-[85px] rounded-xl overflow-hidden border-4 border-white shadow-md bg-gray-100 flex items-center justify-center">
+          <div className="w-full md:w-[290px] flex-shrink-0" dir="rtl">
+            <div className="bg-white rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] overflow-hidden border border-gray-100">
+              <div className="flex flex-col items-center pt-6 pb-5 px-5 text-center">
+                <div className="relative mb-4">
+                  <div className="w-24 h-24 rounded-2xl overflow-hidden border-4 border-white shadow-md bg-gray-50 flex items-center justify-center">
                     {worker.user?.image ? (
                       <img
                         src={worker.user.image}
@@ -179,144 +202,145 @@ export default function WorkerDetailPage({
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <span className="text-gray-300 text-3xl">👤</span>
+                      <span className="text-gray-300 text-4xl">👤</span>
                     )}
                   </div>
                   {worker.user?.isOnline && (
-                    <span className="absolute bottom-1 right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white" />
+                    <span className="absolute bottom-1 right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white shadow-sm" />
                   )}
                 </div>
 
-                <div className="flex items-center gap-1.5 justify-center mb-0.5">
-                  <span className="font-bold text-gray-800 text-[15px]">
+                <div className="flex items-center gap-2 justify-center mb-1 w-full">
+                  <span className="font-bold text-gray-800 text-lg tracking-tight truncate max-w-[180px]">
                     {name}
                   </span>
                   {worker.nationality && (
                     <img
                       src="https://flagcdn.com/sa.svg"
                       alt="sa"
-                      className="w-5 h-3.5 rounded-sm object-cover"
+                      className="w-5 h-3.5 rounded-sm object-cover shadow-sm flex-shrink-0"
                     />
                   )}
                 </div>
 
                 {jobTitle && (
-                  <p className="text-gray-400 text-xs mb-1">{jobTitle}</p>
+                  <p className="text-[#1EAAAD] font-medium text-xs mb-3 bg-teal-50/60 px-2.5 py-0.5 rounded-full inline-block">
+                    {jobTitle}
+                  </p>
                 )}
 
-                {fullLocation && (
-                  <div className="flex items-center gap-1 text-gray-400 text-[11px] mb-0.5">
-                    <MapPin className="w-3 h-3" />
-                    <span>{fullLocation}</span>
+                <div className="w-full space-y-1.5 border-t border-b border-gray-50 py-3 my-1">
+                  {fullLocation && (
+                    <div className="flex items-center gap-2 text-gray-500 text-xs justify-start px-1">
+                      <MapPin className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" />
+                      <span className="truncate">{fullLocation}</span>
+                    </div>
+                  )}
+
+                  {worker.user?.email && (
+                    <div className="flex items-center gap-2 text-gray-500 text-xs justify-start px-1">
+                      <Mail className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" />
+                      <span className="truncate select-all">
+                        {worker.user.email}
+                      </span>
+                    </div>
+                  )}
+
+                  {worker.user?.phone && (
+                    <div className="flex items-center gap-2 text-gray-500 text-xs justify-start px-1">
+                      <Phone className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" />
+                      <span className="truncate select-all" dir="ltr">
+                        {worker.user.phone}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-1 justify-center text-gray-400 text-[11px] mt-2">
+                  <Clock className="w-3 h-3 text-gray-300" />
+                  <span>{t.lastSeen || 'آخر تواجد:'} منذ 55 دقيقة</span>
+                </div>
+
+                <div className="w-full mt-4 bg-gray-50 p-2.5 rounded-xl border border-gray-100/50">
+                  <div className="flex justify-between items-center mb-1 text-[11px] font-bold text-gray-500">
+                    <span>نسبة اكتمال الحساب</span>
+                    <span className="text-[#1EAAAD]">{completion}%</span>
                   </div>
-                )}
-
-                {worker.user?.email && (
-                  <p className="text-gray-400 text-[11px] mb-0.5 flex items-center gap-1">
-                    <Mail className="w-3 h-3" />
-                    {worker.user.email}
-                  </p>
-                )}
-
-                {worker.user?.phone && (
-                  <p className="text-gray-400 text-[11px] mb-2 flex items-center gap-1">
-                    <Phone className="w-3 h-3" />
-                    {worker.user.phone}
-                  </p>
-                )}
-
-                <p className="text-gray-300 text-[10px]">
-                  {t.lastSeen} منذ 55 دقيقة
-                </p>
-
-                <div className="w-full mt-3">
                   <div className="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
                     <div
-                      className="bg-[#00bfa5] h-full rounded-full transition-all"
+                      className="bg-[#1EAAAD] h-full rounded-full transition-all duration-500"
                       style={{ width: `${completion}%` }}
                     />
                   </div>
-                  <p className="text-center text-gray-400 text-[11px] mt-1">
-                    {completion}%
-                  </p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-4 border-t border-gray-100">
+              <div className="grid grid-cols-4 border-t border-b border-gray-100 bg-gray-50/30">
                 {[
-                  {
-                    val: totalClients,
-                    label: t.stats.clients,
-                  },
-                  {
-                    val: completedJobs,
-                    label: t.stats.requestsResponse,
-                  },
-                  {
-                    val: completedJobs,
-                    label: t.stats.doneNotices,
-                  },
+                  { val: totalClients, label: t.stats.clients },
+                  { val: completedJobs, label: t.stats.requestsResponse },
+                  { val: completedJobs, label: t.stats.doneNotices },
                   {
                     val:
-                      ratingQuality > 0
-                        ? `${ratingQuality.toFixed(1)}(${reviewCount})`
-                        : '—',
+                      ratingQuality > 0 ? `${ratingQuality.toFixed(1)}` : '—',
                     label: t.stats.reviews,
                     teal: true,
                   },
                 ].map((s, i) => (
                   <div
                     key={i}
-                    className="flex flex-col items-center py-3 border-l border-gray-100 last:border-l-0 px-1"
+                    className="flex flex-col items-center py-3.5 border-l border-gray-100 last:border-l-0 px-1 text-center"
                   >
                     <span
-                      className={`text-xs font-bold ${s.teal ? 'text-[#00bfa5]' : 'text-gray-700'}`}
+                      className={`text-sm font-bold tracking-tight ${s.teal ? 'text-[#1EAAAD]' : 'text-gray-700'}`}
                     >
                       {s.val}
                     </span>
-                    <span className="text-gray-400 text-[8px] text-center leading-tight mt-0.5">
+                    <span className="text-gray-400 text-[9px] leading-tight mt-1 px-0.5">
                       {s.label}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div className="px-4 py-3 border-t border-gray-100">
-                <p className="text-gray-600 text-xs font-semibold text-right mb-2">
-                  {t.contactTitle}
+              <div className="px-4 py-4">
+                <p className="text-gray-700 text-xs font-bold text-right mb-3 flex items-center gap-1.5">
+                  <span className="w-1 h-3 bg-[#1EAAAD] rounded-full"></span>
+                  {t.contactTitle || 'التواصل'}
                 </p>
-                <div className="flex gap-2 justify-end">
+                <div className="grid grid-cols-2 gap-2">
                   {[
-                    { icon: '💬', label: t.actionButtons.chat, teal: true },
+                    { icon: '💬', label: t.actionButtons.chat, primary: true },
                     { icon: '📞', label: t.actionButtons.phone },
                     { icon: '✉️', label: t.actionButtons.email },
-                    { icon: '💬', label: t.actionButtons.message },
+                    { icon: '📱', label: t.actionButtons.message },
                   ].map((c, i) => (
                     <button
                       key={i}
-                      className={`px-2 py-1.5 rounded-lg border text-xs flex items-center gap-1 transition-colors ${
-                        i === 0
-                          ? 'bg-[#00bfa5] text-white border-[#00bfa5] hover:bg-[#00a894]'
-                          : 'border-gray-200 text-gray-500 hover:border-[#00bfa5] hover:text-[#00bfa5]'
+                      className={`py-2 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all active:scale-95 border ${
+                        c.primary
+                          ? 'bg-[#1EAAAD] text-white border-[#1EAAAD] shadow-sm shadow-[#1EAAAD]/20 hover:bg-[#199295]'
+                          : 'bg-white border-gray-200 text-gray-600 hover:border-gray-300 hover:bg-gray-50'
                       }`}
                     >
-                      {c.icon}
-                      {c.label && <span>{c.label}</span>}
+                      <span className="text-sm">{c.icon}</span>
+                      <span className="truncate">{c.label}</span>
                     </button>
                   ))}
                 </div>
               </div>
 
               {skillsList.length > 0 && (
-                <div className="px-4 py-3 border-t border-gray-100">
-                  <p className="text-gray-600 text-xs font-semibold text-right mb-2">
-                    {t.specialtiesTitle}
+                <div className="px-4 py-4 border-t border-gray-50">
+                  <p className="text-gray-700 text-xs font-bold text-right mb-3 flex items-center gap-1.5">
+                    <span className="w-1 h-3 bg-[#1EAAAD] rounded-full"></span>
+                    {t.specialtiesTitle || 'مجالات الاختصاص'}
                   </p>
-                  <div className="flex flex-wrap gap-1.5 justify-end">
+                  <div className="flex flex-wrap gap-1.5 justify-start">
                     {skillsList.map((s, i) => (
                       <span
                         key={i}
-                        className="border border-[#00bfa5] text-[#00bfa5] text-[10px] px-2 py-0.5 rounded-full"
+                        className="bg-teal-50/40 border border-teal-100 text-[#1EAAAD] text-[11px] font-medium px-3 py-1 rounded-xl shadow-2xs"
                       >
                         {s.name}
                       </span>
@@ -326,80 +350,94 @@ export default function WorkerDetailPage({
               )}
 
               {certsList.length > 0 && (
-                <div className="px-4 py-3 border-t border-gray-100">
-                  <p className="text-gray-600 text-xs font-semibold text-right mb-3">
-                    {t.certificationsTitle}
+                <div className="px-4 py-4 border-t border-gray-50">
+                  <p className="text-gray-700 text-xs font-bold text-right mb-3 flex items-center gap-1.5">
+                    <span className="w-1 h-3 bg-[#1EAAAD] rounded-full"></span>
+                    {t.certificationsTitle || 'الشهادات والدورات'}
                   </p>
-                  <div className="space-y-2.5">
+                  <div className="space-y-3">
                     {certsList.map((c, i) => (
                       <div
                         key={i}
-                        className="flex items-center justify-between"
+                        className="flex items-center justify-between gap-2"
                       >
+                        <span className="text-gray-600 text-xs font-medium truncate max-w-[140px] text-right">
+                          {c.name}
+                        </span>
                         <GridBlocks level={c.level} />
-                        <span className="text-gray-600 text-xs">{c.name}</span>
                       </div>
                     ))}
                   </div>
                 </div>
               )}
 
+              {/* قسم اللغات */}
               {languagesList.length > 0 && (
-                <div className="px-4 py-3 border-t border-gray-100">
-                  <p className="text-gray-600 text-xs font-semibold text-right mb-3">
-                    {t.languagesTitle}
+                <div className="px-4 py-4 border-t border-gray-50">
+                  <p className="text-gray-700 text-xs font-bold text-right mb-3 flex items-center gap-1.5">
+                    <span className="w-1 h-3 bg-[#1EAAAD] rounded-full"></span>
+                    {t.languagesTitle || 'اللغات'}
                   </p>
-                  <div className="space-y-2.5">
+                  <div className="space-y-3">
                     {languagesList.map((l, i) => (
                       <div
                         key={i}
-                        className="flex items-center justify-between"
+                        className="flex items-center justify-between gap-2"
                       >
+                        <span className="text-gray-600 text-xs font-medium truncate max-w-[140px] text-right">
+                          {l.name}
+                        </span>
                         <GridBlocks level={l.level} />
-                        <span className="text-gray-600 text-xs">{l.name}</span>
                       </div>
                     ))}
                   </div>
                 </div>
               )}
 
-              <div className="px-4 py-3 border-t border-gray-100">
-                <p className="text-gray-600 text-xs font-semibold text-right mb-2">
-                  {t.verificationsTitle}
+              <div className="px-4 py-4 border-t border-gray-50 bg-gray-50/20">
+                <p className="text-gray-700 text-xs font-bold text-right mb-3 flex items-center gap-1.5">
+                  <span className="w-1 h-3 bg-[#1EAAAD] rounded-full"></span>
+                  {t.verificationsTitle || 'توثيقات'}
                 </p>
-                <div className="grid grid-cols-2 gap-x-2 gap-y-1.5">
+                <div className="grid grid-cols-2 gap-x-3 gap-y-2.5">
                   {verifications.map((v, i) => (
                     <div
                       key={i}
-                      className="flex items-center justify-end gap-1"
+                      className="flex items-center gap-1.5 justify-start"
                     >
-                      <span className="text-gray-500 text-[10px]">
-                        {v.label}
-                      </span>
                       <CheckCircle
-                        className={`w-3.5 h-3.5 flex-shrink-0 ${
+                        className={`w-4 h-4 flex-shrink-0 ${
                           v.ok
-                            ? 'text-[#00bfa5] fill-[#00bfa5]/10'
+                            ? 'text-emerald-500 fill-emerald-50'
                             : 'text-gray-300'
                         }`}
                       />
+                      <span
+                        className={`text-[11px] ${v.ok ? 'text-gray-600 font-medium' : 'text-gray-400'}`}
+                      >
+                        {v.label}
+                      </span>
                     </div>
                   ))}
                 </div>
               </div>
 
               {badges.length > 0 && (
-                <div className="px-4 py-3 border-t border-gray-100">
-                  <p className="text-gray-600 text-xs font-semibold text-right mb-3">
-                    {t.badgesTitle}
+                <div className="px-4 py-4 border-t border-gray-50">
+                  <p className="text-gray-700 text-xs font-bold text-right mb-3 flex items-center gap-1.5">
+                    <span className="w-1 h-3 bg-[#1EAAAD] rounded-full"></span>
+                    {t.badgesTitle || 'الأوسمة'}
                   </p>
-                  <div className="flex gap-3 justify-end">
+                  <div className="flex gap-4 justify-start px-1">
                     {badges.map((b, i) => (
-                      <div key={i} className="flex flex-col items-center">
-                        <div className="w-11 h-11 bg-amber-50 rounded-full flex items-center justify-center text-xl border border-amber-100">
+                      <div
+                        key={i}
+                        className="flex flex-col items-center text-center"
+                      >
+                        <div className="w-12 h-12 bg-amber-50 rounded-2xl flex items-center justify-center text-2xl border border-amber-100 shadow-2xs">
                           {b.icon}
                         </div>
-                        <span className="text-gray-400 text-[10px] mt-1">
+                        <span className="text-gray-500 text-[10px] font-medium mt-1.5 max-w-[55px] leading-tight">
                           {b.name}
                         </span>
                       </div>
@@ -409,11 +447,12 @@ export default function WorkerDetailPage({
               )}
 
               {extProfiles.length > 0 && (
-                <div className="px-4 py-3 border-t border-gray-100">
-                  <p className="text-gray-600 text-xs font-semibold text-right mb-3">
-                    {t.externalProfilesTitle}
+                <div className="px-4 py-4 border-t border-gray-50">
+                  <p className="text-gray-700 text-xs font-bold text-right mb-3 flex items-center gap-1.5">
+                    <span className="w-1 h-3 bg-[#1EAAAD] rounded-full"></span>
+                    {t.externalProfilesTitle || 'الحسابات المتصلة'}
                   </p>
-                  <div className="flex flex-wrap gap-2 justify-end">
+                  <div className="flex flex-wrap gap-2 justify-start">
                     {extProfiles.map((ep, i) => {
                       const colors = platformColors[ep.platform] || {
                         bg: '#f5f5f5',
@@ -425,7 +464,7 @@ export default function WorkerDetailPage({
                           href={ep.profileUrl || '#'}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="w-12 h-12 rounded-xl flex items-center justify-center text-[10px] font-bold border border-gray-100 hover:shadow-sm transition-shadow"
+                          className="w-11 h-11 rounded-xl flex items-center justify-center text-xs font-bold border border-gray-100 hover:shadow-sm transition-all hover:-translate-y-0.5"
                           style={{
                             backgroundColor: colors.bg,
                             color: colors.text,
@@ -435,7 +474,7 @@ export default function WorkerDetailPage({
                             <img
                               src={ep.logoUrl}
                               alt={ep.platform}
-                              className="w-7 h-7 object-contain"
+                              className="w-6 h-6 object-contain"
                             />
                           ) : (
                             ep.platform
@@ -451,7 +490,7 @@ export default function WorkerDetailPage({
 
           <div className="flex-1 min-w-0 space-y-4 w-full">
             <div className="bg-white rounded-xl shadow-sm p-5">
-              <h2 className="text-gray-700 font-bold text-right border-b-2 border-[#00bfa5] pb-1.5 inline-block mb-4">
+              <h2 className="text-gray-700 font-bold text-right border-b-2 border-[#1EAAAD] pb-1.5 inline-block mb-4">
                 {t.aboutMeTitle}
               </h2>
               <p className="text-gray-500 text-sm text-right leading-loose">
@@ -460,7 +499,7 @@ export default function WorkerDetailPage({
             </div>
 
             <div className="bg-white rounded-xl shadow-sm p-5">
-              <h2 className="text-gray-700 font-bold text-right border-b-2 border-[#00bfa5] pb-1.5 inline-block mb-4">
+              <h2 className="text-gray-700 font-bold text-right border-b-2 border-[#1EAAAD] pb-1.5 inline-block mb-4">
                 {t.portfolioTitle}
               </h2>
               {portfolioImages.length > 0 ? (
@@ -484,8 +523,9 @@ export default function WorkerDetailPage({
                 </p>
               )}
             </div>
+
             <div className="bg-white rounded-xl shadow-sm p-5">
-              <h2 className="text-gray-700 font-bold text-right border-b-2 border-[#00bfa5] pb-1.5 inline-block mb-4">
+              <h2 className="text-gray-700 font-bold text-right border-b-2 border-[#1EAAAD] pb-1.5 inline-block mb-4">
                 {t.myAdsTitle}
               </h2>
               {workerAds.length === 0 ? (
@@ -528,25 +568,12 @@ export default function WorkerDetailPage({
                               {ad.createdAt
                                 ? new Date(ad.createdAt).toLocaleDateString(
                                     'ar-EG',
-                                    {
-                                      month: 'short',
-                                      day: 'numeric',
-                                    },
+                                    { month: 'short', day: 'numeric' },
                                   )
                                 : '—'}
                             </span>
                           </div>
-                          {ad.price != null && (
-                            <span className="text-[#00bfa5] font-bold text-xs flex items-center gap-1">
-                              💰 {ad.price} ريال
-                            </span>
-                          )}
                         </div>
-                        {ad.category?.name && (
-                          <span className="mt-2 inline-block text-[10px] border border-[#00bfa5] text-[#00bfa5] px-2 py-0.5 rounded-full">
-                            {ad.category.name}
-                          </span>
-                        )}
                       </div>
                     </Link>
                   ))}
@@ -556,6 +583,8 @@ export default function WorkerDetailPage({
           </div>
         </div>
       </div>
+
+      <QRCodeModal />
     </div>
   );
 }
