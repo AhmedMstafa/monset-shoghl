@@ -19,6 +19,53 @@
     "userName": " ",
     "Or": "أو"
   },
+  "landing": {
+    "heroSection": {
+      "title": "منصة",
+      "titleHighlight": "شُغل",
+      "description": "هناك حقيقة مثبتة منذ زمن طويل وهي أن المحتوى المقروء لصفحة ما سيلهي القارئ عن التركيز على الشكل الخارجي للنص أو شكل توضع الفقرات في الصفحة التي يقرأها.",
+      "aboutButton": "عن المنصة",
+      "features": {
+        "concept": "مفهوم جديد",
+        "freedom": "حرية في التعامل",
+        "timeValue": "تثمين للوقت",
+        "comprehensiveness": "شمولية في الخدمات"
+      }
+    },
+    "quoteSection": {
+      "infoLabel": "معلومات",
+      "title": "لماذا طلب عرض السعر..؟",
+      "reasons": {
+        "first": "أولاً",
+        "firstDesc": "ستطلب ولن تبحث وتستوفر عنا البحث.",
+        "second": "ثانياً",
+        "secondDesc": "ستكشف سعر السوق للخدمة التي تبحث عنها.",
+        "third": "ثالثاً",
+        "thirdDesc": "ستتصفح السيرة الذكية للمشتغلين الجاهزين لخدمتك.",
+        "fourth": "رابعاً",
+        "fourthDesc": "ستختار السعر والمشتغل الأنسب لك بكل ثقة وراحة بال."
+      },
+      "form": {
+        "titleLabel": "عنوان الطلب",
+        "descriptionLabel": "اكتب تفاصيل الطلب",
+        "descriptionPlaceholder": "صف مشروعك هنا...",
+        "nextButton": "التالي"
+      },
+      "benefits": {
+        "timeSavingTitle": "توفير الوقت",
+        "growthTitle": "النمو والتطور"
+      }
+    },
+    "mainPage": {
+      "whyQuoteTitle": "لماذا طلب عرض سعر افضل؟",
+      "servicesLabel": "بعض الخدمات ووظائف شغل",
+      "servicesTitle": "اهم الخدمات الاحترافية لتطوير وتنمية اعمالك",
+      "viewAll": "عرض الكل"
+    },
+    "howItWorks": {
+      "imageAlt": "خطوات استخدام منصة شغل"
+    }
+  },
   "ad": {
     "pageTitle": "أضف إعلان..",
 
