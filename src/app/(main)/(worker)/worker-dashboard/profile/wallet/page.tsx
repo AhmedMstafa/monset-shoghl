@@ -9,6 +9,7 @@ import {
   PackageCheck,
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
+import dictionary from '@/dictionaries/ar.json';
 
 function timeAgo(date: Date | string) {
   const diffMs = Date.now() - new Date(date).getTime();
@@ -23,6 +24,8 @@ function timeAgo(date: Date | string) {
 }
 
 export default async function WorkerWalletPage() {
+  const t = dictionary.workerWalletPage;
+
   const session = await auth();
   if (!session?.user || session.user.accountType !== 'WORKER') {
     redirect('/login');
@@ -58,7 +61,9 @@ export default async function WorkerWalletPage() {
                 $
               </span>
             </p>
-            <p className="text-xs text-slate-400 mt-1">متاح للسحب</p>
+            <p className="text-xs text-slate-400 mt-1">
+              {t.availableForWithdrawal}
+            </p>
           </div>
         </Card>
 
@@ -90,9 +95,11 @@ export default async function WorkerWalletPage() {
       <Card className="border-none shadow-sm rounded-2xl overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
           <span className="text-xs text-slate-400">
-            {transactions.length} معاملة
+            {transactions.length} {t.transactionFallback}
           </span>
-          <h3 className="font-bold text-slate-700 text-sm">سجل المعاملات</h3>
+          <h3 className="font-bold text-slate-700 text-sm">
+            {t.transactionsTitle}
+          </h3>
         </div>
 
         {transactions.length === 0 ? (
@@ -100,10 +107,8 @@ export default async function WorkerWalletPage() {
             <div className="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center">
               <Wallet size={24} className="text-slate-300" />
             </div>
-            <p className="text-sm">لا توجد معاملات بعد</p>
-            <p className="text-xs text-slate-300">
-              ستظهر مدفوعاتك هنا بعد إتمام الأوردرات
-            </p>
+            <p className="text-sm">{t.noTransactions}</p>
+            <p className="text-xs text-slate-300">{t.transactionsHint}</p>
           </div>
         ) : (
           <div className="divide-y divide-slate-50">
@@ -138,7 +143,7 @@ export default async function WorkerWalletPage() {
                       <>
                         <PackageCheck size={11} className="text-slate-300" />
                         <span className="text-xs text-slate-400">
-                          أوردر #{tx.orderId}
+                          {t.orderLabel} #{tx.orderId}
                         </span>
                         <span className="text-slate-200">·</span>
                       </>

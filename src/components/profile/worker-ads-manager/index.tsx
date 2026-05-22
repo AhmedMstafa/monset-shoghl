@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
+import dictionary from '@/dictionaries/ar.json';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import {
@@ -18,6 +19,8 @@ import {
 import { cn, timeAgo } from '@/lib/utils';
 import { deleteAdAction } from '@/lib/actions/ad';
 import { toast } from 'sonner';
+
+const t = dictionary.workerAdsManager;
 
 interface Ad {
   id: number;
@@ -50,13 +53,15 @@ export default function WorkerAdsManager({ ads: initialAds }: Props) {
   return (
     <div className="space-y-5" dir="rtl">
       <div className="flex items-center justify-between">
-        <h2 className="font-bold text-slate-700">إعلاناتي ({ads.length})</h2>
+        <h2 className="font-bold text-[#00b2a9]">
+          {t.title} ({ads.length})
+        </h2>
         <Button
           onClick={() => router.push('/ad')}
           className="bg-[#00b2a9] hover:bg-[#009e96] text-white rounded-xl px-5 gap-2"
         >
           <Plus size={15} />
-          إضافة إعلان
+          {t.addAd}
         </Button>
       </div>
 
@@ -83,13 +88,13 @@ function EmptyAds({ onAdd }: { onAdd: () => void }) {
   return (
     <div className="flex flex-col items-center justify-center py-24 gap-4 text-slate-400">
       <InboxIcon size={40} strokeWidth={1.2} />
-      <p className="text-sm">لا يوجد إعلانات بعد</p>
+      <p className="text-sm">{t.emptyState}</p>
       <Button
         onClick={onAdd}
         className="bg-[#00b2a9] hover:bg-[#009e96] text-white rounded-xl px-6 gap-2"
       >
         <Plus size={15} />
-        أضف إعلانك الأول
+        {t.addFirstAd}
       </Button>
     </div>
   );
@@ -114,10 +119,10 @@ function AdCard({
     startDelete(async () => {
       const result = await deleteAdAction(ad.id);
       if (result.success) {
-        toast.success('تم حذف الإعلان');
+        toast.success(t.deleteSuccess);
         onDeleted(ad.id);
       } else {
-        toast.error(result.message ?? 'فشل حذف الإعلان');
+        toast.error(result.message ?? t.deleteError);
       }
     });
   }
@@ -152,7 +157,7 @@ function AdCard({
                     : 'bg-slate-100 text-slate-400',
                 )}
               >
-                {ad.isActive ? 'نشط' : 'غير نشط'}
+                {ad.isActive ? t.active : t.inactive}
               </span>
               {ad.category && (
                 <span className="text-xs text-slate-400">
@@ -204,7 +209,7 @@ function AdCard({
             {ad.price && (
               <span className="flex items-center gap-1">
                 <DollarSign size={11} />
-                {ad.price} ريال
+                {`${ad.price} ${t.currency}`}
               </span>
             )}
             {location && (

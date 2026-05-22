@@ -26,6 +26,7 @@ type Props = {
 
 export default async function WorkerOrderPage({ params }: Props) {
   const t = dictionary.workerOrderPage;
+  const paymentT = dictionary.paymentPage;
   const { id } = await params;
   const orderId = parseInt(id);
 
@@ -222,12 +223,12 @@ export default async function WorkerOrderPage({ params }: Props) {
                   <div className="bg-green-50 border border-green-100 rounded-lg p-4 text-right">
                     <div className="flex items-center gap-2 justify-end mb-2">
                       <p className="text-[13px] font-bold text-green-600">
-                        تم تأكيد الدفع
+                        {t.paymentConfirmedTitle}
                       </p>
                       <ShieldCheck size={16} className="text-green-500" />
                     </div>
                     <p className="text-[11px] text-[#718096]">
-                      قام العميل بالدفع بنجاح. سيتم تحويل مبلغك قريباً.
+                      {t.paymentConfirmedMessage}
                     </p>
                     {payment?.workerAmount && (
                       <div className="mt-3 pt-3 border-t border-green-100 flex justify-between items-center text-[12px]">
@@ -245,12 +246,12 @@ export default async function WorkerOrderPage({ params }: Props) {
                     <div className="bg-orange-50 border border-orange-100 rounded-lg p-4 text-right">
                       <div className="flex items-center gap-2 justify-end mb-1">
                         <p className="text-[12px] font-bold text-orange-500">
-                          في انتظار الدفع
+                          {t.awaitingPaymentTitle}
                         </p>
                         <CreditCard size={14} className="text-orange-400" />
                       </div>
                       <p className="text-[11px] text-[#718096]">
-                        تم تسليم الأوردر، في انتظار تأكيد الدفع من العميل.
+                        {t.awaitingPaymentMessage}
                       </p>
                     </div>
                   )
@@ -336,10 +337,10 @@ export default async function WorkerOrderPage({ params }: Props) {
                 <div className="bg-white rounded-md border border-[#EDF2F7] shadow-sm overflow-hidden">
                   <div className="px-8 py-5 border-b border-[#F7FAFC] text-right">
                     <h3 className="text-[14px] font-bold text-[#2D3748]">
-                      تسليم الطلب..
+                      {t.deliveryFormTitle}
                     </h3>
                     <p className="text-[11px] text-[#A0AEC0] mt-1">
-                      أرسل تفاصيل التسليم والملفات للعميل
+                      {t.deliveryFormHint}
                     </p>
                   </div>
                   <DeliveryForm orderId={order.id} />
@@ -360,8 +361,8 @@ export default async function WorkerOrderPage({ params }: Props) {
                     className={`text-[13px] font-bold ${alreadyPaid ? 'text-green-600' : 'text-orange-500'}`}
                   >
                     {alreadyPaid
-                      ? 'تم تسليم الأوردر وتأكيد الدفع ✓'
-                      : 'تم تسليم الأوردر — في انتظار تأكيد الدفع'}
+                      ? t.deliveryConfirmedLabel
+                      : t.deliveryPendingLabel}
                   </p>
                   <ShieldCheck
                     size={16}
@@ -386,7 +387,8 @@ export default async function WorkerOrderPage({ params }: Props) {
                             className="flex items-center gap-2 justify-end text-[#718096] hover:text-[#1ebba3] transition-colors"
                           >
                             <span className="text-[11px] underline">
-                              {att.url.split('/').pop() || 'ملف'}
+                              {att.url.split('/').pop() ||
+                                t.projectCard.fallbackFileName}
                             </span>
                             <Paperclip size={13} />
                           </a>

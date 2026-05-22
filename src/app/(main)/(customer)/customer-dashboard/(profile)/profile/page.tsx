@@ -2,8 +2,10 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { CheckCircle2, XCircle } from 'lucide-react';
 import { getMyCustomerProfileAction } from '@/lib/actions/customer';
 import { redirect } from 'next/navigation';
+import dictionary from '@/dictionaries/ar.json';
 
 export default async function ProfilePage() {
+  const t = dictionary.customerProfilePage;
   const result = await getMyCustomerProfileAction();
   if (!result.success || !result.data) redirect('/login');
 
@@ -15,17 +17,17 @@ export default async function ProfilePage() {
       {/* ── المعلومات الشخصية ── */}
       <Card className="border-none shadow-sm rounded-2xl">
         <CardHeader className="border-b border-slate-100 pb-3">
-          <SectionTitle>معلوماتك الشخصية</SectionTitle>
+          <SectionTitle>{t.personalInfoTitle}</SectionTitle>
         </CardHeader>
         <CardContent className="text-right grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5 pt-5">
-          <InfoItem label="البريد الإلكتروني" value={profile.user.email} ltr />
-          <InfoItem label="رقم الجوال" value={profile.user.phone} ltr />
-          <InfoItem label="بلد الإقامة" value={profile.country} />
-          <InfoItem label="المدينة" value={profile.city} />
-          <InfoItem label="الجنسية" value={profile.nationality} />
+          <InfoItem label={t.emailLabel} value={profile.user.email} ltr />
+          <InfoItem label={t.phoneLabel} value={profile.user.phone} ltr />
+          <InfoItem label={t.countryLabel} value={profile.country} />
+          <InfoItem label={t.cityLabel} value={profile.city} />
+          <InfoItem label={t.nationalityLabel} value={profile.nationality} />
           <InfoItem
-            label="النوع"
-            value={profile.gender === 'MALE' ? 'ذكر' : 'أنثى'}
+            label={t.genderLabel}
+            value={profile.gender === 'MALE' ? t.genderMale : t.genderFemale}
           />
         </CardContent>
       </Card>
@@ -34,14 +36,14 @@ export default async function ProfilePage() {
         {/* ── اكتمال الحساب ── */}
         <Card className="border-none shadow-sm rounded-2xl">
           <CardHeader className="border-b border-slate-100 pb-3">
-            <SectionTitle>اكتمال الحساب</SectionTitle>
+            <SectionTitle>{t.completionTitle}</SectionTitle>
           </CardHeader>
           <CardContent className="pt-5">
             <div className="flex items-center justify-between mb-2">
               <span className="text-sm font-bold text-blue-600">
                 {completionRate}%
               </span>
-              <span className="text-xs text-slate-400">مكتمل</span>
+              <span className="text-xs text-slate-400">{t.completedLabel}</span>
             </div>
             <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
               <div
@@ -51,11 +53,11 @@ export default async function ProfilePage() {
             </div>
             {completionRate < 100 ? (
               <p className="text-xs text-slate-400 mt-3 text-right">
-                أكمل بياناتك لتحصل على فرص أفضل
+                {t.completeProfileHint}
               </p>
             ) : (
               <p className="text-xs text-green-500 mt-3 flex items-center justify-end gap-1">
-                حسابك مكتمل
+                {t.profileComplete}
                 <CheckCircle2 size={13} />
               </p>
             )}
@@ -65,15 +67,15 @@ export default async function ProfilePage() {
         {/* ── التوثيقات ── */}
         <Card className="border-none shadow-sm rounded-2xl">
           <CardHeader className="border-b border-slate-100 pb-3">
-            <SectionTitle>التوثيقات</SectionTitle>
+            <SectionTitle>{t.verificationsTitle}</SectionTitle>
           </CardHeader>
           <CardContent className="pt-4 space-y-3">
+            <VerifyItem text={t.verifyEmail} verified={!!profile.user.email} />
+            <VerifyItem text={t.verifyPhone} verified={!!profile.user.phone} />
             <VerifyItem
-              text="البريد الإلكتروني"
-              verified={!!profile.user.email}
+              text={t.verifyNationalId}
+              verified={!!profile.nationalId}
             />
-            <VerifyItem text="رقم الجوال" verified={!!profile.user.phone} />
-            <VerifyItem text="الهوية الوطنية" verified={!!profile.nationalId} />
           </CardContent>
         </Card>
       </div>

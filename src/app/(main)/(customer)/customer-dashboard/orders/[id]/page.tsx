@@ -32,6 +32,8 @@ export default async function CustomerOrderPage({
 }: Props) {
   const t = dictionary.orderPage;
   const tp = dictionary.proposals;
+  const paymentT = dictionary.paymentPage;
+  const customerOrdersTabs = dictionary.customerOrdersTabs;
 
   const { id } = await params;
   const { payment } = await searchParams;
@@ -75,7 +77,7 @@ export default async function CustomerOrderPage({
         {payment === 'success' && (
           <div className="bg-green-50 border border-green-100 rounded-lg px-5 py-4 mb-5 flex items-center gap-3 justify-end">
             <p className="text-[13px] font-bold text-green-600">
-              تم الدفع بنجاح! سيتم إشعار الفريلانسر للبدء في العمل.
+              {paymentT.successMessage}
             </p>
             <ShieldCheck size={18} className="text-green-500 shrink-0" />
           </div>
@@ -85,7 +87,7 @@ export default async function CustomerOrderPage({
         {payment === 'cancel' && (
           <div className="bg-orange-50 border border-orange-100 rounded-lg px-5 py-4 mb-5 flex items-center gap-3 justify-end">
             <p className="text-[13px] font-bold text-orange-500">
-              تم إلغاء عملية الدفع. يمكنك المحاولة مجدداً.
+              {paymentT.cancelMessage}
             </p>
           </div>
         )}
@@ -187,7 +189,7 @@ export default async function CustomerOrderPage({
                 href={`/customer-dashboard/orders/${order.id}/payment`}
                 className="block w-full bg-[#1ebba3] text-white text-center font-bold text-[13px] py-3 rounded-lg hover:bg-[#19a08c] transition-colors"
               >
-                ادفع دلوقتي
+                {customerOrdersTabs.payNow}
               </Link>
             )}
 
@@ -197,7 +199,7 @@ export default async function CustomerOrderPage({
                 <div className="flex items-center justify-center gap-1.5">
                   <ShieldCheck size={14} className="text-green-500" />
                   <span className="text-[12px] font-bold text-green-600">
-                    تم الدفع بنجاح
+                    {paymentT.successTitle}
                   </span>
                 </div>
               </div>
