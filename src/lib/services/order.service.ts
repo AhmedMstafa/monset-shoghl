@@ -66,6 +66,9 @@ export async function findOrderById(orderId: number) {
     where: { id: orderId },
     include: {
       requiredSkills: { include: { skill: true, subSkill: true } },
+      acceptedProposal: {
+        include: { worker: true },
+      },
       attachments: true,
       customer: true,
       proposals: {
@@ -211,6 +214,9 @@ export async function findCustomerOrdersByStatus(
     include: {
       requiredSkills: { include: { skill: true, subSkill: true } },
       attachments: true,
+      delivery: true,
+      payments: true,
+      acceptedProposal: { include: { worker: true } },
       _count: { select: { proposals: true } },
     },
     orderBy: { createdAt: 'desc' },

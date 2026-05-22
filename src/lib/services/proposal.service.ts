@@ -1,6 +1,7 @@
 import { prisma, client } from '../prisma';
 import { NotificationService } from './notification.service';
 import { CreateProposalInput } from '@/lib/validations/proposal.validator';
+
 export async function createProposal(
   orderId: number,
   workerId: number,
@@ -58,7 +59,6 @@ export async function acceptProposal(proposalId: number, customerId: number) {
 
   if (!proposal) throw new Error('Proposal not found');
   if (proposal.order.customerId !== customerId) throw new Error('Forbidden');
-
   if (proposal.status !== 'PENDING') throw new Error('Invalid proposal state');
 
   const [updatedProposal] = await prisma.$transaction([
@@ -66,7 +66,6 @@ export async function acceptProposal(proposalId: number, customerId: number) {
       where: { id: proposalId },
       data: { status: 'ACCEPTED' },
     }),
-
     prisma.proposal.updateMany({
       where: {
         orderId: proposal.orderId,
@@ -74,7 +73,6 @@ export async function acceptProposal(proposalId: number, customerId: number) {
       },
       data: { status: 'REJECTED' },
     }),
-
     prisma.order.update({
       where: { id: proposal.orderId },
       data: {
@@ -132,11 +130,7 @@ export async function cancelProposal(proposalId: number, workerId: number) {
   const proposal = await prisma.proposal.findUnique({
     where: { id: proposalId },
     include: {
-      order: {
-        select: {
-          title: true,
-        },
-      },
+      order: { select: { title: true } },
     },
   });
 
@@ -175,6 +169,7 @@ export async function findWorkerProposalsByOrderStatus(
     include: {
       order: {
         include: {
+          delivery: true, // ← جديد
           requiredSkills: {
             include: { skill: true, subSkill: true },
           },
@@ -185,6 +180,7 @@ export async function findWorkerProposalsByOrderStatus(
               lastName: true,
               country: true,
               city: true,
+              user: { select: { image: true } }, // ← جديد
             },
           },
         },

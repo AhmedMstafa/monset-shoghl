@@ -14,6 +14,7 @@ import {
   Loader2,
   XCircle,
   PackageCheck,
+  Eye,
 } from 'lucide-react';
 import { cn, timeAgo } from '@/lib/utils';
 import { cancelProposalAction } from '@/lib/actions/proposal';
@@ -40,6 +41,7 @@ interface ProposalWithOrder {
     budget?: number | null;
     expectedDuration?: string | null;
     status: string;
+    delivery?: { id: number } | null;
     requiredSkills?: {
       skill?: { name: string } | null;
       subSkill?: { name: string } | null;
@@ -145,6 +147,7 @@ function ProposalCard({
 
   const order = proposal.order;
   const customer = order.customer;
+  const hasDelivery = !!order.delivery;
 
   const location = [customer?.city, customer?.country]
     .filter(Boolean)
@@ -176,26 +179,54 @@ function ProposalCard({
               </span>
               <span className="flex items-center gap-1.5">
                 <DollarSign size={14} className="text-slate-400" />
-                قيمة اعلان
+                قيمة العرض
                 <strong className="text-slate-700">
                   {proposal.price} ريال
                 </strong>
               </span>
             </div>
 
+            {/* زراير الـ inProgress */}
             {tab === 'inProgress' && (
-              <Button
-                size="sm"
-                className="bg-[#00b2a9] hover:bg-[#009e96] text-white rounded-xl px-5 gap-1.5 shrink-0"
-                onClick={() =>
-                  router.push(`/worker-dashboard/orders/${order.id}`)
-                }
-              >
-                <PackageCheck size={14} />
-                تسليم الطلب
-              </Button>
+              <div className="flex items-center gap-2 shrink-0">
+                {/* عرض الأوردر دايماً */}
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() =>
+                    router.push(`/worker-dashboard/orders/${order.id}`)
+                  }
+                  className="border-slate-200 text-slate-600 hover:bg-slate-50 rounded-xl px-4 gap-1.5"
+                >
+                  <Eye size={13} />
+                  عرض
+                </Button>
+
+                {/* زرار التسليم لو لسه مسلمش */}
+                {!hasDelivery && (
+                  <Button
+                    size="sm"
+                    onClick={() =>
+                      router.push(`/worker-dashboard/orders/${order.id}`)
+                    }
+                    className="bg-[#00b2a9] hover:bg-[#009e96] text-white rounded-xl px-5 gap-1.5"
+                  >
+                    <PackageCheck size={14} />
+                    سلّم الطلب
+                  </Button>
+                )}
+
+                {/* badge لو سلّم */}
+                {hasDelivery && (
+                  <span className="flex items-center gap-1 text-xs font-bold text-green-600 bg-green-50 px-3 py-1.5 rounded-xl">
+                    <PackageCheck size={13} />
+                    تم التسليم
+                  </span>
+                )}
+              </div>
             )}
 
+            {/* إلغاء العرض في pending */}
             {tab === 'pending' && (
               <Button
                 size="sm"
@@ -203,7 +234,7 @@ function ProposalCard({
                 disabled={isPending}
                 onClick={() =>
                   startTransition(async () => {
-                    await cancelProposalAction(proposal.id, 0);
+                    await cancelProposalAction(proposal.id);
                     router.refresh();
                   })
                 }
@@ -238,7 +269,6 @@ function ProposalCard({
             <p className="text-sm font-semibold text-slate-700">
               {customerName}
             </p>
-            <p className="text-xs text-slate-400">مرمج</p>
           </div>
           <span className="w-2 h-2 rounded-full bg-green-400 shrink-0" />
         </div>
