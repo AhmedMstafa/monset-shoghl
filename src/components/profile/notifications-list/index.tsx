@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
+import dictionary from '@/dictionaries/ar.json';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import {
@@ -61,20 +62,8 @@ function getNotificationLink(
 }
 
 function getTypeLabel(type: string): string {
-  const labels: Record<string, string> = {
-    ORDER_CREATED: 'طلب جديد',
-    PROPOSAL_SUBMITTED: 'عرض جديد',
-    PROPOSAL_ACCEPTED: 'قبول عرض',
-    PROPOSAL_REJECTED: 'رفض عرض',
-    PAYMENT_SUCCEEDED: 'دفع ناجح',
-    PAYMENT_FAILED: 'فشل الدفع',
-    MESSAGE_RECEIVED: 'رسالة',
-    REVIEW_RECEIVED: 'تقييم',
-    AD_APPROVED: 'إعلان',
-    AD_REJECTED: 'إعلان',
-    SYSTEM_ANNOUNCEMENT: 'إشعار',
-  };
-  return labels[type] ?? 'إشعار';
+  const labels = t.typeLabels as Record<string, string>;
+  return labels[type] ?? t.defaultType;
 }
 
 function getTypeDot(type: string): string {
@@ -89,6 +78,8 @@ function getTypeDot(type: string): string {
     return 'bg-[#26aba4]';
   return 'bg-slate-400';
 }
+
+const t = dictionary.notificationsList as any;
 
 export default function NotificationsList({
   notifications: initialNotifications,
@@ -121,9 +112,9 @@ export default function NotificationsList({
       if (result.success) {
         setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
         setUnreadCount(0);
-        toast.success('تم تحديد الكل كمقروء');
+        toast.success(t.markAllReadSuccess);
       } else {
-        toast.error(result.message ?? 'حدث خطأ');
+        toast.error(result.message ?? t.errorGeneric);
       }
     });
   }
@@ -138,7 +129,7 @@ export default function NotificationsList({
     <div className="space-y-4" dir="rtl">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <h2 className="font-bold text-slate-700 text-sm">الإشعارات</h2>
+          <h2 className="font-bold text-slate-700 text-sm">{t.title}</h2>
           {unreadCount > 0 && (
             <span className="bg-[#26aba4] text-white text-xs font-bold px-2 py-0.5 rounded-full">
               {unreadCount}
@@ -158,7 +149,7 @@ export default function NotificationsList({
             ) : (
               <CheckCheck size={13} />
             )}
-            تحديد الكل كمقروء
+            {t.markAllRead}
           </Button>
         )}
       </div>
@@ -166,7 +157,7 @@ export default function NotificationsList({
       {notifications.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-32 gap-3 text-slate-400">
           <BellOff size={40} strokeWidth={1.2} />
-          <p className="text-sm">لاتوجد إشعارات</p>
+          <p className="text-sm">{t.emptyState}</p>
         </div>
       ) : (
         <div className="space-y-3">
@@ -201,7 +192,7 @@ export default function NotificationsList({
                       </span>
                       {!notification.isRead && (
                         <span className="text-[10px] text-[#26aba4] font-bold">
-                          جديد
+                          {t.newLabel}
                         </span>
                       )}
                     </div>
@@ -225,7 +216,7 @@ export default function NotificationsList({
                       type="button"
                       onClick={(e) => handleDelete(e, notification.id)}
                       className="text-slate-300 hover:text-red-400 transition-colors p-1"
-                      title="حذف"
+                      title={t.deleteButton}
                     >
                       <Trash2 size={14} />
                     </button>

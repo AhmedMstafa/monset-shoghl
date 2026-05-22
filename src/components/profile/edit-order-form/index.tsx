@@ -13,6 +13,7 @@ import {
   UpdateOrderInput,
 } from '@/lib/validations/order.validator';
 import { updateOrderAction, deleteOrderAction } from '@/lib/actions/order';
+import dictionary from '@/dictionaries/ar.json';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -70,6 +71,7 @@ export default function EditOrderForm({
     number | null
   >(currentSkillId);
 
+  const t = dictionary.editOrderForm;
   const form = useForm<z.infer<typeof updateOrderSchema>>({
     resolver: zodResolver(updateOrderSchema) as any,
     defaultValues: {
@@ -89,11 +91,11 @@ export default function EditOrderForm({
     startTransition(async () => {
       const result = await updateOrderAction(order.id, order.customerId, data);
       if (result.success) {
-        toast.success('تم تعديل الطلب بنجاح');
+        toast.success(t.updateSuccess);
         router.push('/customer-dashboard/profile/orders');
         router.refresh();
       } else {
-        toast.error(result.message ?? 'فشل في تعديل الطلب');
+        toast.error(result.message ?? t.updateError);
       }
     });
   };
@@ -103,11 +105,11 @@ export default function EditOrderForm({
     startDeleteTransition(async () => {
       try {
         await deleteOrderAction(order.id, order.customerId);
-        toast.success('تم حذف الطلب بنجاح');
+        toast.success(t.deleteSuccess);
         router.push('/customer-dashboard/profile/orders');
         router.refresh();
       } catch {
-        toast.error('فشل في حذف الطلب');
+        toast.error(t.deleteError);
       } finally {
         setShowConfirm(false);
       }
@@ -140,11 +142,11 @@ export default function EditOrderForm({
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
                 <FieldLabel className="text-sm font-bold text-gray-700 mb-2 block">
-                  عنوان الطلب
+                  {t.titleLabel}
                 </FieldLabel>
                 <Input
                   {...field}
-                  placeholder="أدخل عنوان الطلب"
+                  placeholder={t.titlePlaceholder}
                   className="h-12 bg-gray-50 border-gray-200 rounded-lg"
                 />
                 {fieldState.invalid && (
@@ -161,12 +163,12 @@ export default function EditOrderForm({
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
                 <FieldLabel className="text-sm font-bold text-gray-700 mb-2 block">
-                  وصف الطلب
+                  {t.descriptionLabel}
                 </FieldLabel>
                 <InputGroup>
                   <InputGroupTextarea
                     {...field}
-                    placeholder="اشرح تفاصيل طلبك"
+                    placeholder={t.descriptionPlaceholder}
                     rows={6}
                     className="bg-gray-50 border-gray-200 rounded-lg min-h-[150px] p-4 text-sm leading-loose"
                   />
@@ -185,12 +187,12 @@ export default function EditOrderForm({
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
                 <FieldLabel className="text-sm font-bold text-gray-700 mb-2 block">
-                  الميزانية (اختياري)
+                  {t.budgetLabel}
                 </FieldLabel>
                 <Input
                   {...field}
                   type="number"
-                  placeholder="أدخل الميزانية بالريال"
+                  placeholder={t.budgetPlaceholder}
                   className="h-12 bg-gray-50 border-gray-200 rounded-lg"
                   onChange={(e) =>
                     field.onChange(e.target.valueAsNumber || undefined)
@@ -210,11 +212,11 @@ export default function EditOrderForm({
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
                 <FieldLabel className="text-sm font-bold text-gray-700 mb-2 block">
-                  مدة التنفيذ المتوقعة (اختياري)
+                  {t.expectedDurationLabel}
                 </FieldLabel>
                 <Input
                   {...field}
-                  placeholder="مثال: 3 أيام، أسبوع"
+                  placeholder={t.expectedDurationPlaceholder}
                   className="h-12 bg-gray-50 border-gray-200 rounded-lg"
                 />
                 {fieldState.invalid && (
@@ -227,7 +229,7 @@ export default function EditOrderForm({
           {/* Skills */}
           <Field>
             <FieldLabel className="text-sm font-bold text-gray-700 mb-4 block">
-              المهارات المطلوبة
+              {t.skillsLabel}
             </FieldLabel>
             <div className="flex flex-wrap gap-2 mb-6">
               {availableSkills.map((skill) => (
@@ -252,9 +254,7 @@ export default function EditOrderForm({
 
             {selectedMainSkill && (
               <div className="bg-gray-50 p-6 rounded-xl border border-dashed border-gray-300">
-                <p className="text-xs text-gray-500 mb-4">
-                  اختر المهارات الفرعية
-                </p>
+                <p className="text-xs text-gray-500 mb-4">{t.skillsHint}</p>
                 <div className="flex flex-wrap gap-2">
                   {availableSkills
                     .find((s) => s.id === selectedMainSkill)
@@ -292,7 +292,7 @@ export default function EditOrderForm({
             className="border-red-200 text-red-500 hover:bg-red-50 hover:border-red-300 gap-2"
           >
             <Trash2 size={15} />
-            حذف الطلب
+            {t.deleteOrder}
           </Button>
 
           <div className="flex items-center gap-3">
@@ -302,7 +302,7 @@ export default function EditOrderForm({
               onClick={() => router.back()}
               className="text-slate-500 px-6"
             >
-              إلغاء
+              {t.cancel}
             </Button>
             <Button
               type="submit"
@@ -310,7 +310,7 @@ export default function EditOrderForm({
               className="bg-[#26b1a5] hover:bg-[#1e8f85] text-white px-10 py-6 rounded-lg text-base gap-2"
             >
               {isPending && <Loader2 size={15} className="animate-spin" />}
-              حفظ التعديلات
+              {isPending ? t.submitting : t.submit}
             </Button>
           </div>
         </div>
@@ -344,12 +344,12 @@ export default function EditOrderForm({
                 <AlertTriangle size={18} className="text-red-500" />
               </div>
               <h3 className="font-bold text-slate-800 text-base">
-                تأكيد حذف الطلب
+                {t.confirmDeleteTitle}
               </h3>
             </div>
 
             <p className="text-sm text-slate-500 leading-relaxed mb-6">
-              هل أنت متأكد من حذف هذا الطلب؟ لن تتمكن من استرجاعه بعد الحذف.
+              {t.confirmDeleteMessage}
             </p>
 
             <div className="flex gap-3 justify-end">
@@ -359,7 +359,7 @@ export default function EditOrderForm({
                 disabled={isDeleting}
                 className="px-6"
               >
-                إلغاء
+                {t.cancel}
               </Button>
               <Button
                 onClick={handleDelete}
@@ -367,7 +367,7 @@ export default function EditOrderForm({
                 className="bg-red-500 hover:bg-red-600 text-white gap-2 px-6"
               >
                 {isDeleting && <Loader2 size={14} className="animate-spin" />}
-                نعم، احذف
+                {t.confirmDeleteButton}
               </Button>
             </div>
           </div>

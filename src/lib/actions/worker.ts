@@ -90,7 +90,9 @@ export async function updateWorkerProfileAction(formData: {
   try {
     const userId = parseInt(session.user.id);
 
-    await updateUser(userId, { fullName: formData.fullName });
+    await updateUser(userId, {
+      fullName: `${formData.firstName} ${formData.lastName}`.trim(),
+    });
 
     await updateWorker(userId, {
       firstName: formData.firstName,
@@ -192,13 +194,9 @@ export async function updateWorkerProfileAction(formData: {
             await deleteWorkerProfileDetail(b.id);
             continue;
           }
-          await updateWorkerProfileDetail(b.id, {
-            tagId: b.tagId,
-          });
+          await updateWorkerProfileDetail(b.id, { tagId: b.tagId });
         } else if (b.tagId) {
-          await createWorkerProfileDetail(userId, {
-            tagId: b.tagId,
-          });
+          await createWorkerProfileDetail(userId, { tagId: b.tagId });
         }
       }
     }
@@ -264,12 +262,12 @@ export async function updateWorkerProfileAction(formData: {
 
           if (existingCert?.id) {
             await updateWorkerProfileDetail(existingCert.id, {
-              verificationId: verificationId,
+              verificationId,
               skillProficiency: c.level,
             });
           } else {
             await createWorkerProfileDetail(userId, {
-              verificationId: verificationId,
+              verificationId,
               skillProficiency: c.level,
             });
           }
@@ -340,9 +338,7 @@ export async function saveWorkerImageAction(
   try {
     const userId = parseInt(session.user.id);
     await updateUser(userId, { image: imageUrl });
-
     await recalculateWorkerCompletion(userId);
-
     revalidatePath(PROFILE_PATH);
     return { success: true, message: 'تم تحديث الصورة بنجاح' };
   } catch {
@@ -353,7 +349,6 @@ export async function saveWorkerImageAction(
 export async function getAllWorkersAction(): Promise<ActionResponse> {
   try {
     const workers = await getAllActiveWorkers();
-
     return { success: true, data: workers };
   } catch {
     return { success: false, message: 'Failed to fetch workers.' };
@@ -377,7 +372,6 @@ export async function getWorkerDetailByIdAction(
       reviews: [],
     }));
 
-    // دمج بيانات التقييمات والعدادات داخل كائن البيانات المرجعة
     const fullWorkerData = {
       ...worker,
       ratingQuality: reviewData.averageRating || 0,

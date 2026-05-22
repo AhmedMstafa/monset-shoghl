@@ -14,6 +14,7 @@ import {
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import dictionary from '@/dictionaries/ar.json';
 
 function SectionCard({
   title,
@@ -104,6 +105,7 @@ const PLATFORM_BG: Record<string, string> = {
 };
 
 export default async function WorkerProfilePage() {
+  const t = dictionary.workerProfilePage;
   const result = await getWorkerProfileAction();
   if (!result.success || !result.data) redirect('/login');
 
@@ -134,31 +136,31 @@ export default async function WorkerProfilePage() {
 
   return (
     <div className="space-y-5" dir="rtl">
-      <SectionCard title="معلوماتك الشخصية">
+      <SectionCard title={t.personalInfoTitle}>
         <div className="space-y-3 text-sm">
           {(
             [
               {
                 icon: Mail,
-                label: 'البريد الإلكتروني',
+                label: t.email,
                 value: user?.email,
                 ltr: true,
               },
               {
                 icon: Phone,
-                label: 'رقم الجوال',
+                label: t.phone,
                 value: user?.phone,
                 ltr: true,
               },
-              { icon: MapPin, label: 'بلد الإقامة', value: worker.country },
+              { icon: MapPin, label: t.country, value: worker.country },
               {
                 icon: null,
-                label: 'النوع',
+                label: t.gender,
                 value:
                   worker.gender === 'MALE'
-                    ? 'ذكر'
+                    ? t.male
                     : worker.gender === 'FEMALE'
-                      ? 'أنثى'
+                      ? t.female
                       : null,
               },
             ] as any[]
@@ -188,17 +190,17 @@ export default async function WorkerProfilePage() {
       </SectionCard>
 
       <SectionCard
-        title="نبذة عني"
+        title={t.aboutMeTitle}
         isEmpty={!worker.bio}
-        emptyMessage="أضف نبذة تعريفية عن نفسك لتظهر للعملاء"
+        emptyMessage={t.addBioHint}
       >
         <p className="text-sm text-slate-500 leading-relaxed">{worker.bio}</p>
       </SectionCard>
 
       <SectionCard
-        title="مجالات الاختصاص"
+        title={t.skillsTitle}
         isEmpty={skills.length === 0}
-        emptyMessage="أضف مجالات اختصاصك حتى يتمكن العملاء من إيجادك"
+        emptyMessage={t.addSkillsHint}
       >
         <div className="flex flex-wrap gap-2">
           {skills.map((d: any) => (
@@ -218,9 +220,9 @@ export default async function WorkerProfilePage() {
       </SectionCard>
 
       <SectionCard
-        title="الشهادات والدورات"
+        title={t.certificationsTitle}
         isEmpty={certifications.length === 0}
-        emptyMessage="أضف شهاداتك ودوراتك التدريبية"
+        emptyMessage={t.addCertificationsHint}
       >
         <div className="space-y-3">
           {certifications.map((d: any) => (
@@ -239,9 +241,9 @@ export default async function WorkerProfilePage() {
       </SectionCard>
 
       <SectionCard
-        title="اللغات"
+        title={t.languagesTitle}
         isEmpty={languages.length === 0}
-        emptyMessage="أضف اللغات التي تتحدثها"
+        emptyMessage={t.addLanguagesHint}
       >
         <div className="space-y-3">
           {languages.map((d: any) => (
@@ -257,22 +259,22 @@ export default async function WorkerProfilePage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <SectionCard
-          title="توثيقات"
+          title={t.verificationsTitle}
           isEmpty={false}
-          emptyMessage="لا يوجد توثيقات بعد"
+          emptyMessage={t.noDataMessage}
         >
           <div className="space-y-3">
-            <VerifyItem text="البريد الإلكتروني" verified={!!user?.email} />
+            <VerifyItem text={t.verifyEmail} verified={!!user?.email} />
             {worker.nationalId && (
-              <VerifyItem text="الهوية الوطنية" verified={true} />
+              <VerifyItem text={t.verifyNationalId} verified={true} />
             )}
           </div>
         </SectionCard>
 
         <SectionCard
-          title="أوسمة"
+          title={t.badgesTitle}
           isEmpty={badges.length === 0}
-          emptyMessage="لا يوجد أوسمة بعد"
+          emptyMessage={t.badgesEmpty}
         >
           <div className="flex flex-wrap gap-3">
             {badges.map((d: any) => (
@@ -300,9 +302,9 @@ export default async function WorkerProfilePage() {
       </div>
 
       <SectionCard
-        title="مواقع شغلك الأخرى"
+        title={t.externalProfilesTitle}
         isEmpty={extProfiles.length === 0}
-        emptyMessage="أضف روابط حساباتك على منصات العمل الحر"
+        emptyMessage={t.externalProfilesEmpty}
       >
         <div className="flex flex-wrap gap-3">
           {extProfiles.map((link, i) => {

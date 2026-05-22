@@ -11,6 +11,7 @@ import {
   Clock,
 } from 'lucide-react';
 import Link from 'next/link';
+import dictionary from '@/dictionaries/ar.json';
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -49,6 +50,8 @@ export default async function OrderPaymentPage({
   const budget = order.budget ?? acceptedProposal?.price ?? 0;
   const platformFee = budget * commissionRate;
 
+  const t = dictionary.paymentPage;
+
   return (
     <div className="min-h-screen bg-[#F4F7F6] pb-16 pt-6 font-sans antialiased">
       <div className="container mx-auto px-4 max-w-[700px]">
@@ -58,7 +61,7 @@ export default async function OrderPaymentPage({
             href="/customer-dashboard/orders"
             className="hover:text-[#1ebba3] transition-colors"
           >
-            أوردراتي
+            {t.breadcrumbs.orders}
           </Link>
           <ChevronLeft size={10} />
           <Link
@@ -68,7 +71,7 @@ export default async function OrderPaymentPage({
             {order.title}
           </Link>
           <ChevronLeft size={10} />
-          <span className="text-[#718096]">الدفع</span>
+          <span className="text-[#718096]">{t.breadcrumbs.webDesign}</span>
         </nav>
 
         {/* Success State */}
@@ -78,16 +81,16 @@ export default async function OrderPaymentPage({
               <ShieldCheck size={32} className="text-green-500" />
             </div>
             <h2 className="text-[16px] font-bold text-[#2D3748] mb-2">
-              تم الدفع بنجاح!
+              {t.successTitle}
             </h2>
             <p className="text-[13px] text-[#718096] mb-6">
-              تم تأكيد الدفع وسيتم إشعار الفريلانسر للبدء في العمل.
+              {t.successMessage}
             </p>
             <Link
               href={`/customer-dashboard/orders/${orderId}`}
               className="inline-block bg-[#1ebba3] text-white text-[13px] font-bold px-6 py-2.5 rounded-md hover:bg-[#19a08c] transition-colors"
             >
-              عرض الأوردر
+              {t.viewOrder}
             </Link>
           </div>
         )}
@@ -96,7 +99,7 @@ export default async function OrderPaymentPage({
         {payment === 'cancel' && !alreadyPaid && (
           <div className="bg-white rounded-xl border border-orange-100 shadow-sm p-6 text-center mb-6">
             <p className="text-[13px] text-orange-500 font-bold">
-              تم إلغاء عملية الدفع. يمكنك المحاولة مجدداً.
+              {t.cancelMessage}
             </p>
           </div>
         )}
@@ -109,10 +112,10 @@ export default async function OrderPaymentPage({
               <div className="flex items-center gap-2 justify-end">
                 <div className="text-right">
                   <h1 className="text-[15px] font-bold text-[#2D3748]">
-                    تفاصيل الدفع
+                    {t.headerTitle}
                   </h1>
                   <p className="text-[11px] text-[#A0AEC0] mt-0.5">
-                    راجع التفاصيل قبل الإتمام
+                    {t.headerSubtitle}
                   </p>
                 </div>
                 <div className="w-10 h-10 rounded-full bg-[#1ebba3]/10 flex items-center justify-center shrink-0">
@@ -125,13 +128,13 @@ export default async function OrderPaymentPage({
               {/* Order Summary */}
               <div className="bg-[#FBFDFD] rounded-lg border border-[#EDF2F7] p-4 text-right space-y-3">
                 <h3 className="text-[12px] font-bold text-[#4A5568] mb-3">
-                  ملخص الأوردر
+                  {t.orderSummaryTitle}
                 </h3>
                 <div className="flex justify-between items-center text-[12px]">
                   <span className="font-bold text-[#2D3748] truncate max-w-[60%]">
                     {order.title}
                   </span>
-                  <span className="text-[#A0AEC0]">اسم الأوردر</span>
+                  <span className="text-[#A0AEC0]">{t.orderNameLabel}</span>
                 </div>
                 {acceptedProposal && (
                   <div className="flex justify-between items-center text-[12px]">
@@ -139,7 +142,7 @@ export default async function OrderPaymentPage({
                       {acceptedProposal.worker?.firstName}{' '}
                       {acceptedProposal.worker?.lastName}
                     </span>
-                    <span className="text-[#A0AEC0]">الفريلانسر</span>
+                    <span className="text-[#A0AEC0]">{t.freelancerLabel}</span>
                   </div>
                 )}
                 {acceptedProposal && (
@@ -148,7 +151,9 @@ export default async function OrderPaymentPage({
                       <Clock size={11} className="text-[#A0AEC0]" />
                       <span>{acceptedProposal.duration}</span>
                     </div>
-                    <span className="text-[#A0AEC0]">مدة التسليم</span>
+                    <span className="text-[#A0AEC0]">
+                      {t.deliveryDurationLabel}
+                    </span>
                   </div>
                 )}
               </div>
@@ -157,28 +162,28 @@ export default async function OrderPaymentPage({
               <div className="rounded-lg border border-[#EDF2F7] overflow-hidden text-right">
                 <div className="px-4 py-3 flex justify-between items-center text-[12px] border-b border-[#F7FAFC]">
                   <span className="text-[#4A5568]">{budget.toFixed(2)} $</span>
-                  <span className="text-[#A0AEC0]">قيمة الأوردر</span>
+                  <span className="text-[#A0AEC0]">{t.orderValueLabel}</span>
                 </div>
                 <div className="px-4 py-3 flex justify-between items-center text-[12px] border-b border-[#F7FAFC] bg-[#FBFDFD]">
                   <span className="text-[#4A5568]">
                     {platformFee.toFixed(2)} ${' '}
                     <span className="text-[#A0AEC0] font-normal">(10%)</span>
                   </span>
-                  <span className="text-[#A0AEC0]">عمولة المنصة</span>
+                  <span className="text-[#A0AEC0]">{t.platformFeeLabel}</span>
                 </div>
                 <div className="px-4 py-3 flex justify-between items-center text-[12px]">
                   <span className="font-bold text-[#1ebba3] text-[14px]">
                     {budget.toFixed(2)} $
                   </span>
                   <span className="font-bold text-[#4A5568]">
-                    الإجمالي المدفوع
+                    {t.totalPaidLabel}
                   </span>
                 </div>
               </div>
 
               {/* Security Note */}
               <div className="flex items-center gap-2 justify-end text-[11px] text-[#A0AEC0]">
-                <span>الدفع مؤمّن بواسطة Stripe</span>
+                <span>{t.paymentSecureNote}</span>
                 <Lock size={12} className="text-[#1ebba3]" />
               </div>
 
@@ -194,12 +199,12 @@ export default async function OrderPaymentPage({
                   className="w-full bg-[#1ebba3] hover:bg-[#19a08c] active:scale-[0.99] transition-all text-white font-bold text-[14px] py-3.5 rounded-lg flex items-center justify-center gap-2"
                 >
                   <CreditCard size={16} />
-                  إتمام الدفع الآن
+                  {t.payNowButton}
                 </button>
               </form>
 
               <p className="text-center text-[10px] text-[#A0AEC0]">
-                سيتم تحويل مبلغ الفريلانسر بعد إتمام العمل وتأكيدك
+                {t.paymentFooter}
               </p>
             </div>
           </div>
