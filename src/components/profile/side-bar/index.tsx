@@ -15,6 +15,7 @@ import {
   MapPin,
   Camera,
   Loader2,
+  CreditCard,
 } from 'lucide-react';
 import { useRef, useState, useTransition } from 'react';
 import { toast } from 'sonner';
@@ -59,6 +60,12 @@ const WORKER_MENU = [
   { id: 'profile', name: 'الحساب الشخصي', icon: User, path: '' },
   { id: 'proposals', name: 'العروض', icon: Briefcase, path: '/proposals' },
   { id: 'ads', name: 'إعلاناتي', icon: FileText, path: '/ads' },
+  {
+    id: 'wallet',
+    name: 'المحفظة الإلكترونية',
+    icon: CreditCard,
+    path: '/wallet',
+  },
   {
     id: 'notifications',
     name: 'الاشعارات',

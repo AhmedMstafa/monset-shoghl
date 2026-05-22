@@ -51,6 +51,8 @@ model WorkerProfile {
   user                 User                  @relation(fields: [userId], references: [id])
   workerProfileDetails WorkerProfileDetail[]
   skills               Skill[]               @relation("WorkerSkills")
+  orderDeliveries      OrderDelivery[]
+  wallet               Wallet?
 }
 
 model CustomerProfile {
@@ -110,6 +112,7 @@ model WorkerProfileDetail {
   verificationId          Int?
   workerExternalProfileId Int?
   subSkillId              Int?
+  deliveries              OrderDelivery[]
   language                Language?              @relation(fields: [languageId], references: [id])
   portfolio               PortfolioImage?        @relation(fields: [portfolioId], references: [id])
   skill                   Skill?                 @relation(fields: [skillId], references: [id])
@@ -200,9 +203,25 @@ model Order {
   payments           Payment?
   proposals          Proposal[]           @relation("OrderProposals")
   review             Review?
+  delivery           OrderDelivery?
 
   @@index([status])
   @@index([customerId])
+}
+
+model OrderDelivery {
+  id          Int      @id @default(autoincrement())
+  orderId     Int      @unique
+  workerId    Int
+  details     String
+  attachments Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  order                 Order                @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  worker                WorkerProfile        @relation(fields: [workerId], references: [userId])
+  workerProfileDetail   WorkerProfileDetail? @relation(fields: [workerProfileDetailId], references: [id])
+  workerProfileDetailId Int?
 }
 
 model OrderRequiredSkill {
@@ -324,6 +343,32 @@ model Notification {
   createdAt DateTime         @default(now())
   deletedAt DateTime?
   user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Wallet {
+  id           Int                 @id @default(autoincrement())
+  workerId     Int                 @unique
+  balance      Float               @default(0)
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+  worker       WorkerProfile       @relation(fields: [workerId], references: [userId])
+  transactions WalletTransaction[]
+}
+
+model WalletTransaction {
+  id          Int             @id @default(autoincrement())
+  walletId    Int
+  amount      Float
+  type        TransactionType
+  description String?
+  orderId     Int?
+  createdAt   DateTime        @default(now())
+  wallet      Wallet          @relation(fields: [walletId], references: [id])
+}
+
+enum TransactionType {
+  CREDIT
+  DEBIT
 }
 
 enum AccountType {

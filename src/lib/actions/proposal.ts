@@ -99,7 +99,6 @@ export async function createProposalAction(
 
 export async function cancelProposalAction(
   proposalId: number,
-  workerId: number,
 ): Promise<ActionResponse> {
   const session = await auth();
 
@@ -107,14 +106,13 @@ export async function cancelProposalAction(
     return { success: false, message: 'غير مصرح لك' };
   }
 
-  if (parseInt(session.user.id) !== workerId) {
-    return { success: false, message: 'غير مصرح لك' };
-  }
+  const workerId = parseInt(session.user.id);
 
   try {
     const proposal = await ProposalService.cancelProposal(proposalId, workerId);
 
     revalidatePath(`/worker-dashboard/orders/${proposal.orderId}`);
+    revalidatePath('/worker-dashboard/orders');
 
     return { success: true, message: 'تم إلغاء عرضك' };
   } catch (error) {

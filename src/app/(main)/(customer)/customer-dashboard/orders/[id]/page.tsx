@@ -12,6 +12,8 @@ import {
 } from 'lucide-react';
 import * as OrderService from '@/lib/services/order.service';
 import * as ProposalService from '@/lib/services/proposal.service';
+import * as DeliveryService from '@/lib/services/delivery.service';
+import { getPaymentByOrderId } from '@/lib/services/payment.service';
 import { auth } from '@/lib/auth';
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
@@ -21,13 +23,18 @@ import dictionary from '@/dictionaries/ar.json';
 
 type Props = {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ payment?: string }>;
 };
 
-export default async function CustomerOrderPage({ params }: Props) {
+export default async function CustomerOrderPage({
+  params,
+  searchParams,
+}: Props) {
   const t = dictionary.orderPage;
   const tp = dictionary.proposals;
 
   const { id } = await params;
+  const { payment } = await searchParams;
   const orderId = parseInt(id);
   const session = await auth();
 
@@ -35,19 +42,22 @@ export default async function CustomerOrderPage({ params }: Props) {
     redirect('/login');
   }
 
-  const [order, proposals] = await Promise.all([
+  const customerId = parseInt(session.user.id);
+
+  const [order, proposals, delivery, existingPayment] = await Promise.all([
     OrderService.findOrderById(orderId),
     ProposalService.getOrderProposals(orderId),
+    DeliveryService.getDeliveryByOrderId(orderId),
+    getPaymentByOrderId(orderId),
   ]);
 
   if (!order) return notFound();
 
-  const customerId = parseInt(session.user.id);
   const isOwner = order.customerId === customerId;
-
   if (!isOwner) redirect('/customer-dashboard/orders');
 
-  // Logic لترجمة الحالة والألوان
+  const alreadyPaid = existingPayment?.status === 'SUCCEEDED';
+
   const statusLabel =
     t.statuses[order.status as keyof typeof t.statuses] || t.statuses.CANCELLED;
 
@@ -61,6 +71,25 @@ export default async function CustomerOrderPage({ params }: Props) {
   return (
     <div className="min-h-screen bg-[#F4F7F6] pb-16 pt-4 font-sans antialiased">
       <div className="container mx-auto px-4 max-w-[1100px]">
+        {/* payment=success banner */}
+        {payment === 'success' && (
+          <div className="bg-green-50 border border-green-100 rounded-lg px-5 py-4 mb-5 flex items-center gap-3 justify-end">
+            <p className="text-[13px] font-bold text-green-600">
+              تم الدفع بنجاح! سيتم إشعار الفريلانسر للبدء في العمل.
+            </p>
+            <ShieldCheck size={18} className="text-green-500 shrink-0" />
+          </div>
+        )}
+
+        {/* payment=cancel banner */}
+        {payment === 'cancel' && (
+          <div className="bg-orange-50 border border-orange-100 rounded-lg px-5 py-4 mb-5 flex items-center gap-3 justify-end">
+            <p className="text-[13px] font-bold text-orange-500">
+              تم إلغاء عملية الدفع. يمكنك المحاولة مجدداً.
+            </p>
+          </div>
+        )}
+
         {/* Breadcrumbs */}
         <nav className="flex items-center gap-1 text-[11px] text-[#A0AEC0] mb-4 justify-start">
           <Link
@@ -151,6 +180,28 @@ export default async function CustomerOrderPage({ params }: Props) {
                 budget: order.budget ?? 0,
               }}
             />
+
+            {/* زرار الدفع */}
+            {order.status === 'IN_PROGRESS' && delivery && !alreadyPaid && (
+              <Link
+                href={`/customer-dashboard/orders/${order.id}/payment`}
+                className="block w-full bg-[#1ebba3] text-white text-center font-bold text-[13px] py-3 rounded-lg hover:bg-[#19a08c] transition-colors"
+              >
+                ادفع دلوقتي
+              </Link>
+            )}
+
+            {/* badge لو اتدفع */}
+            {alreadyPaid && (
+              <div className="bg-green-50 border border-green-100 rounded-lg px-4 py-3 text-center">
+                <div className="flex items-center justify-center gap-1.5">
+                  <ShieldCheck size={14} className="text-green-500" />
+                  <span className="text-[12px] font-bold text-green-600">
+                    تم الدفع بنجاح
+                  </span>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* المحتوى الرئيسي */}
@@ -163,7 +214,6 @@ export default async function CustomerOrderPage({ params }: Props) {
                 <p className="text-[#718096] leading-[1.9] text-[13px] mb-8 whitespace-pre-wrap">
                   {order.description}
                 </p>
-
                 {order.requiredSkills?.length > 0 && (
                   <div className="flex flex-wrap gap-2 mb-4 justify-end">
                     {order.requiredSkills.map((skillItem: any) => (
@@ -204,11 +254,57 @@ export default async function CustomerOrderPage({ params }: Props) {
               )}
             </div>
 
+            {/* عرض التسليم */}
+            {delivery && (
+              <div className="bg-white rounded-md border border-[#EDF2F7] shadow-sm overflow-hidden">
+                <div className="px-8 py-5 border-b border-[#F7FAFC] flex items-center justify-between">
+                  <div className="flex items-center gap-1.5">
+                    <ShieldCheck size={14} className="text-[#1ebba3]" />
+                    <span className="text-[11px] text-[#1ebba3] font-bold">
+                      تم التسليم
+                    </span>
+                  </div>
+                  <h3 className="text-[14px] font-bold text-[#2D3748]">
+                    تسليم الطلب
+                  </h3>
+                </div>
+                <div className="p-8">
+                  <p className="text-[#718096] leading-[1.9] text-[13px] whitespace-pre-wrap mb-6">
+                    {delivery.details}
+                  </p>
+                  {Array.isArray(delivery.attachments) &&
+                    delivery.attachments.length > 0 && (
+                      <div className="space-y-2 border-t border-[#F7FAFC] pt-4">
+                        <h4 className="text-[12px] font-bold text-[#4A5568] mb-3 text-right">
+                          الملفات المرفقة
+                        </h4>
+                        {(delivery.attachments as { url: string }[]).map(
+                          (att, i) => (
+                            <a
+                              key={i}
+                              href={att.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex items-center gap-2 justify-end text-[#718096] hover:text-[#1ebba3] transition-colors"
+                            >
+                              <span className="text-[11px] underline">
+                                {att.url.split('/').pop() || 'ملف'}
+                              </span>
+                              <Paperclip size={13} />
+                            </a>
+                          ),
+                        )}
+                      </div>
+                    )}
+                </div>
+              </div>
+            )}
+
+            {/* العروض */}
             <div className="mt-2">
               <h3 className="text-[14px] font-bold text-[#2D3748] mb-4">
                 {t.content.proposalsTitle}
               </h3>
-
               {proposals.length === 0 ? (
                 <div className="bg-white rounded-md border border-[#EDF2F7] shadow-sm p-8 text-center text-[#A0AEC0] text-[13px]">
                   {t.content.noProposals}
@@ -218,7 +314,11 @@ export default async function CustomerOrderPage({ params }: Props) {
                   {proposals.map((bid: any) => (
                     <div
                       key={bid.id}
-                      className={`bg-white rounded-md border shadow-sm p-6 transition-all ${bid.status === 'ACCEPTED' ? 'border-[#1ebba3]/40' : 'border-[#EDF2F7]'}`}
+                      className={`bg-white rounded-md border shadow-sm p-6 transition-all ${
+                        bid.status === 'ACCEPTED'
+                          ? 'border-[#1ebba3]/40'
+                          : 'border-[#EDF2F7]'
+                      }`}
                     >
                       <div className="flex justify-between items-start mb-6">
                         <div className="flex items-center gap-2">
@@ -231,7 +331,6 @@ export default async function CustomerOrderPage({ params }: Props) {
                           </div>
                           <ShieldCheck size={16} className="text-[#1ebba3]" />
                         </div>
-
                         <div className="flex gap-3 items-center">
                           <div className="text-right">
                             <h4 className="font-bold text-[#2D3748] text-[13px]">
@@ -294,7 +393,13 @@ export default async function CustomerOrderPage({ params }: Props) {
 
                       {bid.status !== 'PENDING' && (
                         <div
-                          className={`text-center py-2 rounded-md text-[12px] font-bold mb-6 ${bid.status === 'ACCEPTED' ? 'bg-green-50 text-green-600' : bid.status === 'REJECTED' ? 'bg-red-50 text-red-500' : 'bg-gray-50 text-[#A0AEC0]'}`}
+                          className={`text-center py-2 rounded-md text-[12px] font-bold mb-6 ${
+                            bid.status === 'ACCEPTED'
+                              ? 'bg-green-50 text-green-600'
+                              : bid.status === 'REJECTED'
+                                ? 'bg-red-50 text-red-500'
+                                : 'bg-gray-50 text-[#A0AEC0]'
+                          }`}
                         >
                           {bid.status === 'ACCEPTED'
                             ? tp.accepted
