@@ -5,17 +5,16 @@ import { useDispatch } from 'react-redux';
 import Link from 'next/link';
 import { MapPin, Mail, Phone, CheckCircle, Clock } from 'lucide-react';
 import dictionary from '@/dictionaries/ar.json';
+import { workerPage } from '@/dictionaries/ar.json';
 import { getWorkerDetailByIdAction } from '@/lib/actions/worker';
 import { getAllAdsAction } from '@/lib/actions/ad';
-
-// استيراد الـ Actions الخاصة بـ Redux
 import {
   setCurrentWorker,
   clearCurrentWorker,
 } from '@/redux/features/worker-ui-slice';
-// استيراد المكونات العالمية (Global Components)
 import TopActionNavbar from '@/components/top-action-navbar';
 import QRCodeModal from '@/components/qr-code-modal';
+import StartConversationButton from '@/components/messages/start-conversation-button';
 
 function GridBlocks({ level }: { level: number }) {
   const filled = Math.min(Math.max(Math.round(level) * 2, 0), 10);
@@ -52,14 +51,9 @@ export default function WorkerDetailPage({
       ([workerRes, adsRes]) => {
         if (workerRes.success && workerRes.data) {
           setWorker(workerRes.data);
-
-          // 🚀 تحويل حقول التواريخ المعقدة (Non-serializable) كـ createdAt إلى نصوص عادية
-          // لتجنب خطأ Redux Toolkit الشائع في المتصفح
           const serializableWorkerData = JSON.parse(
             JSON.stringify(workerRes.data),
           );
-
-          // حفظ البيانات النظيفة والمجهزة في Redux تلقائياً للـ Navbar والـ Modal
           dispatch(setCurrentWorker(serializableWorkerData));
         }
         if (adsRes.success && Array.isArray(adsRes.data)) {
@@ -71,7 +65,6 @@ export default function WorkerDetailPage({
       },
     );
 
-    // 🧹 دالة التنظيف لتصفير المخزن عند التنقل خارج الصفحة
     return () => {
       dispatch(clearCurrentWorker());
     };
@@ -82,7 +75,6 @@ export default function WorkerDetailPage({
       <div
         className="min-h-screen bg-[#f4f6f8] flex items-center justify-center"
         dir="rtl"
-        style={{ fontFamily: "'Cairo', 'Tajawal', sans-serif" }}
       >
         <div className="animate-pulse text-[#1EAAAD] text-sm font-bold">
           {t.loadingPage}
@@ -96,7 +88,6 @@ export default function WorkerDetailPage({
       <div
         className="min-h-screen bg-[#f4f6f8] flex items-center justify-center"
         dir="rtl"
-        style={{ fontFamily: "'Cairo', 'Tajawal', sans-serif" }}
       >
         <p className="text-gray-400 text-sm">{t.notFoundWorker}</p>
       </div>
@@ -112,11 +103,9 @@ export default function WorkerDetailPage({
   const location = district ? `${city}، ${district}` : city;
   const fullLocation = `${country}، ${location}`;
   const completion = worker.user?.completionRate ?? 0;
-
   const totalClients = worker.totalClients ?? 0;
   const completedJobs = worker.completedJobs ?? 0;
   const ratingQuality = worker.ratingQuality ?? 0;
-  const reviewCount = worker.reviewsList?.length ?? 0;
 
   const details: any[] = worker.workerProfileDetails ?? [];
 
@@ -140,10 +129,10 @@ export default function WorkerDetailPage({
     }));
 
   const verifications = [
-    { label: 'البريد الالكتروني', ok: !!worker.user?.email },
-    { label: 'وثيقة العمل الحر', ok: !!worker.nationalId },
-    { label: 'رقم الجوال', ok: !!worker.user?.phone },
-    { label: 'الهوية الوطنية', ok: !!worker.nationalId },
+    { label: workerPage.verificationEmail, ok: !!worker.user?.email },
+    { label: workerPage.verificationFreelance, ok: !!worker.nationalId },
+    { label: workerPage.verificationPhone, ok: !!worker.user?.phone },
+    { label: workerPage.verificationNationalId, ok: !!worker.nationalId },
   ];
 
   const badgeIcons = ['🏆', '📅', '⭐'];
@@ -175,6 +164,8 @@ export default function WorkerDetailPage({
     فريلانسر: { bg: '#fce4ec', text: '#c62828' },
     بياسته: { bg: '#e8eaf6', text: '#283593' },
   };
+
+  const recipientUserId = worker.userId ?? worker.user?.id ?? workerId;
 
   return (
     <div
@@ -236,7 +227,6 @@ export default function WorkerDetailPage({
                       <span className="truncate">{fullLocation}</span>
                     </div>
                   )}
-
                   {worker.user?.email && (
                     <div className="flex items-center gap-2 text-gray-500 text-xs justify-start px-1">
                       <Mail className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" />
@@ -245,7 +235,6 @@ export default function WorkerDetailPage({
                       </span>
                     </div>
                   )}
-
                   {worker.user?.phone && (
                     <div className="flex items-center gap-2 text-gray-500 text-xs justify-start px-1">
                       <Phone className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" />
@@ -258,12 +247,14 @@ export default function WorkerDetailPage({
 
                 <div className="flex items-center gap-1 justify-center text-gray-400 text-[11px] mt-2">
                   <Clock className="w-3 h-3 text-gray-300" />
-                  <span>{t.lastSeen || 'آخر تواجد:'} منذ 55 دقيقة</span>
+                  <span>
+                    {workerPage.lastSeen} {workerPage.since} 55 دقيقة
+                  </span>
                 </div>
 
                 <div className="w-full mt-4 bg-gray-50 p-2.5 rounded-xl border border-gray-100/50">
                   <div className="flex justify-between items-center mb-1 text-[11px] font-bold text-gray-500">
-                    <span>نسبة اكتمال الحساب</span>
+                    <span>{workerPage.completionRate}</span>
                     <span className="text-[#1EAAAD]">{completion}%</span>
                   </div>
                   <div className="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
@@ -306,22 +297,21 @@ export default function WorkerDetailPage({
               <div className="px-4 py-4">
                 <p className="text-gray-700 text-xs font-bold text-right mb-3 flex items-center gap-1.5">
                   <span className="w-1 h-3 bg-[#1EAAAD] rounded-full"></span>
-                  {t.contactTitle || 'التواصل'}
+                  {workerPage.contact}
                 </p>
                 <div className="grid grid-cols-2 gap-2">
+                  <StartConversationButton
+                    recipientId={recipientUserId}
+                    label={workerPage.chat}
+                    className="py-2 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 bg-[#1EAAAD] text-white border-[#1EAAAD] shadow-sm hover:bg-[#199295] col-span-2"
+                  />
                   {[
-                    { icon: '💬', label: t.actionButtons.chat, primary: true },
-                    { icon: '📞', label: t.actionButtons.phone },
-                    { icon: '✉️', label: t.actionButtons.email },
-                    { icon: '📱', label: t.actionButtons.message },
+                    { icon: '📞', label: workerPage.phone },
+                    { icon: '✉️', label: workerPage.email },
                   ].map((c, i) => (
                     <button
                       key={i}
-                      className={`py-2 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all active:scale-95 border ${
-                        c.primary
-                          ? 'bg-[#1EAAAD] text-white border-[#1EAAAD] shadow-sm shadow-[#1EAAAD]/20 hover:bg-[#199295]'
-                          : 'bg-white border-gray-200 text-gray-600 hover:border-gray-300 hover:bg-gray-50'
-                      }`}
+                      className="py-2 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all active:scale-95 border bg-white border-gray-200 text-gray-600 hover:border-gray-300 hover:bg-gray-50"
                     >
                       <span className="text-sm">{c.icon}</span>
                       <span className="truncate">{c.label}</span>
@@ -334,13 +324,13 @@ export default function WorkerDetailPage({
                 <div className="px-4 py-4 border-t border-gray-50">
                   <p className="text-gray-700 text-xs font-bold text-right mb-3 flex items-center gap-1.5">
                     <span className="w-1 h-3 bg-[#1EAAAD] rounded-full"></span>
-                    {t.specialtiesTitle || 'مجالات الاختصاص'}
+                    {workerPage.specialties}
                   </p>
                   <div className="flex flex-wrap gap-1.5 justify-start">
                     {skillsList.map((s, i) => (
                       <span
                         key={i}
-                        className="bg-teal-50/40 border border-teal-100 text-[#1EAAAD] text-[11px] font-medium px-3 py-1 rounded-xl shadow-2xs"
+                        className="bg-teal-50/40 border border-teal-100 text-[#1EAAAD] text-[11px] font-medium px-3 py-1 rounded-xl"
                       >
                         {s.name}
                       </span>
@@ -353,7 +343,7 @@ export default function WorkerDetailPage({
                 <div className="px-4 py-4 border-t border-gray-50">
                   <p className="text-gray-700 text-xs font-bold text-right mb-3 flex items-center gap-1.5">
                     <span className="w-1 h-3 bg-[#1EAAAD] rounded-full"></span>
-                    {t.certificationsTitle || 'الشهادات والدورات'}
+                    {workerPage.certifications}
                   </p>
                   <div className="space-y-3">
                     {certsList.map((c, i) => (
@@ -371,12 +361,11 @@ export default function WorkerDetailPage({
                 </div>
               )}
 
-              {/* قسم اللغات */}
               {languagesList.length > 0 && (
                 <div className="px-4 py-4 border-t border-gray-50">
                   <p className="text-gray-700 text-xs font-bold text-right mb-3 flex items-center gap-1.5">
                     <span className="w-1 h-3 bg-[#1EAAAD] rounded-full"></span>
-                    {t.languagesTitle || 'اللغات'}
+                    {workerPage.languages}
                   </p>
                   <div className="space-y-3">
                     {languagesList.map((l, i) => (
@@ -397,7 +386,7 @@ export default function WorkerDetailPage({
               <div className="px-4 py-4 border-t border-gray-50 bg-gray-50/20">
                 <p className="text-gray-700 text-xs font-bold text-right mb-3 flex items-center gap-1.5">
                   <span className="w-1 h-3 bg-[#1EAAAD] rounded-full"></span>
-                  {t.verificationsTitle || 'توثيقات'}
+                  {workerPage.verifications}
                 </p>
                 <div className="grid grid-cols-2 gap-x-3 gap-y-2.5">
                   {verifications.map((v, i) => (
@@ -406,11 +395,7 @@ export default function WorkerDetailPage({
                       className="flex items-center gap-1.5 justify-start"
                     >
                       <CheckCircle
-                        className={`w-4 h-4 flex-shrink-0 ${
-                          v.ok
-                            ? 'text-emerald-500 fill-emerald-50'
-                            : 'text-gray-300'
-                        }`}
+                        className={`w-4 h-4 flex-shrink-0 ${v.ok ? 'text-emerald-500 fill-emerald-50' : 'text-gray-300'}`}
                       />
                       <span
                         className={`text-[11px] ${v.ok ? 'text-gray-600 font-medium' : 'text-gray-400'}`}
@@ -434,7 +419,7 @@ export default function WorkerDetailPage({
                         key={i}
                         className="flex flex-col items-center text-center"
                       >
-                        <div className="w-12 h-12 bg-amber-50 rounded-2xl flex items-center justify-center text-2xl border border-amber-100 shadow-2xs">
+                        <div className="w-12 h-12 bg-amber-50 rounded-2xl flex items-center justify-center text-2xl border border-amber-100">
                           {b.icon}
                         </div>
                         <span className="text-gray-500 text-[10px] font-medium mt-1.5 max-w-[55px] leading-tight">
@@ -553,7 +538,6 @@ export default function WorkerDetailPage({
                           </div>
                         )}
                       </div>
-
                       <div className="p-3">
                         <h3 className="text-gray-800 font-bold text-sm text-right line-clamp-1 mb-1">
                           {ad.title}
@@ -568,7 +552,10 @@ export default function WorkerDetailPage({
                               {ad.createdAt
                                 ? new Date(ad.createdAt).toLocaleDateString(
                                     'ar-EG',
-                                    { month: 'short', day: 'numeric' },
+                                    {
+                                      month: 'short',
+                                      day: 'numeric',
+                                    },
                                   )
                                 : '—'}
                             </span>
