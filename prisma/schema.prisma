@@ -8,24 +8,26 @@ datasource db {
 }
 
 model User {
-  id              Int              @id @default(autoincrement())
-  phone           String           @unique
-  email           String           @unique
-  password        String
-  accountType     AccountType
-  accountStatus   AccountStatus    @default(ACTIVE)
-  entityType      UserEntityType?
-  isOnline        Boolean          @default(false)
-  lastSeen        DateTime?        @default(now())
-  createdAt       DateTime         @default(now())
-  updatedAt       DateTime         @updatedAt
-  image           String?
-  fullName        String?
-  completionRate  Float            @default(0)
-  companyDetails  CompanyDetails?
-  customerProfile CustomerProfile?
-  notifications   Notification[]
-  workerProfile   WorkerProfile?
+  id                       Int                       @id @default(autoincrement())
+  phone                    String                    @unique
+  email                    String                    @unique
+  password                 String
+  accountType              AccountType
+  accountStatus            AccountStatus             @default(ACTIVE)
+  entityType               UserEntityType?
+  isOnline                 Boolean                   @default(false)
+  lastSeen                 DateTime?                 @default(now())
+  createdAt                DateTime                  @default(now())
+  updatedAt                DateTime                  @updatedAt
+  image                    String?
+  fullName                 String?
+  completionRate           Float                     @default(0)
+  companyDetails           CompanyDetails?
+  customerProfile          CustomerProfile?
+  notifications            Notification[]
+  workerProfile            WorkerProfile?
+  conversationParticipants ConversationParticipant[]
+  messages                 Message[]
 }
 
 model WorkerProfile {
@@ -364,6 +366,35 @@ model WalletTransaction {
   orderId     Int?
   createdAt   DateTime        @default(now())
   wallet      Wallet          @relation(fields: [walletId], references: [id])
+}
+
+model Conversation {
+  id           Int                       @id @default(autoincrement())
+  createdAt    DateTime                  @default(now())
+  updatedAt    DateTime                  @updatedAt
+  participants ConversationParticipant[]
+  messages     Message[]
+}
+
+model ConversationParticipant {
+  id             Int          @id @default(autoincrement())
+  conversationId Int
+  userId         Int
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([conversationId, userId])
+}
+
+model Message {
+  id             Int          @id @default(autoincrement())
+  conversationId Int
+  senderId       Int
+  content        String
+  isRead         Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender         User         @relation(fields: [senderId], references: [id], onDelete: Cascade)
 }
 
 enum TransactionType {
