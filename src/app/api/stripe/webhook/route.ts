@@ -1,8 +1,7 @@
 import Stripe from 'stripe';
 import { handleCheckoutCompleted } from '@/lib/services/payment.service';
 import { headers } from 'next/headers';
-import { NotificationService } from '@/lib/services/notification.service';
-import { client, prisma } from '@/lib/prisma';
+import { revalidatePath } from 'next/cache';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: '2025-12-15.clover',
@@ -38,46 +37,19 @@ export async function POST(request: Request) {
       console.error('[WEBHOOK] Handler failed:', error);
       return new Response('Handler failed', { status: 500 });
     }
+
     const session = event.data.object as Stripe.Checkout.Session;
-    const orderIdStr = session.metadata?.orderId;
-    const customerIdStr = session.metadata?.customerId;
+    const orderId = session.metadata?.orderId;
 
-    if (!orderIdStr || !customerIdStr) {
-      console.warn('[WEBHOOK] Missing metadata');
-      return new Response('Missing metadata', { status: 400 });
+    if (orderId) {
+      revalidatePath('/customer-dashboard/orders');
+      revalidatePath(`/customer-dashboard/orders/${orderId}`);
+      revalidatePath(`/worker-dashboard/orders/${orderId}`);
     }
-
-    const orderId = Number(orderIdStr);
-    const customerId = Number(customerIdStr);
-
-    // جيب الـ order عشان نستخدم title في الرسالة
-    const order = await prisma.order.findUnique({
-      where: { id: orderId },
-      select: { title: true },
-    });
-
-    if (!order) {
-      console.error('[WEBHOOK] Order not found');
-      return new Response('Order not found', { status: 400 });
-    }
-
-    console.log(
-      customerId,
-      orderId,
-      '[WEBHOOK] Creating notification for user',
-    );
-
-    // ← هنا جزئية النوتيفيكيشن!
-    await NotificationService.create({
-      userId: customerId,
-      type: client.NotificationType.PAYMENT_SUCCEEDED,
-      title: 'تم الدفع بنجاح',
-      message: `تم دفع الأوردر "${order.title}" بنجاح`,
-      data: { orderId },
-    });
   }
 
   return new Response('Success', { status: 200 });
 }
+
 // stripe listen --forward-to http://localhost:3000/api/stripe/webhook
 // stripe trigger checkout.session.completed

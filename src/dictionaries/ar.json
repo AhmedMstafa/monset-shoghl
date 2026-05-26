@@ -19,6 +19,53 @@
     "userName": " ",
     "Or": "أو"
   },
+  "landing": {
+    "heroSection": {
+      "title": "منصة",
+      "titleHighlight": "شُغل",
+      "description": "هناك حقيقة مثبتة منذ زمن طويل وهي أن المحتوى المقروء لصفحة ما سيلهي القارئ عن التركيز على الشكل الخارجي للنص أو شكل توضع الفقرات في الصفحة التي يقرأها.",
+      "aboutButton": "عن المنصة",
+      "features": {
+        "concept": "مفهوم جديد",
+        "freedom": "حرية في التعامل",
+        "timeValue": "تثمين للوقت",
+        "comprehensiveness": "شمولية في الخدمات"
+      }
+    },
+    "quoteSection": {
+      "infoLabel": "معلومات",
+      "title": "لماذا طلب عرض السعر..؟",
+      "reasons": {
+        "first": "أولاً",
+        "firstDesc": "ستطلب ولن تبحث وتستوفر عنا البحث.",
+        "second": "ثانياً",
+        "secondDesc": "ستكشف سعر السوق للخدمة التي تبحث عنها.",
+        "third": "ثالثاً",
+        "thirdDesc": "ستتصفح السيرة الذكية للمشتغلين الجاهزين لخدمتك.",
+        "fourth": "رابعاً",
+        "fourthDesc": "ستختار السعر والمشتغل الأنسب لك بكل ثقة وراحة بال."
+      },
+      "form": {
+        "titleLabel": "عنوان الطلب",
+        "descriptionLabel": "اكتب تفاصيل الطلب",
+        "descriptionPlaceholder": "صف مشروعك هنا...",
+        "nextButton": "التالي"
+      },
+      "benefits": {
+        "timeSavingTitle": "توفير الوقت",
+        "growthTitle": "النمو والتطور"
+      }
+    },
+    "mainPage": {
+      "whyQuoteTitle": "لماذا طلب عرض سعر افضل؟",
+      "servicesLabel": "بعض الخدمات ووظائف شغل",
+      "servicesTitle": "اهم الخدمات الاحترافية لتطوير وتنمية اعمالك",
+      "viewAll": "عرض الكل"
+    },
+    "howItWorks": {
+      "imageAlt": "خطوات استخدام منصة شغل"
+    }
+  },
   "ad": {
     "pageTitle": "أضف إعلان..",
 
@@ -193,6 +240,31 @@
       "IN_PROGRESS": "قيد التنفيذ",
       "CLOSED": "مغلق",
       "CANCELLED": "ملغي"
+    },
+    "paymentMessages": {
+      "successTitle": "تم الدفع بنجاح!",
+      "successMessage": "تم الدفع بنجاح! سيتم إشعار الفريلانسر للبدء في العمل.",
+      "cancelMessage": "تم إلغاء عملية الدفع. يمكنك المحاولة مجدداً."
+    },
+    "payNowButton": "ادفع دلوقتي",
+    "deliveryTitle": "تسليم الطلب",
+    "reviewCardTitle": "تقييمك للفريلانسر",
+    "fileFallbackName": "ملف"
+  },
+  "reviewForm": {
+    "title": "قيّم تجربتك",
+    "subtitlePrefix": "كيف كانت تجربتك مع",
+    "subtitleSuffix": "؟",
+    "ratingLabels": ["", "سيء", "مقبول", "جيد", "جيد جداً", "ممتاز"],
+    "commentPlaceholder": "أضف تعليقاً (اختياري)...",
+    "submit": "إرسال التقييم",
+    "submitting": "جاري الإرسال...",
+    "messages": {
+      "noRating": "يرجى اختيار تقييم",
+      "submitSuccess": "تم إرسال تقييمك بنجاح",
+      "successTitle": "شكراً على تقييمك!",
+      "successSubtitle": "تم إرسال تقييمك للفريلانسر",
+      "submitError": "فشل إرسال التقييم"
     }
   },
   "proposals": {
@@ -240,7 +312,288 @@
   "workerOrder": {
     "expectedDuration": "المدة المتوقعة"
   },
-
+  "topActionNavbar": {
+    "shareCopied": "تم نسخ رابط العامل بنجاح!",
+    "mobileMenuDescription": "قائمة التنقل الجانبية لمنصة شغل"
+  },
+  "qrCodeModal": {
+    "printTitle": "طباعة رمز QR",
+    "customerLabel": "عميل",
+    "downloadNormal": "تحميل كصورة عادية",
+    "downloadLarge": "تحميل كصورة كبيرة",
+    "print": "طباعة"
+  },
+  "profileLayouts": {
+    "workerProfileTitle": "الملف الشخصي",
+    "customerProfileTitle": "حسابي الشخصي"
+  },
+  "profileSidebar": {
+    "sectionTitle": "الحساب الشخصي",
+    "account": "الحساب الشخصي",
+    "orders": "طلباتي",
+    "proposals": "العروض",
+    "ads": "إعلاناتي",
+    "wallet": "المحفظة الإلكترونية",
+    "notifications": "الاشعارات",
+    "editAccount": "تعديل حسابي",
+    "logout": "تسجيل الخروج",
+    "completed": "مكتمل",
+    "status": "الحالة",
+    "available": "متاح",
+    "unavailable": "غير متاح",
+    "toggleStatus": "اضغط لتغيير الحالة",
+    "changeImage": "تغيير الصورة",
+    "imageUploadSuccess": "تم تحديث الصورة بنجاح",
+    "imageUploadError": "فشل رفع الصورة",
+    "imageUploadLinkError": "لم يتم الحصول على رابط الصورة",
+    "statusChangeError": "فشل تغيير الحالة",
+    "statusNowAvailable": "أصبحت متاحاً",
+    "statusNowUnavailable": "أصبحت غير متاح"
+  },
+  "editOrderPage": {
+    "title": "تعديل الطلب",
+    "description": "يمكنك تعديل بيانات طلبك أو حذفه"
+  },
+  "editOrderForm": {
+    "titleLabel": "عنوان الطلب",
+    "titlePlaceholder": "أدخل عنوان الطلب",
+    "descriptionLabel": "وصف الطلب",
+    "descriptionPlaceholder": "اشرح تفاصيل طلبك",
+    "budgetLabel": "الميزانية (اختياري)",
+    "budgetPlaceholder": "أدخل الميزانية بالريال",
+    "expectedDurationLabel": "مدة التنفيذ المتوقعة (اختياري)",
+    "expectedDurationPlaceholder": "مثال: 3 أيام، أسبوع",
+    "skillsLabel": "المهارات المطلوبة",
+    "skillsHint": "اختر المهارات الفرعية",
+    "submit": "حفظ التعديلات",
+    "submitting": "جاري الحفظ...",
+    "updateSuccess": "تم تعديل الطلب بنجاح",
+    "updateError": "فشل في تعديل الطلب",
+    "deleteSuccess": "تم حذف الطلب بنجاح",
+    "deleteError": "فشل في حذف الطلب",
+    "cancel": "إلغاء",
+    "deleteOrder": "حذف الطلب",
+    "confirmDeleteTitle": "تأكيد حذف الطلب",
+    "confirmDeleteMessage": "هل أنت متأكد من حذف هذا الطلب؟ لن تتمكن من استرجاعه بعد الحذف.",
+    "confirmDeleteButton": "نعم، احذف"
+  },
+  "customerOrdersTabs": {
+    "tabLabels": {
+      "inProgress": "قيد التنفيذ",
+      "open": "بانتظار الموافقة",
+      "closed": "المكتملة"
+    },
+    "emptyStates": {
+      "inProgress": "لا يوجد طلبات قيد التنفيذ حالياً",
+      "open": "لا يوجد طلبات بانتظار الموافقة",
+      "closed": "لا يوجد طلبات مكتملة"
+    },
+    "viewOrder": "عرض",
+    "payNow": "ادفع دلوقتي",
+    "paid": "تم الدفع",
+    "awaitingDelivery": "في انتظار التسليم",
+    "edit": "تعديل",
+    "offersWaitingReview": "عروض قيد المراجعة",
+    "details": "تفاصيل",
+    "report": "تبليغ",
+    "currency": "ريال"
+  },
+  "workerProposalsTabs": {
+    "tabLabels": {
+      "inProgress": "قيد التنفيذ",
+      "pending": "بانتظار العروض",
+      "closed": "المكتملة"
+    },
+    "emptyStates": {
+      "inProgress": "لا يوجد طلبات قيد التنفيذ",
+      "pending": "لا يوجد عروض بانتظار الموافقة",
+      "closed": "لا يوجد طلبات مكتملة"
+    },
+    "customerData": "بيانات العميل",
+    "workerData": "بيانات المشتغل",
+    "executionDuration": "مدة التنفيذ",
+    "offerValue": "قيمة العرض",
+    "view": "عرض",
+    "deliverOrder": "سلّم الطلب",
+    "delivered": "تم التسليم",
+    "cancelOffer": "إلغاء العرض",
+    "completed": "مكتمل",
+    "currency": "ريال"
+  },
+  "workerAdsManager": {
+    "title": "إعلاناتي",
+    "addAd": "إضافة إعلان",
+    "emptyState": "لا يوجد إعلانات بعد",
+    "addFirstAd": "أضف إعلانك الأول",
+    "deleteSuccess": "تم حذف الإعلان",
+    "deleteError": "فشل حذف الإعلان",
+    "active": "نشط",
+    "inactive": "غير نشط",
+    "currency": "ريال"
+  },
+  "notificationsList": {
+    "title": "الإشعارات",
+    "markAllRead": "وضع الكل مقروء",
+    "markAllReadSuccess": "تم وضع جميع الإشعارات كمقروءة",
+    "emptyState": "لا توجد إشعارات بعد",
+    "newLabel": "جديد",
+    "deleteButton": "حذف",
+    "errorGeneric": "حدث خطأ",
+    "typeLabels": {
+      "ORDER_CREATED": "طلب جديد",
+      "PROPOSAL_SUBMITTED": "عرض جديد",
+      "PROPOSAL_ACCEPTED": "قبول عرض",
+      "PROPOSAL_REJECTED": "رفض عرض",
+      "PAYMENT_SUCCEEDED": "دفع ناجح",
+      "PAYMENT_FAILED": "فشل الدفع",
+      "MESSAGE_RECEIVED": "رسالة",
+      "REVIEW_RECEIVED": "تقييم",
+      "AD_APPROVED": "إعلان",
+      "AD_REJECTED": "إعلان",
+      "SYSTEM_ANNOUNCEMENT": "إشعار"
+    },
+    "defaultType": "إشعار"
+  },
+  "workerWalletPage": {
+    "currentBalanceTitle": "الرصيد الحالي",
+    "availableForWithdrawal": "متاح للسحب",
+    "totalEarnedTitle": "إجمالي المكتسب",
+    "transactionsTitle": "سجل المعاملات",
+    "noTransactions": "لا توجد معاملات بعد",
+    "transactionsHint": "ستظهر مدفوعاتك هنا بعد إتمام الأوردرات",
+    "transactionFallback": "معاملة",
+    "orderLabel": "أوردر"
+  },
+  "workerProfilePage": {
+    "personalInfoTitle": "معلوماتك الشخصية",
+    "aboutMeTitle": "نبذة عني",
+    "skillsTitle": "مجالات الاختصاص",
+    "certificationsTitle": "الشهادات والدورات",
+    "languagesTitle": "اللغات",
+    "verificationsTitle": "توثيقات",
+    "externalProfilesTitle": "مواقع شغلي الأخري",
+    "externalProfilesEmpty": "أضف روابط حساباتك على منصات العمل الحر",
+    "badgesTitle": "أوسمة",
+    "badgesEmpty": "لا توجد أوسمة بعد",
+    "noDataMessage": "لم تُضف بيانات بعد",
+    "addNowLink": "أضف الآن",
+    "addBioHint": "أضف نبذة تعريفية عن نفسك لتظهر للعملاء",
+    "addSkillsHint": "أضف مجالات اختصاصك حتى يتمكن العملاء من إيجادك",
+    "addCertificationsHint": "أضف شهاداتك ودوراتك التدريبية",
+    "addLanguagesHint": "أضف اللغات التي تتحدثها",
+    "completeProfileTitle": "أكمل بروفايلك",
+    "completeProfileHint": "البروفايل المكتمل يزيد فرصك في الحصول على طلبات",
+    "completeProfileButton": "أكمل البيانات",
+    "documentLabel": "وثيقة",
+    "email": "البريد الإلكتروني",
+    "phone": "رقم الجوال",
+    "country": "بلد الإقامة",
+    "gender": "النوع",
+    "male": "ذكر",
+    "female": "أنثى"
+  },
+  "customerProfilePage": {
+    "personalInfoTitle": "معلوماتك الشخصية",
+    "emailLabel": "البريد الإلكتروني",
+    "phoneLabel": "رقم الجوال",
+    "countryLabel": "بلد الإقامة",
+    "cityLabel": "المدينة",
+    "nationalityLabel": "الجنسية",
+    "genderLabel": "النوع",
+    "genderMale": "ذكر",
+    "genderFemale": "أنثى",
+    "completionTitle": "اكتمال الحساب",
+    "completedLabel": "مكتمل",
+    "completeProfileHint": "أكمل بياناتك لتحصل على فرص أفضل",
+    "profileComplete": "حسابك مكتمل",
+    "verificationsTitle": "التوثيقات",
+    "verifyEmail": "البريد الإلكتروني",
+    "verifyPhone": "رقم الجوال",
+    "verifyNationalId": "الهوية الوطنية"
+  },
+  "editProfileForm": {
+    "personalInfoTitle": "معلوماتك الشخصية",
+    "firstNameLabel": "الاسم الأول",
+    "firstNamePlaceholder": "الاسم الأول",
+    "lastNameLabel": "الاسم الأخير",
+    "lastNamePlaceholder": "الاسم الأخير",
+    "emailLabel": "البريد الإلكتروني",
+    "phoneLabel": "رقم الجوال",
+    "genderLabel": "النوع",
+    "nationalityLabel": "الجنسية",
+    "jobTitleLabel": "المسمى الوظيفي",
+    "jobTitlePlaceholder": "المسمى الوظيفي",
+    "nationalityPlaceholder": "الجنسية",
+    "accountTypeTitle": "نوع الحساب",
+    "individual": "فرد",
+    "company": "مؤسسة",
+    "nationalIdLabel": "رقم الهوية الوطنية أو جواز السفر",
+    "aboutMeTitle": "نبذة عني",
+    "bioPlaceholder": "اكتب هنا...",
+    "locationTitle": "موقعك",
+    "categoryTitle": "التصنيف",
+    "skillsTitle": "مجالات الاختصاص",
+    "skillsHint": "ستتم رؤيتك من قبل العملاء المهتمين، لذا من الضروري أن المحتوى المقدم يعكس ما ستبرز في الصفحة الخاصة بك، تأكد من أنك لا تضع المعلومات في الصفحة غير الصادقة.",
+    "skillSubSpecialization": "اختر التخصص الفرعي من",
+    "addSkill": "إضافة مجال",
+    "certificationsTitle": "الشهادات والدورات",
+    "certificateName": "اسم الشهادة",
+    "certificateNamePlaceholder": "اسم الشهادة",
+    "certificateLevel": "الكفاءة",
+    "addCertification": "أضف شهادة",
+    "languagesTitle": "اللغات",
+    "languageLabel": "اللغة",
+    "languageLevel": "الكفاءة",
+    "addLanguage": "أضف لغة",
+    "badgesTitle": "الأوسمة",
+    "addBadge": "أضف وسم",
+    "portfolioTitle": "صور الأعمال والشهادات",
+    "portfolioLabel": "صور الأعمال والشهادات",
+    "externalProfilesTitle": "مواقع شغلك الأخرى",
+    "platformLabel": "المنصة",
+    "profileLinkLabel": "الرابط",
+    "platformPlaceholder": "اختر منصة",
+    "platformNamePlaceholder": "اسم المنصة",
+    "profileUrlPlaceholder": "رابط الحساب",
+    "addExternalProfile": "أضف رابط منصة",
+    "saveChanges": "حفظ التغييرات",
+    "saveSuccess": "تم الحفظ بنجاح",
+    "saveError": "حدث خطأ",
+    "validation": {
+      "firstNameRequired": "الاسم الأول مطلوب",
+      "lastNameRequired": "الاسم الأخير مطلوب",
+      "fullNameRequired": "الاسم مطلوب",
+      "nationalityRequired": "الجنسية مطلوبة",
+      "countryRequired": "البلد مطلوب",
+      "cityRequired": "المدينة مطلوبة",
+      "jobTitleRequired": "المسمى الوظيفي مطلوب",
+      "platformRequired": "اختر المنصة",
+      "profileUrlRequired": "رابط الحساب مطلوب"
+    }
+  },
+  "paymentPage": {
+    "breadcrumbs": {
+      "orders": "أوردراتي",
+      "programming": "برمجة",
+      "webDesign": "تصميم مواقع"
+    },
+    "successTitle": "تم الدفع بنجاح!",
+    "successMessage": "تم تأكيد الدفع وسيتم إشعار الفريلانسر للبدء في العمل.",
+    "viewOrder": "عرض الأوردر",
+    "cancelMessage": "تم إلغاء عملية الدفع. يمكنك المحاولة مجدداً.",
+    "headerTitle": "تفاصيل الدفع",
+    "headerSubtitle": "راجع التفاصيل قبل الإتمام",
+    "orderSummaryTitle": "ملخص الأوردر",
+    "orderNameLabel": "اسم الأوردر",
+    "freelancerLabel": "الفريلانسر",
+    "deliveryDurationLabel": "مدة التسليم",
+    "orderValueLabel": "قيمة الأوردر",
+    "platformFeeLabel": "عمولة المنصة",
+    "totalPaidLabel": "الإجمالي المدفوع",
+    "paymentSecureNote": "الدفع مؤمّن بواسطة Stripe",
+    "payNowButton": "إتمام الدفع الآن",
+    "paymentFooter": "سيتم تحويل مبلغ الفريلانسر بعد إتمام العمل وتأكيدك"
+  },
   "orderActions": {
     "editOrder": "تعديل الإعلان",
     "cancelEdit": "إلغاء التعديل",
@@ -354,12 +707,60 @@
       "attachments": "الملفات المرفقة",
       "fallbackFileName": "ملف مرفق"
     },
+    "paymentConfirmedTitle": "تم تأكيد الدفع",
+    "paymentConfirmedMessage": "قام العميل بالدفع بنجاح. سيتم تحويل مبلغك قريباً.",
+    "awaitingPaymentTitle": "في انتظار الدفع",
+    "awaitingPaymentMessage": "تم تسليم الأوردر، في انتظار تأكيد الدفع من العميل.",
+    "deliveryFormTitle": "تسليم الطلب..",
+    "deliveryFormHint": "أرسل تفاصيل التسليم والملفات للعميل",
+    "deliveryConfirmedLabel": "تم تسليم الأوردر وتأكيد الدفع ✓",
+    "deliveryPendingLabel": "تم تسليم الأوردر — في انتظار تأكيد الدفع",
     "statuses": {
       "OPEN": "تلقي العروض",
       "PAUSED": "متوقف",
       "IN_PROGRESS": "قيد التنفيذ",
       "CLOSED": "مغلق",
       "CANCELLED": "ملغي"
+    }
+  },
+  "workers": {
+    "detailTitle": "بيانات الحساب",
+    "searchPlaceholder": "ابحث باسم المشتغل أو المهنة",
+    "searchCityPlaceholder": "ابحث بالمدينة (مثال: الرياض)",
+    "filtersTitle": "الأشغال والمجالات",
+    "locationTitle": "الموقع",
+    "loadingSkills": "جاري تحميل المجالات المتاحة...",
+    "noResults": "لا توجد نتائج تطابق خيارات البحث الحالية.",
+    "profileCompletion": "نسبة اكتمال الحساب:",
+    "defaultJobTitle": "مشتغل مستقل",
+    "noBio": "لا توجد نبذة تعريفية مضافة لهذا المشتغل حالياً.",
+    "contactTitle": "التواصل",
+    "specialtiesTitle": "مجالات الاختصاص",
+    "certificationsTitle": "الشهادات والدورات",
+    "languagesTitle": "اللغات",
+    "verificationsTitle": "توثيقات",
+    "badgesTitle": "أوسمة",
+    "externalProfilesTitle": "مواقع شغلي الأخري",
+    "aboutMeTitle": "نبذة عني",
+    "portfolioTitle": "صور الاعمال والشهادات",
+    "portfolioEmpty": "لا توجد صور أعمال مضافة.",
+    "myAdsTitle": "إعلاناتي",
+    "adsEmpty": "لا توجد إعلانات حالياً.",
+    "loadingPage": "جاري التحميل...",
+    "notFoundWorker": "لم يتم العثور على المشتغل.",
+    "lastSeen": "آخر تواجد:",
+    "stats": {
+      "clients": "عدد العملاء",
+      "completedJobs": "الأشغال المنجزة",
+      "requestsResponse": "الرد على الطلبات",
+      "doneNotices": "الإشعار المنجز",
+      "reviews": "التقييمات"
+    },
+    "actionButtons": {
+      "chat": "شغلي",
+      "phone": "الهاتف",
+      "email": "البريد",
+      "message": "رسالة"
     }
   },
   "footer": {
@@ -869,5 +1270,70 @@
       "noAccount": "ليس لديك حساب؟",
       "createNewAccount": "أنشئ حساباً الآن"
     }
+  },
+  "messages": {
+    "startConversation": "مراسلة",
+    "greeting": "👋 مرحباً، أود التواصل معك",
+    "startConversationFailed": "فشل بدء المحادثة",
+    "sendMessageFailed": "فشل إرسال الرسالة",
+    "allMessages": "جميع الرسائل",
+    "searchPlaceholder": "ابحث هنا ...",
+    "noConversations": "لا توجد محادثات",
+    "chooseConversation": "اختر محادثة للبدء",
+    "profile": "الملف الشخصي",
+    "startConversationText": "ابدأ المحادثة",
+    "sendMessagePlaceholder": "إرسال رسالة ...",
+    "defaultUserName": "مستخدم",
+    "defaultCompanyType": "شركة",
+    "defaultCustomerType": "مستخدم",
+    "time": {
+      "now": "الآن",
+      "minutesAgo": "دقيقة",
+      "hoursAgo": "ساعة",
+      "daysAgo": "يوم"
+    }
+  },
+  "workerPage": {
+    "completionRate": "نسبة اكتمال الحساب",
+    "lastSeen": "آخر تواجد:",
+    "since": "منذ",
+    "profileCompletion": "نسبة اكتمال الحساب",
+    "contact": "التواصل",
+    "chat": "محادثة",
+    "phone": "هاتف",
+    "email": "بريد",
+    "specialties": "مجالات الاختصاص",
+    "certifications": "الشهادات والدورات",
+    "languages": "اللغات",
+    "verifications": "توثيقات",
+    "verificationEmail": "البريد الالكتروني",
+    "verificationFreelance": "وثيقة العمل الحر",
+    "verificationPhone": "رقم الجوال",
+    "verificationNationalId": "الهوية الوطنية",
+    "portfolio": "صور الاعمال والشهادات",
+    "externalProfiles": "مواقع شغلي الأخري",
+    "badges": "أوسمة",
+    "myAds": "إعلاناتي",
+    "noAds": "لا توجد إعلانات حالياً"
+  },
+  "adsPage": {
+    "breadcrumbAds": "الإعلانات",
+    "nextAd": "الإعلان التالي",
+    "verified": "موثق",
+    "details": "تفاصيل الإعلان",
+    "report": "إرسال بلاغ",
+    "share": "مشاركة",
+    "favorite": "مفضلة",
+    "call": "اتصال",
+    "whatsapp": "واتس اب",
+    "sendMessage": "إرسال رسالة",
+    "askPlaceholder": "اكتب سؤالك للمعلن هنا",
+    "send": "إرسال",
+    "contactForm": "نموذج التواصل",
+    "similarAds": "إعلانات مشابهة",
+    "rating": "التقييم",
+    "reviews": "تقييمات",
+    "ago": "قبل",
+    "currency": "ريال"
   }
 }

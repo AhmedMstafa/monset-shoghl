@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
+import dictionary from '@/dictionaries/ar.json';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import {
@@ -16,9 +17,9 @@ import {
   InboxIcon,
   Star,
   Eye,
+  CreditCard,
 } from 'lucide-react';
 import { cn, timeAgo } from '@/lib/utils';
-import { closeOrderAction } from '@/lib/actions/order';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 interface RequiredSkill {
@@ -37,6 +38,8 @@ interface Order {
   customerId: number;
   requiredSkills?: RequiredSkill[];
   proposals?: { id: number }[];
+  delivery?: { id: number } | null;
+  payments?: { status: string } | null;
   acceptedProposal?: {
     worker: {
       firstName: string;
@@ -57,10 +60,12 @@ interface Props {
   };
 }
 
+const t = dictionary.customerOrdersTabs as any;
+
 const TABS = [
-  { id: 'inProgress', label: 'قيد التنفيذ' },
-  { id: 'open', label: 'بانتظار الموافقة' },
-  { id: 'closed', label: 'المكتملة' },
+  { id: 'inProgress', label: t.tabLabels.inProgress },
+  { id: 'open', label: t.tabLabels.open },
+  { id: 'closed', label: t.tabLabels.closed },
 ] as const;
 
 type TabId = (typeof TABS)[number]['id'];
@@ -124,9 +129,9 @@ export default function CustomerOrdersTabs({ orders }: Props) {
 
 function EmptyState({ tab }: { tab: TabId }) {
   const msg: Record<TabId, string> = {
-    inProgress: 'لا يوجد طلبات قيد التنفيذ حالياً',
-    open: 'لا يوجد طلبات بانتظار الموافقة',
-    closed: 'لا يوجد طلبات مكتملة',
+    inProgress: t.emptyStates.inProgress,
+    open: t.emptyStates.open,
+    closed: t.emptyStates.closed,
   };
   return (
     <div className="flex flex-col items-center justify-center py-24 gap-3 text-slate-400">
@@ -172,16 +177,17 @@ function OrderMeta({ order }: { order: Order }) {
 }
 
 function InProgressCard({ order }: { order: Order }) {
-  const [isPending, startTransition] = useTransition();
   const router = useRouter();
   const w = order.acceptedProposal?.worker;
+  const alreadyPaid = order.payments?.status === 'SUCCEEDED';
+  const hasDelivery = !!order.delivery;
 
   return (
     <Card className="border-none shadow-sm rounded-2xl">
       <div className="p-5 space-y-4">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <span className="text-[#00b2a9] font-semibold text-sm">
-            قيد التنفيذ
+            {t.tabLabels.inProgress}
           </span>
           <div className="flex items-center gap-4 text-sm text-slate-500">
             <span className="flex items-center gap-1.5">
@@ -190,27 +196,54 @@ function InProgressCard({ order }: { order: Order }) {
             </span>
             <span className="flex items-center gap-1.5">
               <DollarSign size={14} className="text-slate-400 shrink-0" />
-              {order.budget ? `${order.budget} ريال` : '—'}
+              {order.budget ? `${order.budget} ${t.currency}` : '—'}
             </span>
           </div>
-          <Button
-            size="sm"
-            disabled={isPending}
-            onClick={() =>
-              startTransition(async () => {
-                await closeOrderAction(order.id, order.customerId);
-                router.refresh();
-              })
-            }
-            className="bg-[#00b2a9] hover:bg-[#009e96] text-white rounded-xl px-5 shrink-0 gap-1.5"
-          >
-            {isPending ? (
-              <Loader2 size={14} className="animate-spin" />
-            ) : (
-              <PackageCheck size={14} />
+
+          <div className="flex items-center gap-2 shrink-0">
+            {/* زرار عرض الأوردر */}
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() =>
+                router.push(`/customer-dashboard/orders/${order.id}`)
+              }
+              className="border-slate-200 text-slate-600 hover:bg-slate-50 rounded-xl px-4 gap-1.5"
+            >
+              <Eye size={13} />
+              {t.viewOrder}
+            </Button>
+
+            {/* زرار الدفع — بيظهر بس لو في تسليم ولم يتدفع */}
+            {hasDelivery && !alreadyPaid && (
+              <Button
+                size="sm"
+                onClick={() =>
+                  router.push(`/customer-dashboard/orders/${order.id}/payment`)
+                }
+                className="bg-[#00b2a9] hover:bg-[#009e96] text-white rounded-xl px-5 gap-1.5"
+              >
+                <CreditCard size={14} />
+                {t.payNow}
+              </Button>
             )}
-            تسليم الطلب
-          </Button>
+
+            {/* badge لو اتدفع */}
+            {alreadyPaid && (
+              <span className="flex items-center gap-1 text-xs font-bold text-green-600 bg-green-50 px-3 py-1.5 rounded-xl">
+                <PackageCheck size={13} />
+                {t.paid}
+              </span>
+            )}
+
+            {/* لو مفيش تسليم لسه */}
+            {!hasDelivery && !alreadyPaid && (
+              <span className="flex items-center gap-1 text-xs text-slate-400 bg-slate-50 px-3 py-1.5 rounded-xl">
+                <Loader2 size={13} className="animate-spin" />
+                {t.awaitingDelivery}
+              </span>
+            )}
+          </div>
         </div>
 
         <OrderMeta order={order} />
@@ -252,7 +285,7 @@ function OpenOrderCard({ order }: { order: Order }) {
       <div className="p-5 space-y-4">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <span className="text-amber-500 font-semibold text-sm">
-            بانتظار الموافقة
+            {t.tabLabels.open}
           </span>
           <div className="flex items-center gap-4 text-sm text-slate-500">
             <span className="flex items-center gap-1.5">
@@ -261,7 +294,7 @@ function OpenOrderCard({ order }: { order: Order }) {
             </span>
             <span className="flex items-center gap-1.5">
               <DollarSign size={14} className="text-slate-400" />
-              {order.budget ? `${order.budget} ريال` : '—'}
+              {order.budget ? `${order.budget} ${t.currency}` : '—'}
             </span>
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -276,7 +309,7 @@ function OpenOrderCard({ order }: { order: Order }) {
               className="border-slate-200 text-slate-600 hover:bg-slate-50 rounded-xl px-4 gap-1.5"
             >
               <Pencil size={13} />
-              تعديل
+              {t.edit}
             </Button>
             <Button
               size="sm"
@@ -286,7 +319,9 @@ function OpenOrderCard({ order }: { order: Order }) {
               className="bg-[#00b2a9] hover:bg-[#009e96] text-white rounded-xl px-4 gap-1.5"
             >
               <Eye size={13} />
-              {proposalsCount > 0 ? `${proposalsCount} عروض` : 'التفاصيل'}
+              {proposalsCount > 0
+                ? `${proposalsCount} ${t.offersWaitingReview}`
+                : t.details}
             </Button>
           </div>
         </div>
@@ -296,7 +331,7 @@ function OpenOrderCard({ order }: { order: Order }) {
         {proposalsCount > 0 && (
           <div className="flex items-center gap-1.5 text-xs text-slate-400">
             <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-            {proposalsCount} عرض بانتظار مراجعتك
+            {proposalsCount} {t.offersWaitingReview}
           </div>
         )}
       </div>
@@ -305,11 +340,23 @@ function OpenOrderCard({ order }: { order: Order }) {
 }
 
 function ClosedOrderCard({ order }: { order: Order }) {
+  const alreadyPaid = order.payments?.status === 'SUCCEEDED';
+
   return (
     <Card className="border-none shadow-sm rounded-2xl opacity-80">
       <div className="p-5 space-y-4">
         <div className="flex items-center justify-between gap-3 flex-wrap">
-          <span className="text-slate-400 font-semibold text-sm">مكتمل</span>
+          <div className="flex items-center gap-2">
+            <span className="text-slate-400 font-semibold text-sm">
+              {t.tabLabels.closed}
+            </span>
+            {alreadyPaid && (
+              <span className="flex items-center gap-1 text-xs font-bold text-green-600 bg-green-50 px-2.5 py-1 rounded-lg">
+                <PackageCheck size={12} />
+                {t.paid}
+              </span>
+            )}
+          </div>
           <div className="flex items-center gap-4 text-sm text-slate-500">
             <span className="flex items-center gap-1.5">
               <Calendar size={14} className="text-slate-400" />
@@ -317,7 +364,7 @@ function ClosedOrderCard({ order }: { order: Order }) {
             </span>
             <span className="flex items-center gap-1.5">
               <DollarSign size={14} className="text-slate-400" />
-              {order.budget ? `${order.budget} ريال` : '—'}
+              {order.budget ? `${order.budget} ${t.currency}` : '—'}
             </span>
           </div>
           <Button
@@ -326,7 +373,7 @@ function ClosedOrderCard({ order }: { order: Order }) {
             className="border-slate-200 text-slate-500 hover:bg-slate-50 rounded-xl px-5 shrink-0 gap-1.5"
           >
             <AlertTriangle size={14} className="text-slate-400" />
-            بلاغ
+            {t.report}
           </Button>
         </div>
         <OrderMeta order={order} />

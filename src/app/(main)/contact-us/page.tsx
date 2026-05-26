@@ -12,6 +12,7 @@ import {
   Instagram,
 } from 'lucide-react';
 import Breadcrumb from '@/components/breadcrumb';
+<<<<<<< HEAD
 import dictionary from '@/dictionaries/ar.json';
 
 const contactMethods = dictionary.contactUsPage.methods.map((method, idx) => ({
@@ -41,6 +42,37 @@ const contactMethods = dictionary.contactUsPage.methods.map((method, idx) => ({
 export default function SimpleContactPage() {
   const t = dictionary.contactUsPage;
 
+=======
+
+const contactMethods = [
+  {
+    icon: <MessageCircle size={28} />,
+    title: 'واتساب (المساعدة الفورية)',
+    detail: '+966 500 000 000',
+    link: 'https://wa.me/966500000000',
+    color: 'group-hover:bg-green-600',
+    iconColor: 'text-green-600',
+  },
+  {
+    icon: <Mail size={28} />,
+    title: 'البريد الإلكتروني',
+    detail: 'support@shogol.com',
+    link: 'mailto:support@shogol.com',
+    color: 'group-hover:bg-teal-600',
+    iconColor: 'text-teal-600',
+  },
+  {
+    icon: <MessageSquareShare size={28} />,
+    title: 'دردشة مباشرة',
+    detail: 'تحدث مع أحد موظفينا الآن',
+    link: '#',
+    color: 'group-hover:bg-blue-600',
+    iconColor: 'text-blue-600',
+  },
+];
+
+export default function SimpleContactPage() {
+>>>>>>> develop
   return (
     <>
       <Breadcrumb />
@@ -54,10 +86,18 @@ export default function SimpleContactPage() {
               <Phone className="text-teal-600 w-8 h-8" />
             </div>
             <h1 className="text-3xl font-black text-gray-800 mb-4 tracking-tight">
+<<<<<<< HEAD
               {t.pageTitle}
             </h1>
             <p className="text-gray-500 text-sm leading-relaxed max-w-md mx-auto">
               {t.pageDescription}
+=======
+              خلينا نسمع منك
+            </h1>
+            <p className="text-gray-500 text-sm leading-relaxed max-w-md mx-auto">
+              سواء كان لديك اقتراح، مشكلة، أو ترغب في الانضمام إلينا كشريك، نحن
+              هنا للاستماع إليك.
+>>>>>>> develop
             </p>
           </div>
 

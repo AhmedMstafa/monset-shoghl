@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import Breadcrumb from '@/components/breadcrumb';
+<<<<<<< HEAD
 import dictionary from '@/dictionaries/ar.json';
 
 const categories = dictionary.helpPage.categories.map((item) => ({
@@ -35,6 +36,57 @@ const popularArticles = dictionary.helpPage.popularArticles;
 export default function HelpCenterPage() {
   const t = dictionary.helpPage;
 
+=======
+
+const categories = [
+  {
+    icon: <ShieldCheck className="w-8 h-8" />,
+    title: 'الحساب والأمان',
+    description: 'إدارة حسابك، كلمة المرور، وإعدادات الخصوصية',
+    count: 12,
+  },
+  {
+    icon: <Package className="w-8 h-8" />,
+    title: 'الطلبات والتسليم',
+    description: 'تتبع مشاريعك ومعرفة آلية استلام الأعمال',
+    count: 8,
+  },
+  {
+    icon: <CreditCard className="w-8 h-8" />,
+    title: 'الدفع والفواتير',
+    description: 'كل ما يخص شحن الرصيد وسحب الأرباح',
+    count: 10,
+  },
+  {
+    icon: <Users className="w-8 h-8" />,
+    title: 'الشركاء والعملاء',
+    description: 'دليل التعامل بين المشتغل وصاحب المشروع',
+    count: 6,
+  },
+  {
+    icon: <Settings className="w-8 h-8" />,
+    title: 'المشكلات التقنية',
+    description: 'حلول برمجية للمشاكل الشائعة في المنصة',
+    count: 9,
+  },
+  {
+    icon: <PhoneCall className="w-8 h-8" />,
+    title: 'التواصل مع الدعم',
+    description: 'كيفية فتح تذكرة دعم والتحدث مع الفريق',
+    count: 4,
+  },
+];
+
+const popularArticles = [
+  'كيف أقوم بتوثيق حسابي بالهوية الوطنية؟',
+  'ما هي عمولة منصة شغل على المشاريع؟',
+  'كيف يمكنني استرداد أموالي في حال إلغاء الطلب؟',
+  'طريقة إضافة مهارات جديدة لملفي الشخصي',
+  'كيف أضمن حقي عند التعامل مع مشتغل جديد؟',
+];
+
+export default function HelpCenterPage() {
+>>>>>>> develop
   return (
     <>
       <Breadcrumb />
@@ -42,16 +94,27 @@ export default function HelpCenterPage() {
         <div className="bg-white border-b border-gray-100 pt-12 pb-20">
           <div className="max-w-5xl mx-auto px-6 text-right">
             <h1 className="text-3xl font-black text-gray-800 mb-2 tracking-tight">
+<<<<<<< HEAD
               {t.pageTitle}
             </h1>
             <p className="text-gray-500 text-sm mb-10">
               {t.pageDescription}
+=======
+              مركز المساعدة
+            </h1>
+            <p className="text-gray-500 text-sm mb-10">
+              أهلاً بك، كيف يمكننا مساعدتك اليوم؟
+>>>>>>> develop
             </p>
 
             <div className="relative max-w-2xl ml-auto group">
               <Input
                 type="text"
+<<<<<<< HEAD
                 placeholder={t.searchPlaceholder}
+=======
+                placeholder="ابحث عن حل لمشكلتك (مثلاً: سحب الأرباح)..."
+>>>>>>> develop
                 className="w-full h-16 pr-14 pl-6 rounded-[1.25rem] border-gray-200 shadow-sm focus-visible:ring-teal-500 text-right text-base transition-all group-hover:shadow-md"
               />
               <Search className="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400 w-6 h-6 group-focus-within:text-teal-600 transition-colors" />
@@ -88,7 +151,11 @@ export default function HelpCenterPage() {
           <div className="bg-white rounded-[2.5rem] border border-gray-100 shadow-sm overflow-hidden mb-12">
             <div className="p-8 border-b border-gray-50 bg-gray-50/30">
               <h2 className="text-lg font-bold text-gray-800 text-right">
+<<<<<<< HEAD
                 {t.popularArticlesHeading}
+=======
+                الأسئلة الأكثر شيوعاً
+>>>>>>> develop
               </h2>
             </div>
             <div className="divide-y divide-gray-50">
@@ -113,12 +180,22 @@ export default function HelpCenterPage() {
               <div className="bg-white/20 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6 backdrop-blur-sm group-hover:scale-110 transition-transform">
                 <PhoneCall className="w-8 h-8 text-white" />
               </div>
+<<<<<<< HEAD
               <h3 className="text-2xl font-bold mb-3">{t.supportTitle}</h3>
               <p className="text-teal-50 text-sm mb-10 opacity-90">
                 {t.supportDescription}
               </p>
               <button className="bg-white text-teal-600 px-12 py-4 rounded-2xl font-bold hover:bg-teal-50 transition-all shadow-lg active:scale-95 flex items-center gap-2 mx-auto">
                 {t.supportButton}
+=======
+              <h3 className="text-2xl font-bold mb-3">لم تجد إجابة لسؤالك؟</h3>
+              <p className="text-teal-50 text-sm mb-10 opacity-90">
+                فريق الدعم الفني متواجد لمساعدتك على مدار الساعة عبر نظام
+                التذاكر
+              </p>
+              <button className="bg-white text-teal-600 px-12 py-4 rounded-2xl font-bold hover:bg-teal-50 transition-all shadow-lg active:scale-95 flex items-center gap-2 mx-auto">
+                فتح تذكرة دعم الآن
+>>>>>>> develop
               </button>
             </div>
             <div className="absolute -right-20 -top-20 w-64 h-64 bg-white/10 rounded-full blur-3xl group-hover:bg-white/20 transition-all"></div>

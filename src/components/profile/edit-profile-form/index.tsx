@@ -19,9 +19,11 @@ import {
   Image as ImageIcon,
 } from 'lucide-react';
 
-import { ad } from '@/dictionaries/ar.json';
+import dictionary from '@/dictionaries/ar.json';
 import { updateCustomerProfileAction } from '@/lib/actions/customer';
 import { updateWorkerProfileAction } from '@/lib/actions/worker';
+
+const { ad, editProfileForm: t } = dictionary;
 import FormInput from '@/app/(auth)/register/_components/form/form-input';
 import GenderSelector from '@/app/(auth)/register/_components/form/gender-selector';
 import FormBTN from '@/app/(auth)/register/_components/form/form-btn';
@@ -77,27 +79,27 @@ const socialLinksSchema = z.object({
 });
 
 const customerSchema = z.object({
-  firstName: z.string().min(2, 'الاسم الأول مطلوب'),
-  lastName: z.string().min(2, 'الاسم الأخير مطلوب'),
+  firstName: z.string().min(2, t.validation.firstNameRequired),
+  lastName: z.string().min(2, t.validation.lastNameRequired),
   gender: z.enum(['MALE', 'FEMALE']),
-  nationality: z.string().min(1, 'الجنسية مطلوبة'),
-  country: z.string().min(1, 'البلد مطلوب'),
-  city: z.string().min(1, 'المدينة مطلوبة'),
+  nationality: z.string().min(1, t.validation.nationalityRequired),
+  country: z.string().min(1, t.validation.countryRequired),
+  city: z.string().min(1, t.validation.cityRequired),
   district: z.string().optional(),
   nationalId: z.string().optional(),
 });
 
 const workerSchema = z.object({
-  fullName: z.string().min(2, 'الاسم مطلوب'),
-  firstName: z.string().min(2, 'الاسم الأول مطلوب'),
-  lastName: z.string().min(2, 'الاسم الأخير مطلوب'),
+  fullName: z.string().min(2, t.validation.fullNameRequired),
+  firstName: z.string().min(2, t.validation.firstNameRequired),
+  lastName: z.string().min(2, t.validation.lastNameRequired),
   gender: z.enum(['MALE', 'FEMALE']),
-  nationality: z.string().min(1, 'الجنسية مطلوبة'),
-  country: z.string().min(1, 'البلد مطلوب'),
-  city: z.string().min(1, 'المدينة مطلوبة'),
+  nationality: z.string().min(1, t.validation.nationalityRequired),
+  country: z.string().min(1, t.validation.countryRequired),
+  city: z.string().min(1, t.validation.cityRequired),
   district: z.string().optional(),
   nationalId: z.string().optional(),
-  jobTitle: z.string().min(2, 'المسمى الوظيفي مطلوب'),
+  jobTitle: z.string().min(2, t.validation.jobTitleRequired),
   categoryId: z.number().optional(),
   bio: z.string().optional(),
   skills: z
@@ -144,8 +146,8 @@ const workerSchema = z.object({
       z.object({
         id: z.number().optional(),
         detailId: z.number().optional(),
-        platform: z.string().min(1, 'اختر المنصة'),
-        profileUrl: z.string().min(1, 'رابط الحساب مطلوب'),
+        platform: z.string().min(1, t.validation.platformRequired),
+        profileUrl: z.string().min(1, t.validation.profileUrlRequired),
       }),
     )
     .optional(),
@@ -308,19 +310,19 @@ function PersonalInfoSection({
 }) {
   return (
     <>
-      <SectionCard icon={User} title="معلوماتك الشخصية">
+      <SectionCard icon={User} title={t.personalInfoTitle}>
         <div className="space-y-5">
           <div className="grid grid-cols-2 gap-4">
             <FormInput
-              label="الاسم الأول"
-              placeholder="الاسم الأول"
+              label={t.firstNameLabel}
+              placeholder={t.firstNamePlaceholder}
               required
               {...register('firstName')}
               error={errors.firstName?.message}
             />
             <FormInput
-              label="الاسم الأخير"
-              placeholder="الاسم الأخير"
+              label={t.lastNameLabel}
+              placeholder={t.lastNamePlaceholder}
               required
               {...register('lastName')}
               error={errors.lastName?.message}
@@ -329,8 +331,8 @@ function PersonalInfoSection({
 
           <div className="grid grid-cols-2 gap-4">
             <FormInput
-              label="البريد الإلكتروني"
-              placeholder="البريد الإلكتروني"
+              label={t.emailLabel}
+              placeholder={t.emailLabel}
               required
               value={profile.email ?? ''}
               readOnly
@@ -338,7 +340,7 @@ function PersonalInfoSection({
               className="bg-slate-50 cursor-not-allowed text-slate-400"
             />
             <FormInput
-              label="رقم الجوال"
+              label={t.phoneLabel}
               placeholder="000000"
               required
               value={profile.phone ?? ''}
@@ -358,22 +360,22 @@ function PersonalInfoSection({
                   onChange={(v) =>
                     field.onChange(v === 'male' ? 'MALE' : 'FEMALE')
                   }
-                  label="النوع"
+                  label={t.genderLabel}
                 />
               )}
             />
             {showJobTitle ? (
               <FormInput
-                label="المسمى الوظيفي"
-                placeholder="الجنسية"
+                label={t.jobTitleLabel}
+                placeholder={t.jobTitlePlaceholder}
                 required
                 {...register('jobTitle')}
                 error={errors.jobTitle?.message}
               />
             ) : (
               <FormInput
-                label="الجنسية"
-                placeholder="الجنسية"
+                label={t.nationalityLabel}
+                placeholder={t.nationalityLabel}
                 required
                 {...register('nationality')}
                 error={errors.nationality?.message}
@@ -383,8 +385,8 @@ function PersonalInfoSection({
 
           {showJobTitle && (
             <FormInput
-              label="الجنسية"
-              placeholder="الجنسية"
+              label={t.nationalityLabel}
+              placeholder={t.nationalityLabel}
               required
               {...register('nationality')}
               error={errors.nationality?.message}
@@ -393,7 +395,7 @@ function PersonalInfoSection({
         </div>
       </SectionCard>
 
-      <SectionCard icon={CreditCard} title="نوع الحساب">
+      <SectionCard icon={CreditCard} title={t.accountTypeTitle}>
         <div className="space-y-5">
           <div className="flex items-center gap-6 h-10 justify-end">
             <label className="flex items-center gap-2 cursor-pointer text-sm font-bold text-[#37383B]">
@@ -404,7 +406,7 @@ function PersonalInfoSection({
                 defaultChecked
                 className="w-4 h-4 accent-[#26aba4]"
               />
-              فرد
+              {t.individual}
             </label>
             <label className="flex items-center gap-2 cursor-pointer text-sm font-bold text-[#37383B]">
               <input
@@ -413,11 +415,11 @@ function PersonalInfoSection({
                 value="COMPANY"
                 className="w-4 h-4 accent-[#26aba4]"
               />
-              مؤسسة
+              {t.company}
             </label>
           </div>
           <FormInput
-            label="رقم الهوية الوطنية أو جواز السفر"
+            label={t.nationalIdLabel}
             placeholder="0000000000000"
             required
             dir="ltr"
@@ -428,17 +430,17 @@ function PersonalInfoSection({
       </SectionCard>
 
       {showBio && (
-        <SectionCard icon={FileText} title="نبذة عني">
+        <SectionCard icon={FileText} title={t.aboutMeTitle}>
           <FormInput
             label=""
-            placeholder="اكتب هنا..."
+            placeholder={t.bioPlaceholder}
             multiline
             {...register('bio')}
           />
         </SectionCard>
       )}
 
-      <SectionCard icon={MapPin} title="موقعك">
+      <SectionCard icon={MapPin} title={t.locationTitle}>
         <LocationFields
           countryCode={countryCode}
           cityName={watch('city') ?? ''}
@@ -490,9 +492,9 @@ function CustomerForm({ profile }: { profile: CustomerProfile }) {
     startTransition(async () => {
       const result = await updateCustomerProfileAction(values);
       if (result.success) {
-        toast.success(result.message ?? 'تم الحفظ بنجاح');
+        toast.success(result.message ?? t.saveSuccess);
       } else {
-        toast.error(result.message ?? 'حدث خطأ');
+        toast.error(result.message ?? t.saveError);
       }
     });
   };
@@ -515,7 +517,7 @@ function CustomerForm({ profile }: { profile: CustomerProfile }) {
       <div className="flex justify-end pb-4">
         <FormBTN
           type="submit"
-          text="حفظ التغييرات"
+          text={t.saveChanges}
           isLoading={isPending}
           className="h-11 px-8 rounded-xl text-base min-w-0"
         />
@@ -649,9 +651,9 @@ function WorkerForm({
         })),
       });
       if (result.success) {
-        toast.success(result.message ?? 'تم الحفظ بنجاح');
+        toast.success(result.message ?? t.saveSuccess);
       } else {
-        toast.error(result.message ?? 'حدث خطأ');
+        toast.error(result.message ?? t.saveError);
       }
     });
   };
@@ -672,7 +674,7 @@ function WorkerForm({
       />
 
       {categoryOptions.length > 0 && (
-        <SectionCard icon={Briefcase} title="التصنيف">
+        <SectionCard icon={Briefcase} title={t.categoryTitle}>
           <Controller
             name="categoryId"
             control={control}
@@ -716,11 +718,9 @@ function WorkerForm({
         </SectionCard>
       )}
 
-      <SectionCard icon={Briefcase} title="مجالات الاختصاص">
+      <SectionCard icon={Briefcase} title={t.skillsTitle}>
         <p className="text-xs text-slate-400 mb-4 leading-relaxed">
-          ستتم رؤيتك من قبل العملاء المهتمين، لذا من الضروري أن المحتوى المقدم
-          يعكس ما ستبرز في الصفحة الخاصة بك، تأكد من أنك لا تضع المعلومات في
-          الصفحة غير الصادقة.
+          {t.skillsHint}
         </p>
 
         {skillFields.length > 0 && (
@@ -763,7 +763,7 @@ function WorkerForm({
                 .length > 0 && (
                 <div className="bg-slate-50 rounded-xl p-4 border border-dashed border-slate-200">
                   <p className="text-xs text-slate-400 mb-3">
-                    اختر التخصص الفرعي من{' '}
+                    {t.skillSubSpecialization}{' '}
                     <strong>
                       {skillOptions.find((s) => s.id === activeSkillId)?.name}
                     </strong>
@@ -810,12 +810,12 @@ function WorkerForm({
             onClick={() => appendSkill({ name: '', level: 1 })}
             className="flex items-center gap-2 border border-dashed border-[#26aba4] rounded-xl px-4 py-2 text-[#26aba4] text-sm font-bold hover:bg-[#e6f7f6] transition-colors"
           >
-            <Plus size={14} /> إضافة مجال
+            <Plus size={14} /> {t.addSkill}
           </button>
         )}
       </SectionCard>
 
-      <SectionCard icon={FileText} title="الشهادات والدورات">
+      <SectionCard icon={FileText} title={t.certificationsTitle}>
         <div className="space-y-4" dir="rtl">
           {certFields.map((field, index) => (
             <div
@@ -823,14 +823,14 @@ function WorkerForm({
               className="grid grid-cols-[1fr_auto_auto] gap-3 items-end"
             >
               <FormInput
-                label={index === 0 ? 'اسم الشهادة' : ''}
-                placeholder="اسم الشهادة"
+                label={index === 0 ? t.certificateName : ''}
+                placeholder={t.certificateNamePlaceholder}
                 {...register(`certifications.${index}.name`)}
               />
               <div className="space-y-2">
                 {index === 0 && (
                   <span className="text-xs font-bold text-[#37383B] block px-1">
-                    الكفاءة
+                    {t.certificateLevel}
                   </span>
                 )}
                 <Controller
@@ -861,18 +861,20 @@ function WorkerForm({
             className="flex items-center gap-2 bg-[#26aba4] hover:bg-[#1f8e88] text-white rounded-xl px-5 py-2.5 text-sm font-bold shadow-sm transition-colors"
           >
             <Plus size={16} />
-            أضف مهارة
+            {t.addCertification}
           </button>
         </div>
       </SectionCard>
 
-      <SectionCard icon={Languages} title="اللغات">
+      <SectionCard icon={Languages} title={t.languagesTitle}>
         <div className="space-y-4">
           {languageFields.length > 0 && (
             <div className="grid grid-cols-[1fr_auto_auto] gap-3 px-1">
-              <span className="text-xs font-bold text-slate-500">اللغة</span>
+              <span className="text-xs font-bold text-slate-500">
+                {t.languageLabel}
+              </span>
               <span className="text-xs font-bold text-slate-500 w-[110px]">
-                الكفاءة
+                {t.languageLevel}
               </span>
               <span className="w-6" />
             </div>
@@ -909,7 +911,7 @@ function WorkerForm({
               ) : (
                 <FormInput
                   label=""
-                  placeholder="اللغة"
+                  placeholder={t.languageLabel}
                   {...register(`languages.${index}.name`)}
                 />
               )}
@@ -939,12 +941,12 @@ function WorkerForm({
             onClick={() => appendLang({ name: '', level: 1 })}
             className="flex items-center gap-2 bg-[#26aba4] hover:bg-[#1f8e88] text-white rounded-xl px-5 py-2.5 text-sm font-bold shadow-sm transition-colors"
           >
-            <Plus size={16} /> أضف لغة
+            <Plus size={16} /> {t.addLanguage}
           </button>
         </div>
       </SectionCard>
 
-      <SectionCard icon={Star} title="الأوسمة">
+      <SectionCard icon={Star} title={t.badgesTitle}>
         <div className="space-y-4">
           {badgesFields.length > 0 && (
             <div className="flex flex-wrap gap-2 mb-4">
@@ -992,25 +994,25 @@ function WorkerForm({
               onClick={() => appendBadge({ tagId: undefined, name: '' })}
               className="flex items-center gap-2 border border-dashed border-[#26aba4] rounded-xl px-4 py-2 text-[#26aba4] text-sm font-bold hover:bg-[#e6f7f6] transition-colors"
             >
-              <Plus size={14} /> أضف وسم
+              <Plus size={14} /> {t.addBadge}
             </button>
           )}
         </div>
       </SectionCard>
 
-      <SectionCard icon={ImageIcon} title="صور الأعمال والشهادات">
+      <SectionCard icon={ImageIcon} title={t.portfolioTitle}>
         <FileUploadGroup
-          label="صور الأعمال والشهادات"
+          label={t.portfolioLabel}
           onUrlsChange={(urls) => setPortfolioUrls(urls)}
         />
       </SectionCard>
 
-      <SectionCard icon={LinkIcon} title="مواقع شغلك الأخرى">
+      <SectionCard icon={LinkIcon} title={t.externalProfilesTitle}>
         <div className="space-y-4" dir="rtl">
           {externalProfileFields.length > 0 && (
             <div className="grid grid-cols-[1.2fr_2fr_auto] gap-3 px-1 text-xs font-bold text-slate-500">
-              <span>المنصة</span>
-              <span>الرابط</span>
+              <span>{t.platformLabel}</span>
+              <span>{t.profileLinkLabel}</span>
               <span />
             </div>
           )}
@@ -1034,7 +1036,7 @@ function WorkerForm({
                         value={field.value ?? ''}
                       >
                         <SelectTrigger className="w-full bg-secondary border-none h-11 sm:h-12 rounded-lg text-sm sm:text-base">
-                          <SelectValue placeholder="اختر منصة" />
+                          <SelectValue placeholder={t.platformPlaceholder} />
                         </SelectTrigger>
                         <SelectContent
                           dir="rtl"
@@ -1065,14 +1067,14 @@ function WorkerForm({
                 ) : (
                   <FormInput
                     label=""
-                    placeholder="اسم المنصة"
+                    placeholder={t.platformNamePlaceholder}
                     {...register(`externalProfiles.${index}.platform` as const)}
                   />
                 )}
 
                 <FormInput
                   label=""
-                  placeholder="رابط الحساب"
+                  placeholder={t.profileUrlPlaceholder}
                   dir="ltr"
                   className="h-11!"
                   {...register(`externalProfiles.${index}.profileUrl` as const)}
@@ -1095,7 +1097,7 @@ function WorkerForm({
             }
             className="flex items-center gap-2 bg-[#26aba4] hover:bg-[#1f8e88] text-white rounded-xl px-5 py-2.5 text-sm font-bold shadow-sm transition-colors"
           >
-            <Plus size={16} /> أضف رابط منصة
+            <Plus size={16} /> {t.addExternalProfile}
           </button>
         </div>
       </SectionCard>
@@ -1103,7 +1105,7 @@ function WorkerForm({
       <div className="flex justify-end pb-4">
         <FormBTN
           type="submit"
-          text="حفظ التغييرات"
+          text={t.saveChanges}
           isLoading={isPending}
           className="h-11 px-8 rounded-xl text-base min-w-0"
         />

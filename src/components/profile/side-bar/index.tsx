@@ -2,6 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
+import dictionary from '@/dictionaries/ar.json';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import Link from '@/components/link';
@@ -15,6 +16,7 @@ import {
   MapPin,
   Camera,
   Loader2,
+  CreditCard,
 } from 'lucide-react';
 import { useRef, useState, useTransition } from 'react';
 import { toast } from 'sonner';
@@ -42,30 +44,37 @@ export interface SidebarProps {
 
 const CUSTOMER_BASE = '/customer-dashboard/profile';
 const WORKER_BASE = '/worker-dashboard/profile';
+const t = dictionary.profileSidebar;
 
 const CUSTOMER_MENU = [
-  { id: 'profile', name: 'الحساب الشخصي', icon: User, path: '' },
-  { id: 'orders', name: 'طلباتي', icon: FileText, path: '/orders' },
+  { id: 'profile', name: t.account, icon: User, path: '' },
+  { id: 'orders', name: t.orders, icon: FileText, path: '/orders' },
   {
     id: 'notifications',
-    name: 'الاشعارات',
+    name: t.notifications,
     icon: Bell,
     path: '/notifications',
   },
-  { id: 'edit', name: 'تعديل حسابي', icon: Settings, path: '/edit' },
+  { id: 'edit', name: t.editAccount, icon: Settings, path: '/edit' },
 ];
 
 const WORKER_MENU = [
-  { id: 'profile', name: 'الحساب الشخصي', icon: User, path: '' },
-  { id: 'proposals', name: 'العروض', icon: Briefcase, path: '/proposals' },
-  { id: 'ads', name: 'إعلاناتي', icon: FileText, path: '/ads' },
+  { id: 'profile', name: t.account, icon: User, path: '' },
+  { id: 'proposals', name: t.proposals, icon: Briefcase, path: '/proposals' },
+  { id: 'ads', name: t.ads, icon: FileText, path: '/ads' },
+  {
+    id: 'wallet',
+    name: t.wallet,
+    icon: CreditCard,
+    path: '/wallet',
+  },
   {
     id: 'notifications',
-    name: 'الاشعارات',
+    name: t.notifications,
     icon: Bell,
     path: '/notifications',
   },
-  { id: 'edit', name: 'تعديل حسابي', icon: Settings, path: '/edit' },
+  { id: 'edit', name: t.editAccount, icon: Settings, path: '/edit' },
 ];
 
 export default function Sidebar({
@@ -103,9 +112,9 @@ export default function Sidebar({
       const result = await onToggleAvailability();
       if (!result.success) {
         setIsOnline(prev);
-        toast.error(result.message ?? 'فشل تغيير الحالة');
+        toast.error(result.message ?? t.statusChangeError);
       } else {
-        toast.success(!prev ? 'أصبحت متاحاً' : 'أصبحت غير متاح');
+        toast.success(!prev ? t.statusNowAvailable : t.statusNowUnavailable);
       }
     });
   }
@@ -119,16 +128,16 @@ export default function Sidebar({
 
     try {
       const cloudUrl = await uploadToCloudinary(file);
-      if (!cloudUrl) throw new Error('لم يتم الحصول على رابط الصورة');
+      if (!cloudUrl) throw new Error(t.imageUploadLinkError);
 
       const result = await onSaveImage(cloudUrl);
       if (!result.success) throw new Error(result.message);
 
       setImageUrl(cloudUrl);
-      toast.success('تم تحديث الصورة بنجاح');
+      toast.success(t.imageUploadSuccess);
     } catch (err) {
       setImageUrl(profile?.imageUrl);
-      toast.error(err instanceof Error ? err.message : 'فشل رفع الصورة');
+      toast.error(err instanceof Error ? err.message : t.imageUploadError);
     } finally {
       setIsUploading(false);
     }
@@ -153,7 +162,7 @@ export default function Sidebar({
                 type="button"
                 onClick={() => fileRef.current?.click()}
                 disabled={isUploading}
-                title="تغيير الصورة"
+                title={t.changeImage}
                 className="absolute inset-0 rounded-xl bg-black/40 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
               >
                 {isUploading ? (
@@ -178,7 +187,7 @@ export default function Sidebar({
         </div>
 
         <h3 className="font-bold text-lg text-slate-800 mt-3">
-          {fullName || 'المستخدم'}
+          {fullName || t.userFallback}
         </h3>
         {profile?.jobTitle && (
           <p className="text-xs text-muted-foreground mt-0.5">
@@ -194,7 +203,7 @@ export default function Sidebar({
 
         <div className="mt-4 space-y-1">
           <div className="flex justify-between text-xs font-semibold">
-            <span className="text-slate-400">مكتمل</span>
+            <span className="text-slate-400">{t.completed}</span>
             <span className="text-blue-600">{completion}%</span>
           </div>
           <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
@@ -206,13 +215,13 @@ export default function Sidebar({
         </div>
 
         <div className="mt-3 flex items-center justify-between text-xs">
-          <span className="text-slate-400">الحالة</span>
+          <span className="text-slate-400">{t.status}</span>
           {onToggleAvailability ? (
             <button
               type="button"
               onClick={handleToggleAvailability}
               disabled={isTogglingAvail}
-              title="اضغط لتغيير الحالة"
+              title={t.toggleStatus}
               className="flex items-center gap-1.5 text-slate-600 font-medium rounded-md px-2 py-0.5 hover:bg-slate-100 transition-colors cursor-pointer disabled:opacity-60"
             >
               {isTogglingAvail ? (
@@ -225,7 +234,7 @@ export default function Sidebar({
                   )}
                 />
               )}
-              {isOnline ? 'متاح' : 'غير متاح'}
+              {isOnline ? t.available : t.unavailable}
             </button>
           ) : (
             <span className="flex items-center gap-1.5 text-slate-600 font-medium">
@@ -235,13 +244,16 @@ export default function Sidebar({
                   isOnline ? 'bg-green-500' : 'bg-red-400',
                 )}
               />
-              {isOnline ? 'متاح' : 'غير متاح'}
+              {isOnline ? t.available : t.unavailable}
             </span>
           )}
         </div>
       </div>
 
       <div className="px-3 pb-5 pt-3 bg-white space-y-0.5" dir="rtl">
+        <p className="px-3 py-2 text-xs font-bold text-slate-400 tracking-wider">
+          {t.sectionTitle}
+        </p>
         {menuItems.map((item) => {
           const active = isActive(item.path);
           return (

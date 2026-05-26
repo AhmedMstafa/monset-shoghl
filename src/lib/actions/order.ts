@@ -37,14 +37,6 @@ export async function createOrderAction(
     };
   } catch (error: unknown) {
     console.error('Create Order Action Error:', error);
-
-    if (error) {
-      return {
-        success: false,
-        message: 'Validation failed. Please check your input.',
-      };
-    }
-
     return {
       success: false,
       message:
@@ -76,14 +68,6 @@ export async function updateOrderAction(
     };
   } catch (error: unknown) {
     console.error('Update Order Action Error:', error);
-
-    if (error) {
-      return {
-        success: false,
-        message: 'Validation failed. Please check your input.',
-      };
-    }
-
     return {
       success: false,
       message:
@@ -136,7 +120,7 @@ export async function closeOrderAction(
   customerId: number,
 ): Promise<ActionResponse> {
   try {
-    const order = await OrderService.closeOrder(orderId, customerId);
+    await OrderService.closeOrder(orderId, customerId);
     revalidatePath(`/orders/${orderId}`);
     return { success: true, message: 'Order closed successfully!' };
   } catch (error: unknown) {
@@ -174,7 +158,7 @@ export async function getCustomerOrdersByStatusAction(
     const customerId = parseInt(session.user.id);
     const orders = await OrderService.findCustomerOrdersByStatus(
       customerId,
-      status as 'IN_PROGRESS' | 'OPEN' | 'CLOSED' | undefined,
+      status,
     );
     return { success: true, data: orders };
   } catch {

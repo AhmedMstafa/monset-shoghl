@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { verifyToken } from '@/lib/services/auth.register.service';
 import { createReview, getReviewForOrder } from '@/lib/services/review.service';
-import { createReviewSchema } from '@/lib/validators/review.validator';
+import { createReviewSchema } from '@/lib/validations/review.validator';
 
 export async function GET(req: Request, context: { params: { id: string } }) {
   try {
@@ -11,7 +11,7 @@ export async function GET(req: Request, context: { params: { id: string } }) {
     if (isNaN(orderId)) {
       return NextResponse.json(
         { success: false, error: 'Invalid order ID' },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -19,7 +19,7 @@ export async function GET(req: Request, context: { params: { id: string } }) {
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
       return NextResponse.json(
         { success: false, error: 'Unauthorized' },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
@@ -29,7 +29,7 @@ export async function GET(req: Request, context: { params: { id: string } }) {
     if (!payload) {
       return NextResponse.json(
         { success: false, error: 'Invalid or expired token' },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
@@ -38,7 +38,7 @@ export async function GET(req: Request, context: { params: { id: string } }) {
     if (!review) {
       return NextResponse.json(
         { success: false, error: 'No review found for this order' },
-        { status: 404 }
+        { status: 404 },
       );
     }
 
@@ -51,7 +51,7 @@ export async function GET(req: Request, context: { params: { id: string } }) {
       error instanceof Error ? error.message : 'Internal server error';
     return NextResponse.json(
       { success: false, message: message },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -63,7 +63,7 @@ export async function POST(req: Request, context: { params: { id: string } }) {
     if (isNaN(orderId)) {
       return NextResponse.json(
         { success: false, error: 'Invalid order ID' },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -71,7 +71,7 @@ export async function POST(req: Request, context: { params: { id: string } }) {
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
       return NextResponse.json(
         { success: false, error: 'Unauthorized' },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
@@ -81,14 +81,14 @@ export async function POST(req: Request, context: { params: { id: string } }) {
     if (!payload) {
       return NextResponse.json(
         { success: false, error: 'Invalid or expired token' },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
     if (payload.accountType !== 'CUSTOMER') {
       return NextResponse.json(
         { success: false, error: 'Only customers can create reviews' },
-        { status: 403 }
+        { status: 403 },
       );
     }
 
@@ -103,13 +103,13 @@ export async function POST(req: Request, context: { params: { id: string } }) {
         message: 'Review created successfully',
         review: newReview,
       },
-      { status: 201 }
+      { status: 201 },
     );
   } catch (error: unknown) {
     if (error instanceof Error) {
       return NextResponse.json(
         { success: false, message: error.message },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -123,7 +123,7 @@ export async function POST(req: Request, context: { params: { id: string } }) {
           error instanceof Error && error.message.includes('already exists')
             ? 409
             : 500,
-      }
+      },
     );
   }
 }
