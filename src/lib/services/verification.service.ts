@@ -2,7 +2,7 @@ import { prisma } from '@/lib/prisma';
 import {
   UpdateVerificationInput,
   VerificationInput,
-} from '@/lib/validators/verification.validator';
+} from '@/lib/validations/verification.validator';
 
 export async function addVerification(
   workerId: number,
