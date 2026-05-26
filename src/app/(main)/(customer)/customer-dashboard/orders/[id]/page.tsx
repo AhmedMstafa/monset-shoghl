@@ -14,11 +14,13 @@ import * as OrderService from '@/lib/services/order.service';
 import * as ProposalService from '@/lib/services/proposal.service';
 import * as DeliveryService from '@/lib/services/delivery.service';
 import { getPaymentByOrderId } from '@/lib/services/payment.service';
+import { getReviewForOrder } from '@/lib/services/review.service';
 import { auth } from '@/lib/auth';
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
 import OrderActions from '@/components/order-actions';
 import ProposalActions from '@/components/proposal-actions';
+import ReviewForm from '@/components/review-form';
 import dictionary from '@/dictionaries/ar.json';
 
 type Props = {
@@ -32,8 +34,6 @@ export default async function CustomerOrderPage({
 }: Props) {
   const t = dictionary.orderPage;
   const tp = dictionary.proposals;
-  const paymentT = dictionary.paymentPage;
-  const customerOrdersTabs = dictionary.customerOrdersTabs;
 
   const { id } = await params;
   const { payment } = await searchParams;
@@ -46,12 +46,14 @@ export default async function CustomerOrderPage({
 
   const customerId = parseInt(session.user.id);
 
-  const [order, proposals, delivery, existingPayment] = await Promise.all([
-    OrderService.findOrderById(orderId),
-    ProposalService.getOrderProposals(orderId),
-    DeliveryService.getDeliveryByOrderId(orderId),
-    getPaymentByOrderId(orderId),
-  ]);
+  const [order, proposals, delivery, existingPayment, existingReview] =
+    await Promise.all([
+      OrderService.findOrderById(orderId),
+      ProposalService.getOrderProposals(orderId),
+      DeliveryService.getDeliveryByOrderId(orderId),
+      getPaymentByOrderId(orderId),
+      getReviewForOrder(orderId),
+    ]);
 
   if (!order) return notFound();
 
@@ -73,26 +75,23 @@ export default async function CustomerOrderPage({
   return (
     <div className="min-h-screen bg-[#F4F7F6] pb-16 pt-4 font-sans antialiased">
       <div className="container mx-auto px-4 max-w-[1100px]">
-        {/* payment=success banner */}
         {payment === 'success' && (
           <div className="bg-green-50 border border-green-100 rounded-lg px-5 py-4 mb-5 flex items-center gap-3 justify-end">
             <p className="text-[13px] font-bold text-green-600">
-              {paymentT.successMessage}
+              {t.paymentMessages.successMessage}
             </p>
             <ShieldCheck size={18} className="text-green-500 shrink-0" />
           </div>
         )}
 
-        {/* payment=cancel banner */}
         {payment === 'cancel' && (
           <div className="bg-orange-50 border border-orange-100 rounded-lg px-5 py-4 mb-5 flex items-center gap-3 justify-end">
             <p className="text-[13px] font-bold text-orange-500">
-              {paymentT.cancelMessage}
+              {t.paymentMessages.cancelMessage}
             </p>
           </div>
         )}
 
-        {/* Breadcrumbs */}
         <nav className="flex items-center gap-1 text-[11px] text-[#A0AEC0] mb-4 justify-start">
           <Link
             href="/customer-dashboard/orders"
@@ -109,7 +108,6 @@ export default async function CustomerOrderPage({
         </nav>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          {/* الشريط الجانبي */}
           <div className="lg:col-span-3 space-y-4">
             <div className="bg-white rounded-md shadow-sm border border-[#EDF2F7] p-5 text-right">
               <h3 className="font-bold text-[#4A5568] text-[13px] mb-4 border-b border-[#F7FAFC] pb-2">
@@ -183,30 +181,27 @@ export default async function CustomerOrderPage({
               }}
             />
 
-            {/* زرار الدفع */}
             {order.status === 'IN_PROGRESS' && delivery && !alreadyPaid && (
               <Link
                 href={`/customer-dashboard/orders/${order.id}/payment`}
                 className="block w-full bg-[#1ebba3] text-white text-center font-bold text-[13px] py-3 rounded-lg hover:bg-[#19a08c] transition-colors"
               >
-                {customerOrdersTabs.payNow}
+                {t.payNowButton}
               </Link>
             )}
 
-            {/* badge لو اتدفع */}
             {alreadyPaid && (
               <div className="bg-green-50 border border-green-100 rounded-lg px-4 py-3 text-center">
                 <div className="flex items-center justify-center gap-1.5">
                   <ShieldCheck size={14} className="text-green-500" />
                   <span className="text-[12px] font-bold text-green-600">
-                    {paymentT.successTitle}
+                    تم الدفع بنجاح
                   </span>
                 </div>
               </div>
             )}
           </div>
 
-          {/* المحتوى الرئيسي */}
           <div className="lg:col-span-9 space-y-5 text-right">
             <div className="bg-white rounded-md shadow-sm border border-[#EDF2F7] overflow-hidden">
               <div className="p-8">
@@ -256,7 +251,6 @@ export default async function CustomerOrderPage({
               )}
             </div>
 
-            {/* عرض التسليم */}
             {delivery && (
               <div className="bg-white rounded-md border border-[#EDF2F7] shadow-sm overflow-hidden">
                 <div className="px-8 py-5 border-b border-[#F7FAFC] flex items-center justify-between">
@@ -267,7 +261,7 @@ export default async function CustomerOrderPage({
                     </span>
                   </div>
                   <h3 className="text-[14px] font-bold text-[#2D3748]">
-                    تسليم الطلب
+                    {t.deliveryTitle}
                   </h3>
                 </div>
                 <div className="p-8">
@@ -290,7 +284,7 @@ export default async function CustomerOrderPage({
                               className="flex items-center gap-2 justify-end text-[#718096] hover:text-[#1ebba3] transition-colors"
                             >
                               <span className="text-[11px] underline">
-                                {att.url.split('/').pop() || 'ملف'}
+                                {att.url.split('/').pop() || t.fileFallbackName}
                               </span>
                               <Paperclip size={13} />
                             </a>
@@ -302,7 +296,44 @@ export default async function CustomerOrderPage({
               </div>
             )}
 
-            {/* العروض */}
+            {order.status === 'CLOSED' &&
+              alreadyPaid &&
+              !existingReview &&
+              order.acceptedProposal && (
+                <ReviewForm
+                  orderId={order.id}
+                  workerName={`${order.acceptedProposal.worker.firstName} ${order.acceptedProposal.worker.lastName}`}
+                />
+              )}
+
+            {existingReview && (
+              <div className="bg-amber-50 border border-amber-100 rounded-xl p-5 text-right">
+                <div className="flex items-center gap-2 justify-end mb-2">
+                  <p className="text-[13px] font-bold text-amber-600">
+                    {t.reviewCardTitle}
+                  </p>
+                  <div className="flex gap-0.5">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        size={14}
+                        className={
+                          i < existingReview.rating
+                            ? 'text-amber-400 fill-amber-400'
+                            : 'text-slate-200 fill-slate-200'
+                        }
+                      />
+                    ))}
+                  </div>
+                </div>
+                {existingReview.comment && (
+                  <p className="text-[12px] text-[#718096]">
+                    {existingReview.comment}
+                  </p>
+                )}
+              </div>
+            )}
+
             <div className="mt-2">
               <h3 className="text-[14px] font-bold text-[#2D3748] mb-4">
                 {t.content.proposalsTitle}
@@ -316,11 +347,7 @@ export default async function CustomerOrderPage({
                   {proposals.map((bid: any) => (
                     <div
                       key={bid.id}
-                      className={`bg-white rounded-md border shadow-sm p-6 transition-all ${
-                        bid.status === 'ACCEPTED'
-                          ? 'border-[#1ebba3]/40'
-                          : 'border-[#EDF2F7]'
-                      }`}
+                      className={`bg-white rounded-md border shadow-sm p-6 transition-all ${bid.status === 'ACCEPTED' ? 'border-[#1ebba3]/40' : 'border-[#EDF2F7]'}`}
                     >
                       <div className="flex justify-between items-start mb-6">
                         <div className="flex items-center gap-2">
