@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import Breadcrumb from '@/components/breadcrumb';
+import dictionary from '@/dictionaries/ar.json';
 
 const categories = [
   {
@@ -67,6 +68,8 @@ const categories = [
 ];
 
 export default function CategoriesPage() {
+  const t = dictionary.categoriesPage;
+
   return (
     <>
       <Breadcrumb />
@@ -74,16 +77,16 @@ export default function CategoriesPage() {
         <div className="bg-white border-b border-gray-100 pt-12 pb-16">
           <div className="max-w-5xl mx-auto px-6 text-right">
             <h1 className="text-3xl font-black text-gray-800 mb-2 tracking-tight">
-              تصفح المجالات
+              {t.pageTitle}
             </h1>
             <p className="text-gray-500 text-sm mb-10">
-              استكشف آلاف الفرص في مختلف التخصصات الإبداعية والتقنية.
+              {t.pageDescription}
             </p>
 
             <div className="relative max-w-2xl ml-auto group">
               <Input
                 type="text"
-                placeholder="عن ماذا تبحث؟ (مثلاً: تصميم سيرة ذاتية)..."
+                placeholder={t.searchPlaceholder}
                 className="w-full h-15 pr-14 pl-6 rounded-2xl border-gray-200 shadow-sm focus-visible:ring-teal-500 text-right text-sm transition-all group-hover:border-teal-200"
               />
               <Search className="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5 group-focus-within:text-teal-600 transition-colors" />
@@ -120,15 +123,13 @@ export default function CategoriesPage() {
           <div className="bg-white rounded-[2.5rem] border border-gray-100 p-10 flex flex-col md:flex-row-reverse items-center justify-between gap-10 shadow-sm relative overflow-hidden group">
             <div className="text-right flex-1 z-10">
               <h2 className="text-2xl font-black text-gray-800 mb-3">
-                هل تمتلك مهارة لم نذكرها هنا؟
+                {t.missingSkillTitle}
               </h2>
               <p className="text-gray-500 text-sm leading-loose mb-8 max-w-xl">
-                سواء كنت محترفاً في مجال نادر أو مبتدئاً طموحاً، منصة "شغل" تفتح
-                لك الأبواب لعرض خدماتك المبتكرة والوصول للعملاء المناسبين في
-                الوطن العربي.
+                {t.missingSkillDescription}
               </p>
               <button className="bg-teal-600 text-white px-10 py-4 rounded-2xl font-bold hover:bg-teal-700 transition-all shadow-lg active:scale-95 flex items-center gap-2 mr-auto md:mr-0">
-                أضف خدمتك الآن
+                {t.addServiceButton}
               </button>
             </div>
 

@@ -14,24 +14,21 @@ import {
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import Breadcrumb from '@/components/breadcrumb';
+import dictionary from '@/dictionaries/ar.json';
 
-const benefits = [
-  {
-    icon: <Zap size={28} />,
-    title: 'نمو سريع',
-    desc: 'وصول مباشر لأكثر من 500,000 مستخدم نشط في الوطن العربي.',
-  },
-  {
-    icon: <BarChart size={28} />,
-    title: 'تحليلات دقيقة',
-    desc: 'لوحة تحكم خاصة لمتابعة أداء خدماتك ونسب التحويل بدقة.',
-  },
-  {
-    icon: <Target size={28} />,
-    title: 'استهداف ذكي',
-    desc: 'عرض خدماتك للفئة المهتمة فعلياً بمجالك المهني والتقني.',
-  },
-];
+const benefits = dictionary.becomePartnerPage.benefits.map((item, idx) => ({
+  icon:
+    idx === 0 ? (
+      <Zap size={28} />
+    ) : idx === 1 ? (
+      <BarChart size={28} />
+    ) : (
+      <Target size={28} />
+    ),
+  ...item,
+}));
+
+const t = dictionary.becomePartnerPage;
 
 export default function BecomePartnerPage() {
   return (
@@ -41,40 +38,26 @@ export default function BecomePartnerPage() {
         <div className="bg-white border-b border-gray-100 pt-16 pb-24 relative overflow-hidden">
           <div className="max-w-5xl mx-auto px-6 text-center relative z-10">
             <div className="inline-block bg-teal-50 text-teal-700 px-5 py-1.5 rounded-full text-[11px] font-black mb-6 border border-teal-100 tracking-wide uppercase">
-              برنامج الشراكات الرسمي
+              {t.badge}
             </div>
             <h1 className="text-4xl md:text-5xl font-black text-gray-800 mb-6 leading-[1.2] tracking-tight">
-              لنصنع قصص نجاح <br />
-              <span className="text-teal-600">مشتركة ومستدامة</span>
+              {t.titleLine1} <br />
+              <span className="text-teal-600">{t.titleLine2}</span>
             </h1>
             <p className="text-gray-500 text-base max-w-2xl mx-auto leading-relaxed mb-10 opacity-90">
-              انضم إلى شبكة شركاء &quot;شغل&quot; وساهم في تمكين المستقلين
-              وأصحاب المشاريع عبر تقديم خدماتك أو تقنياتك لجمهورنا العريض في
-              الشرق الأوسط.
+              {t.description}
             </p>
 
             <div className="flex flex-wrap justify-center gap-8 text-[12px] font-bold text-gray-400">
-              <div className="flex items-center gap-2 group cursor-default">
-                <CheckCircle2
-                  size={16}
-                  className="text-teal-500 group-hover:scale-110 transition-transform"
-                />{' '}
-                توثيق رسمي
-              </div>
-              <div className="flex items-center gap-2 group cursor-default">
-                <CheckCircle2
-                  size={16}
-                  className="text-teal-500 group-hover:scale-110 transition-transform"
-                />{' '}
-                تكامل تقني متطور
-              </div>
-              <div className="flex items-center gap-2 group cursor-default">
-                <CheckCircle2
-                  size={16}
-                  className="text-teal-500 group-hover:scale-110 transition-transform"
-                />{' '}
-                دعم تسويقي مكثف
-              </div>
+              {t.highlights.map((text, idx) => (
+                <div key={idx} className="flex items-center gap-2 group cursor-default">
+                  <CheckCircle2
+                    size={16}
+                    className="text-teal-500 group-hover:scale-110 transition-transform"
+                  />
+                  {text}
+                </div>
+              ))}
             </div>
           </div>
 
@@ -106,44 +89,30 @@ export default function BecomePartnerPage() {
             <div className="text-right space-y-10 py-4">
               <div className="space-y-4">
                 <h2 className="text-3xl font-black text-gray-800 tracking-tight">
-                  كيف تبدأ الشراكة؟
+                  {t.howToStartTitle}
                 </h2>
                 <p className="text-gray-500 text-sm leading-loose">
-                  نحن نؤمن بالبساطة والفعالية. ثلاث خطوات فقط تفصلك عن بدء
-                  تعاوننا الاستراتيجي.
+                  {t.howToStartDescription}
                 </p>
               </div>
 
               <div className="space-y-8">
-                {[
-                  {
-                    t: 'قدم طلبك الإلكتروني',
-                    d: 'املأ النموذج المقابل بالبيانات الأساسية ونوع الشراكة التي تطمح إليها.',
-                  },
-                  {
-                    t: 'مراجعة الطلب والتدقيق',
-                    d: 'يقوم فريقنا بمراجعة طلبك والتأكد من مطابقة معايير جودة المنصة خلال 48 ساعة.',
-                  },
-                  {
-                    t: 'توقيع الاتفاقية والانطلاق',
-                    d: 'نحدد معاً نموذج العمل الأنسب ونبدأ فوراً في التكامل والظهور للمستخدمين.',
-                  },
-                ].map((step, i) => (
+                {t.steps.map((step, i) => (
                   <div key={i} className="flex gap-6 flex-row-reverse group">
                     <div className="flex flex-col items-center">
                       <div className="w-10 h-10 bg-teal-600 text-white rounded-2xl flex items-center justify-center font-bold text-sm shadow-lg shadow-teal-900/20 group-hover:scale-110 transition-transform">
                         {i + 1}
                       </div>
-                      {i < 2 && (
+                      {i < t.steps.length - 1 && (
                         <div className="w-[2px] h-full bg-teal-100 my-2"></div>
                       )}
                     </div>
                     <div className="pt-1">
                       <h4 className="font-black text-gray-800 text-base mb-2 group-hover:text-teal-600 transition-colors">
-                        {step.t}
+                        {step.title}
                       </h4>
                       <p className="text-gray-500 text-xs leading-relaxed max-w-sm">
-                        {step.d}
+                        {step.description}
                       </p>
                     </div>
                   </div>
@@ -157,10 +126,10 @@ export default function BecomePartnerPage() {
 
               <div className="relative z-10">
                 <h3 className="text-2xl font-black text-gray-800 mb-2 text-right">
-                  طلب انضمام
+                  {t.formTitle}
                 </h3>
                 <p className="text-gray-400 text-xs text-right mb-10">
-                  يرجى تزويدنا بالمعلومات الصحيحة لسرعة التواصل.
+                  {t.formSubtitle}
                 </p>
 
                 <form
@@ -171,25 +140,25 @@ export default function BecomePartnerPage() {
                     <div className="space-y-2 text-right">
                       <div className="flex items-center justify-end gap-2 mb-1">
                         <label className="text-[11px] font-black text-gray-400 uppercase tracking-wider">
-                          اسم المؤسسة
+                          {t.organizationLabel}
                         </label>
                         <Building2 size={12} className="text-teal-500" />
                       </div>
                       <Input
                         className="h-14 rounded-2xl bg-gray-50 border-gray-50 text-right focus-visible:ring-teal-500 transition-all shadow-inner"
-                        placeholder="شركة أو مؤسسة..."
+                        placeholder={t.organizationPlaceholder}
                       />
                     </div>
                     <div className="space-y-2 text-right">
                       <div className="flex items-center justify-end gap-2 mb-1">
                         <label className="text-[11px] font-black text-gray-400 uppercase tracking-wider">
-                          المسؤول عن التواصل
+                          {t.contactPersonLabel}
                         </label>
                         <User size={12} className="text-teal-500" />
                       </div>
                       <Input
                         className="h-14 rounded-2xl bg-gray-50 border-gray-50 text-right focus-visible:ring-teal-500 transition-all shadow-inner"
-                        placeholder="الاسم الكامل"
+                        placeholder={t.contactPersonPlaceholder}
                       />
                     </div>
                   </div>
@@ -197,26 +166,25 @@ export default function BecomePartnerPage() {
                   <div className="space-y-2 text-right">
                     <div className="flex items-center justify-end gap-2 mb-1">
                       <label className="text-[11px] font-black text-gray-400 uppercase tracking-wider">
-                        البريد الرسمي
+                        {t.emailLabel}
                       </label>
                       <Mail size={12} className="text-teal-500" />
                     </div>
                     <Input
                       className="h-14 rounded-2xl bg-gray-50 border-gray-50 text-right focus-visible:ring-teal-500 shadow-inner"
-                      placeholder="name@company.com"
+                      placeholder={t.emailPlaceholder}
                     />
                   </div>
 
                   <div className="space-y-2 text-right relative">
                     <label className="text-[11px] font-black text-gray-400 uppercase tracking-wider mr-1 mb-1 block">
-                      نوع الشراكة
+                      {t.partnershipTypeLabel}
                     </label>
                     <div className="relative group">
                       <select className="w-full h-14 rounded-2xl bg-gray-50 border-none text-sm px-6 text-gray-600 outline-none appearance-none cursor-pointer shadow-inner focus:ring-2 focus:ring-teal-500/20 transition-all">
-                        <option>شراكة تقنية (Integration / API)</option>
-                        <option>شراكة تسويقية (Growth)</option>
-                        <option>مزود خدمات لوجستية</option>
-                        <option>أخرى</option>
+                        {t.partnershipOptions.map((option, idx) => (
+                          <option key={idx}>{option}</option>
+                        ))}
                       </select>
                       <ChevronDown
                         size={18}
@@ -227,16 +195,16 @@ export default function BecomePartnerPage() {
 
                   <div className="space-y-2 text-right">
                     <label className="text-[11px] font-black text-gray-400 uppercase tracking-wider mr-1 mb-1 block">
-                      نبذة عن الشراكة
+                      {t.partnershipDescLabel}
                     </label>
                     <textarea
                       className="w-full h-36 rounded-[1.5rem] bg-gray-50 border-none p-5 text-sm text-right outline-none focus:ring-2 focus:ring-teal-500/20 transition-all shadow-inner resize-none"
-                      placeholder="كيف يمكننا التعاون معاً لتحقيق القيمة المضافة؟"
+                      placeholder={t.partnershipDescPlaceholder}
                     ></textarea>
                   </div>
 
                   <Button className="w-full h-15 bg-teal-600 hover:bg-teal-700 text-white rounded-2xl font-black text-base shadow-xl shadow-teal-900/20 flex items-center justify-center gap-3 transition-all active:scale-[0.98]">
-                    <span>إرسال الطلب الآن</span>
+                    <span>{t.submitButton}</span>
                     <Send size={18} className="rotate-180" />
                   </Button>
                 </form>
