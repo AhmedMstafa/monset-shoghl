@@ -240,6 +240,31 @@
       "IN_PROGRESS": "قيد التنفيذ",
       "CLOSED": "مغلق",
       "CANCELLED": "ملغي"
+    },
+    "paymentMessages": {
+      "successTitle": "تم الدفع بنجاح!",
+      "successMessage": "تم الدفع بنجاح! سيتم إشعار الفريلانسر للبدء في العمل.",
+      "cancelMessage": "تم إلغاء عملية الدفع. يمكنك المحاولة مجدداً."
+    },
+    "payNowButton": "ادفع دلوقتي",
+    "deliveryTitle": "تسليم الطلب",
+    "reviewCardTitle": "تقييمك للفريلانسر",
+    "fileFallbackName": "ملف"
+  },
+  "reviewForm": {
+    "title": "قيّم تجربتك",
+    "subtitlePrefix": "كيف كانت تجربتك مع",
+    "subtitleSuffix": "؟",
+    "ratingLabels": ["", "سيء", "مقبول", "جيد", "جيد جداً", "ممتاز"],
+    "commentPlaceholder": "أضف تعليقاً (اختياري)...",
+    "submit": "إرسال التقييم",
+    "submitting": "جاري الإرسال...",
+    "messages": {
+      "noRating": "يرجى اختيار تقييم",
+      "submitSuccess": "تم إرسال تقييمك بنجاح",
+      "successTitle": "شكراً على تقييمك!",
+      "successSubtitle": "تم إرسال تقييمك للفريلانسر",
+      "submitError": "فشل إرسال التقييم"
     }
   },
   "proposals": {
