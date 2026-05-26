@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma';
-import { CreateNotificationInput } from '../validators/notification.validator';
+import { CreateNotificationInput } from '../validations/notification.validator';
 
 export const NotificationService = {
   async create(input: CreateNotificationInput) {

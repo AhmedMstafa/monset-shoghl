@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { verificationSchema } from '@/lib/validators/verification.validator';
+import { verificationSchema } from '@/lib/validations/verification.validator';
 import { updateVerification } from '@/lib/services/verification.service';
 import { verifyToken } from '@/lib/services/auth.register.service';
 

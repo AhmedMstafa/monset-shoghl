@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { updateWorkerExternalDetailsSchema } from '@/lib/validators/external-profile.validator';
+import { updateWorkerExternalDetailsSchema } from '@/lib/validations/external-profile.validator';
 import { updateWorkerExternalProfile } from '@/lib/services/external-profile.service';
 import { verifyToken } from '@/lib/services/auth.register.service';
 export async function PUT(req: Request, context: { params: { id: string } }) {

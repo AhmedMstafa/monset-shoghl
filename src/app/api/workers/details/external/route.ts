@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import {
   createWorkerExternalDetailsSchema,
   updateWorkerExternalDetailsSchema,
-} from '@/lib/validators/external-profile.validator';
+} from '@/lib/validations/external-profile.validator';
 import {
   createWorkerExternalProfile,
   getWorkerExternalProfiles,

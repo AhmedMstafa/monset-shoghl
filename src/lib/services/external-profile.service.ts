@@ -2,7 +2,7 @@ import { prisma } from '@/lib/prisma';
 import {
   CreateWorkerExternalDetailsInput,
   UpdateWorkerExternalDetailsInput,
-} from '../validators/external-profile.validator';
+} from '../validations/external-profile.validator';
 
 export async function createWorkerExternalProfile(
   workerId: number,
