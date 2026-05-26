@@ -12,6 +12,7 @@ import { Search, X, ChevronDown, Check, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { auth as authDict } from '@/dictionaries/ar.json';
 import FormBTN from '../form/form-btn';
+import { getAllLookupsAction } from '@/lib/actions/lookup';
 
 const { workerSkills: dict, common } = authDict.register;
 
@@ -51,12 +52,10 @@ export default function StepSkills({
   useEffect(() => {
     async function fetchLookups() {
       try {
-        const res = await fetch('/api/lookups');
-        const json = await res.json();
-        if (json.success && json.data?.skills) {
-          setAllSkills(json.data.skills);
-          if (json.data.skills.length > 0)
-            setExpandedCat(json.data.skills[0].id);
+        const res = await getAllLookupsAction();
+        if (res.success && res.data?.skills) {
+          setAllSkills(res.data.skills);
+          if (res.data.skills.length > 0) setExpandedCat(res.data.skills[0].id);
         }
       } catch (error) {
         console.error('Lookup fetch failed:', error);
