@@ -12,6 +12,37 @@ import {
   Instagram,
 } from 'lucide-react';
 import Breadcrumb from '@/components/breadcrumb';
+<<<<<<< HEAD
+import dictionary from '@/dictionaries/ar.json';
+
+const contactMethods = dictionary.contactUsPage.methods.map((method, idx) => ({
+  ...method,
+  icon:
+    idx === 0 ? (
+      <MessageCircle size={28} />
+    ) : idx === 1 ? (
+      <Mail size={28} />
+    ) : (
+      <MessageSquareShare size={28} />
+    ),
+  color:
+    idx === 0
+      ? 'group-hover:bg-green-600'
+      : idx === 1
+      ? 'group-hover:bg-teal-600'
+      : 'group-hover:bg-blue-600',
+  iconColor:
+    idx === 0
+      ? 'text-green-600'
+      : idx === 1
+      ? 'text-teal-600'
+      : 'text-blue-600',
+}));
+
+export default function SimpleContactPage() {
+  const t = dictionary.contactUsPage;
+
+=======
 
 const contactMethods = [
   {
@@ -41,6 +72,7 @@ const contactMethods = [
 ];
 
 export default function SimpleContactPage() {
+>>>>>>> develop
   return (
     <>
       <Breadcrumb />
@@ -54,11 +86,18 @@ export default function SimpleContactPage() {
               <Phone className="text-teal-600 w-8 h-8" />
             </div>
             <h1 className="text-3xl font-black text-gray-800 mb-4 tracking-tight">
+<<<<<<< HEAD
+              {t.pageTitle}
+            </h1>
+            <p className="text-gray-500 text-sm leading-relaxed max-w-md mx-auto">
+              {t.pageDescription}
+=======
               خلينا نسمع منك
             </h1>
             <p className="text-gray-500 text-sm leading-relaxed max-w-md mx-auto">
               سواء كان لديك اقتراح، مشكلة، أو ترغب في الانضمام إلينا كشريك، نحن
               هنا للاستماع إليك.
+>>>>>>> develop
             </p>
           </div>
 

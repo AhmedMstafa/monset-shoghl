@@ -1,6 +1,18 @@
 'use client';
 
 import Breadcrumb from '@/components/breadcrumb';
+<<<<<<< HEAD
+import dictionary from '@/dictionaries/ar.json';
+
+const termsSections = dictionary.termsPage.sections.map((section, idx) => ({
+  id: idx + 1,
+  ...section,
+}));
+
+export default function TermsPage() {
+  const t = dictionary.termsPage;
+
+=======
 
 const termsSections = [
   {
@@ -33,6 +45,7 @@ const termsSections = [
 ];
 
 export default function TermsPage() {
+>>>>>>> develop
   return (
     <>
       <Breadcrumb />
@@ -40,7 +53,11 @@ export default function TermsPage() {
         {/* Content */}
         <div className="max-w-5xl mx-auto px-6 py-10">
           <h1 className="text-3xl font-black text-gray-800 text-right mb-10 tracking-tight">
+<<<<<<< HEAD
+            {t.pageTitle}
+=======
             شروط الاستخدام
+>>>>>>> develop
           </h1>
 
           <div className="space-y-12">
@@ -70,7 +87,11 @@ export default function TermsPage() {
 
           <div className="mt-16 pt-8 border-t border-gray-200">
             <p className="text-gray-400 text-xs text-center">
+<<<<<<< HEAD
+              {t.updatedAt}
+=======
               آخر تحديث لهذه الشروط: 15 مايو 2026
+>>>>>>> develop
             </p>
           </div>
         </div>

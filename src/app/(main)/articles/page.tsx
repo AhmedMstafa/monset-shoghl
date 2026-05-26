@@ -3,6 +3,10 @@
 import { Clock, User, Tag, ArrowRight, Search, Sparkles } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import Breadcrumb from '@/components/breadcrumb';
+<<<<<<< HEAD
+import dictionary from '@/dictionaries/ar.json';
+=======
+>>>>>>> develop
 
 const articles = [
   {
@@ -44,6 +48,11 @@ const articles = [
 ];
 
 export default function ArticlesPage() {
+<<<<<<< HEAD
+  const t = dictionary.articlesPage;
+
+=======
+>>>>>>> develop
   return (
     <>
       <Breadcrumb />
@@ -51,17 +60,28 @@ export default function ArticlesPage() {
         <div className="bg-white border-b border-gray-100 pt-12 pb-16">
           <div className="max-w-5xl mx-auto px-6 text-right">
             <h1 className="text-3xl font-black text-gray-800 mb-2 tracking-tight">
+<<<<<<< HEAD
+              {t.pageTitle}
+            </h1>
+            <p className="text-gray-500 text-sm mb-10 opacity-80">
+              {t.pageDescription}
+=======
               المدونة والدروس
             </h1>
             <p className="text-gray-500 text-sm mb-10 opacity-80">
               مقالات تعليمية ونصائح من خبراء العمل الحر لمساعدتك على النجاح في
               مسيرتك المهنية.
+>>>>>>> develop
             </p>
 
             <div className="relative max-w-2xl ml-auto group">
               <Input
                 type="text"
+<<<<<<< HEAD
+                placeholder={t.searchPlaceholder}
+=======
                 placeholder="ابحث عن مقال أو موضوع..."
+>>>>>>> develop
                 className="w-full h-15 pr-14 pl-6 rounded-2xl border-gray-200 shadow-sm focus-visible:ring-teal-500 text-right text-sm transition-all group-hover:border-teal-200"
               />
               <Search className="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5 group-focus-within:text-teal-600 transition-colors" />
@@ -71,6 +91,20 @@ export default function ArticlesPage() {
 
         <div className="max-w-5xl mx-auto px-6 -mt-8">
           <div className="flex items-center gap-3 overflow-x-auto pb-6 mb-8 no-scrollbar justify-start md:justify-end flex-row-reverse">
+<<<<<<< HEAD
+            {t.categories.map((cat, i) => (
+              <button
+                key={i}
+                className={`px-6 py-2.5 rounded-full text-xs font-black transition-all whitespace-nowrap border ${
+                  i === 0
+                    ? 'bg-teal-600 text-white border-teal-600 shadow-lg shadow-teal-900/20'
+                    : 'bg-white text-gray-500 hover:bg-teal-50 hover:text-teal-600 border-gray-100'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+=======
             {['كل المقالات', 'برمجة', 'تصميم', 'تسويق', 'عمل حر', 'نصائح'].map(
               (cat, i) => (
                 <button
@@ -85,6 +119,7 @@ export default function ArticlesPage() {
                 </button>
               ),
             )}
+>>>>>>> develop
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
@@ -130,7 +165,11 @@ export default function ArticlesPage() {
                       <ArrowRight size={18} className="rotate-180" />
                     </div>
                     <span className="text-xs font-black text-gray-400 group-hover:text-teal-700 transition-colors">
+<<<<<<< HEAD
+                      {t.readMore}
+=======
                       اقرأ المقال كاملاً
+>>>>>>> develop
                     </span>
                   </div>
                 </div>
@@ -146,21 +185,36 @@ export default function ArticlesPage() {
             </div>
 
             <h2 className="text-2xl font-black text-gray-800 mb-3 relative z-10">
+<<<<<<< HEAD
+              {t.newsletterTitle}
+            </h2>
+            <p className="text-gray-500 text-sm mb-10 max-w-md leading-relaxed relative z-10">
+              {t.newsletterDescription}
+=======
               اشترك في النشرة البريدية
             </h2>
             <p className="text-gray-500 text-sm mb-10 max-w-md leading-relaxed relative z-10">
               احصل على إشعارات بأحدث المقالات، الدروس، والفرص الحصرية مباشرة في
               بريدك الإلكتروني.
+>>>>>>> develop
             </p>
 
             <div className="flex flex-col md:flex-row-reverse gap-4 w-full max-w-lg relative z-10">
               <input
                 type="email"
+<<<<<<< HEAD
+                placeholder={t.newsletterPlaceholder}
+                className="flex-[2] bg-gray-50 border-none rounded-2xl px-6 py-4 text-sm text-right focus:ring-2 focus:ring-teal-500 outline-none shadow-inner transition-all"
+              />
+              <button className="flex-1 bg-teal-600 text-white px-8 py-4 rounded-2xl font-black text-sm hover:bg-teal-700 transition-all shadow-xl shadow-teal-900/10 active:scale-95 whitespace-nowrap">
+                {t.newsletterButton}
+=======
                 placeholder="أدخل بريدك الإلكتروني"
                 className="flex-[2] bg-gray-50 border-none rounded-2xl px-6 py-4 text-sm text-right focus:ring-2 focus:ring-teal-500 outline-none shadow-inner transition-all"
               />
               <button className="flex-1 bg-teal-600 text-white px-8 py-4 rounded-2xl font-black text-sm hover:bg-teal-700 transition-all shadow-xl shadow-teal-900/10 active:scale-95 whitespace-nowrap">
                 اشترك الآن
+>>>>>>> develop
               </button>
             </div>
           </div>

@@ -3,6 +3,14 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Breadcrumb from '@/components/breadcrumb';
+<<<<<<< HEAD
+import dictionary from '@/dictionaries/ar.json';
+
+const faqs = dictionary.faqPage.faqs.map((faq, idx) => ({
+  id: idx + 1,
+  ...faq,
+}));
+=======
 
 const faqs = [
   {
@@ -30,6 +38,7 @@ const faqs = [
       'يمكنك الحصول على فاتورة رسمية لجميع تعاملاتك المالية من خلال الدخول إلى "حسابي"، ثم "العمليات المالية"، واختيار المشروع المطلوب والضغط على "تحميل الفاتورة" بصيغة PDF.',
   },
 ];
+>>>>>>> develop
 
 export default function FAQPage() {
   const [openId, setOpenId] = useState<number | null>(1);
@@ -38,12 +47,26 @@ export default function FAQPage() {
     setOpenId(openId === id ? null : id);
   };
 
+<<<<<<< HEAD
+  const t = dictionary.faqPage;
+
+=======
+>>>>>>> develop
   return (
     <div className="min-h-screen bg-[#f7f7f7] pb-20">
       <Breadcrumb />
 
       <div className="max-w-5xl mx-auto px-6 py-6">
         <h1 className="text-2xl font-bold text-gray-800 text-right mb-8">
+<<<<<<< HEAD
+          {t.pageTitle}
+        </h1>
+
+        <div className="space-y-0">
+          {t.faqs.map((faq) => (
+            <div
+              key={faq.question}
+=======
           الأسئلة الشائعة
         </h1>
 
@@ -51,6 +74,7 @@ export default function FAQPage() {
           {faqs.map((faq) => (
             <div
               key={faq.id}
+>>>>>>> develop
               className="border-b border-gray-200 last:border-b-0"
             >
               <button

@@ -9,6 +9,27 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import Breadcrumb from '@/components/breadcrumb';
+<<<<<<< HEAD
+import dictionary from '@/dictionaries/ar.json';
+
+const guarantees = dictionary.guaranteePage.items.map((item, idx) => ({
+  icon:
+    idx === 0 ? (
+      <Lock className="w-6 h-6" />
+    ) : idx === 1 ? (
+      <Scale className="w-6 h-6" />
+    ) : idx === 2 ? (
+      <UserCheck className="w-6 h-6" />
+    ) : (
+      <ShieldAlert className="w-6 h-6" />
+    ),
+  ...item,
+}));
+
+export default function RightsGuaranteePage() {
+  const t = dictionary.guaranteePage;
+
+=======
 
 const guarantees = [
   {
@@ -38,6 +59,7 @@ const guarantees = [
 ];
 
 export default function RightsGuaranteePage() {
+>>>>>>> develop
   return (
     <>
       <Breadcrumb />
@@ -45,11 +67,18 @@ export default function RightsGuaranteePage() {
         <div className="bg-white border-b border-gray-100 pt-10 pb-12">
           <div className="max-w-5xl mx-auto px-6 text-right">
             <h1 className="text-3xl font-black text-gray-800 mb-3 tracking-tight">
+<<<<<<< HEAD
+              {t.pageTitle}
+            </h1>
+            <p className="text-gray-500 text-sm leading-relaxed">
+              {t.pageDescription}
+=======
               ضمان حقوقك
             </h1>
             <p className="text-gray-500 text-sm leading-relaxed">
               نحن هنا لنضمن لك تجربة عمل احترافية وآمنة تماماً عبر أنظمة حماية
               متطورة.
+>>>>>>> develop
             </p>
           </div>
         </div>
@@ -61,6 +90,20 @@ export default function RightsGuaranteePage() {
                 <ShieldCheck className="w-8 h-8 text-white" />
               </div>
               <h2 className="text-2xl md:text-3xl font-bold mb-4 leading-tight">
+<<<<<<< HEAD
+                {t.heroTitle}
+              </h2>
+              <p className="text-teal-50 text-sm leading-relaxed mb-8 opacity-90">
+                {t.heroDescription}
+              </p>
+              <div className="flex flex-wrap gap-4 text-xs font-bold">
+                {t.heroBadges.map((badge, idx) => (
+                  <div key={idx} className="flex items-center gap-2 bg-black/20 px-5 py-2.5 rounded-full border border-white/10 backdrop-blur-md">
+                    <CheckCircle2 className="w-4 h-4 text-teal-300" />
+                    <span>{badge}</span>
+                  </div>
+                ))}
+=======
                 أمانك المالي والقانوني هو غايتنا الأولى
               </h2>
               <p className="text-teal-50 text-sm leading-relaxed mb-8 opacity-90">
@@ -76,6 +119,7 @@ export default function RightsGuaranteePage() {
                   <CheckCircle2 className="w-4 h-4 text-teal-300" />
                   <span>تحكيم عادل ومستقل</span>
                 </div>
+>>>>>>> develop
               </div>
             </div>
             <ShieldCheck className="absolute -left-16 -bottom-16 w-96 h-96 text-white/5 rotate-12 pointer-events-none group-hover:scale-110 transition-transform duration-700" />
@@ -106,6 +150,12 @@ export default function RightsGuaranteePage() {
             </div>
             <div className="text-right flex-1">
               <h4 className="text-gray-800 font-bold mb-2 text-lg">
+<<<<<<< HEAD
+                {t.tipTitle}
+              </h4>
+              <p className="text-gray-500 text-sm leading-relaxed">
+                {t.tipText}
+=======
                 نصيحة ذهبية لضمان حقك
               </h4>
               <p className="text-gray-500 text-sm leading-relaxed">
@@ -115,6 +165,7 @@ export default function RightsGuaranteePage() {
                 احرص على أن تكون جميع الاتفاقات، التعديلات، وعمليات تسليم
                 الملفات داخل صندوق المحادثة الخاص بالمنصة. التواصل خارج المنصة
                 يفقدك حقك التلقائي في الحماية والتحكيم المالي.
+>>>>>>> develop
               </p>
             </div>
           </div>
