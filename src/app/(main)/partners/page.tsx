@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { Handshake, ArrowLeft, ExternalLink, Sparkles } from 'lucide-react';
 import Breadcrumb from '@/components/breadcrumb';
-<<<<<<< HEAD
 import dictionary from '@/dictionaries/ar.json';
 
 const freelancePlatforms = dictionary.partnersPage.platforms;
@@ -11,40 +10,6 @@ const freelancePlatforms = dictionary.partnersPage.platforms;
 export default function PartnersPage() {
   const t = dictionary.partnersPage;
 
-=======
-
-const freelancePlatforms = [
-  {
-    name: 'Upwork',
-    url: 'https://www.upwork.com',
-    logo: '/images/upwork.png',
-    description:
-      'المنصة العالمية الرائدة للمشاريع الكبيرة والتعاقدات طويلة الأمد.',
-  },
-  {
-    name: 'مستقل - Mostaql',
-    url: 'https://mostaql.com',
-    logo: '/images/mostaql.png',
-    description:
-      'أكبر منصة عربية تجمع بين أصحاب المشاريع وأفضل المستقلين العرب.',
-  },
-  {
-    name: 'Freelancer',
-    url: 'https://www.freelancer.com',
-    logo: '/images/freelancer.png',
-    description: 'سوق عالمي ضخم للمسابقات والمشاريع في مختلف التخصصات.',
-  },
-  {
-    name: 'خمسات - Khamsat',
-    url: 'https://khamsat.com',
-    logo: '/images/khamsat.svg',
-    description:
-      'السوق العربي الأول لبيع وشراء الخدمات المصغرة بأسعار تبدأ من 5$.',
-  },
-];
-
-export default function PartnersPage() {
->>>>>>> develop
   return (
     <>
       <Breadcrumb />
@@ -52,18 +17,10 @@ export default function PartnersPage() {
         <div className="bg-white border-b border-gray-100 pt-10 pb-12">
           <div className="max-w-5xl mx-auto px-6 text-right">
             <h1 className="text-3xl font-black text-gray-800 mb-3 tracking-tight">
-<<<<<<< HEAD
               {t.pageTitle}
             </h1>
             <p className="text-gray-500 text-sm leading-relaxed">
               {t.pageDescription}
-=======
-              منصات موثوقة
-            </h1>
-            <p className="text-gray-500 text-sm leading-relaxed">
-              إليك قائمة بأبرز منصات العمل الحر لمساعدتك في توسيع نطاق عملك
-              المهني.
->>>>>>> develop
             </p>
           </div>
         </div>
@@ -109,18 +66,10 @@ export default function PartnersPage() {
               <Sparkles className="w-10 h-10 text-teal-500 opacity-50" />
             </div>
             <h3 className="text-gray-700 font-bold mb-2 text-lg">
-<<<<<<< HEAD
               {t.tipTitle}
             </h3>
             <p className="text-gray-500 text-sm max-w-2xl mx-auto leading-relaxed">
               {t.tipDescription}
-=======
-              نصيحة للمستقلين
-            </h3>
-            <p className="text-gray-500 text-sm max-w-2xl mx-auto leading-relaxed">
-              التواجد في أكثر من منصة يزيد من فرصك، لكن احرص دائماً على بناء
-              معرض أعمال (Portfolio) قوي وموحد يعكس مهاراتك الحقيقية.
->>>>>>> develop
             </p>
           </div>
 
@@ -128,29 +77,17 @@ export default function PartnersPage() {
             <div className="relative z-10">
               <Handshake className="w-16 h-16 mx-auto mb-6 opacity-80 group-hover:scale-110 transition-transform duration-500" />
               <h2 className="text-2xl md:text-3xl font-black mb-4 uppercase tracking-wide">
-<<<<<<< HEAD
                 {t.partnerCtaTitle}
               </h2>
               <p className="text-teal-50 text-sm max-w-xl mx-auto mb-10 opacity-90 leading-loose">
                 {t.partnerCtaDescription}
-=======
-                هل تملك منصة عمل حر؟
-              </h2>
-              <p className="text-teal-50 text-sm max-w-xl mx-auto mb-10 opacity-90 leading-loose">
-                نحن نرحب دائماً بالتعاون مع المنصات التي تخدم مجتمع المستقلين
-                العرب وتساهم في تطوير سوق العمل.
->>>>>>> develop
               </p>
               <Link
                 href="/contact"
                 className="inline-flex bg-white text-teal-600 px-12 py-4 rounded-2xl font-bold hover:bg-teal-50 transition-all shadow-lg active:scale-95 items-center gap-3 mx-auto"
               >
                 <ArrowLeft className="w-4 h-4 rotate-0" />
-<<<<<<< HEAD
                 {t.partnerCtaButton}
-=======
-                تواصل معنا للإضافة
->>>>>>> develop
               </Link>
             </div>
 
