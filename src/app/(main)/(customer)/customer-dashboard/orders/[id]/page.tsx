@@ -17,7 +17,7 @@ import { getPaymentByOrderId } from '@/lib/services/payment.service';
 import { getReviewForOrder } from '@/lib/services/review.service';
 import { auth } from '@/lib/auth';
 import { notFound, redirect } from 'next/navigation';
-import Link from 'next/link';
+import Link from '@/components/link';
 import OrderActions from '@/components/order-actions';
 import ProposalActions from '@/components/proposal-actions';
 import ReviewForm from '@/components/review-form';

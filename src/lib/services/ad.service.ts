@@ -202,6 +202,7 @@ export const AdService = {
             lastName: true,
             ratingQuality: true,
             user: { select: { image: true } },
+            reviews: { select: { rating: true } },
           },
         },
       },

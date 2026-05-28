@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/link';
 import { Handshake, ArrowLeft, ExternalLink, Sparkles } from 'lucide-react';
 import Breadcrumb from '@/components/breadcrumb';
 import dictionary from '@/dictionaries/ar.json';

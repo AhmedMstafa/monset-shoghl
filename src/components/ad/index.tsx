@@ -5,6 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { ad } from '@/dictionaries/ar.json';
+import { useRouter } from 'next/navigation';
 
 import { createAdWithAttachmentsSchema } from '@/lib/validations/ad.validator';
 import type {
@@ -33,8 +34,10 @@ import {
 } from '@/components/ui/select';
 
 import FileUploadGroup from '@/app/(auth)/register/_components/form/file-upload-group';
+import { Routs } from '@/constants/enums';
 
 export function AddAdForm({ categories = [] }: AddAdFormProps) {
+  const router = useRouter();
   const form = useForm<CreateAdWithAttachmentsInput>({
     resolver: zodResolver(createAdWithAttachmentsSchema),
     defaultValues: {
@@ -52,6 +55,7 @@ export function AddAdForm({ categories = [] }: AddAdFormProps) {
       if (result.success) {
         toast.success(ad.publishSuccess);
         form.reset();
+        router.push(Routs.ROOT);
       } else {
         toast.error(result.message || ad.dbError);
       }

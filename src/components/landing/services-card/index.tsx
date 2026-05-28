@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/link';
 import { Star, Clock, MapPin } from 'lucide-react';
 import { timeAgo } from '@/lib/utils';
 import type { ServiceCardProps } from '@/types/ui';

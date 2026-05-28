@@ -44,7 +44,7 @@ export default function NavItems() {
         {links.map(({ href, title }) => (
           <li key={href}>
             <Link
-              href={href}
+              href={`/${href}`}
               className="text-foreground/80 hover:text-primary transition-colors duration-300 text-sm lg:text-base font-medium relative py-2 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-primary after:transition-all hover:after:w-full"
             >
               {title}

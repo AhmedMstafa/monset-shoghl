@@ -2,7 +2,7 @@
 
 import { useEffect, useState, use } from 'react';
 import { useDispatch } from 'react-redux';
-import Link from 'next/link';
+import Link from '@/components/link';
 import { MapPin, Mail, Phone, CheckCircle, Clock } from 'lucide-react';
 import dictionary from '@/dictionaries/ar.json';
 import { workerPage } from '@/dictionaries/ar.json';
