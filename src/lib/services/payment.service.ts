@@ -7,54 +7,43 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: '2025-12-15.clover',
 });
 
-type CreatePaymentForOrderInput = {
-  orderId: number;
-  customerId: number;
-};
-
 export async function getPaymentByOrderId(orderId: number) {
-  return prisma.payment.findUnique({
-    where: { orderId },
-  });
+  return prisma.payment.findUnique({ where: { orderId } });
 }
 
 export async function createPaymentAndCheckoutSession({
   orderId,
   customerId,
-}: CreatePaymentForOrderInput) {
+}: {
+  orderId: number;
+  customerId: number;
+}) {
   const order = await prisma.order.findUnique({
     where: { id: orderId },
-    include: {
-      customer: true,
-      acceptedProposal: true,
+    select: {
+      id: true,
+      title: true,
+      customerId: true,
+      budget: true,
+      acceptedProposalId: true,
+      acceptedProposal: { select: { price: true } },
     },
   });
 
   if (!order) throw new Error('Order not found');
   if (order.customerId !== customerId) throw new Error('Unauthorized');
-  if (order.acceptedProposalId === null)
-    throw new Error('No accepted proposal');
+  if (!order.acceptedProposalId) throw new Error('No accepted proposal');
 
   const amount = order.budget ?? order.acceptedProposal?.price;
   if (!amount) throw new Error('Cannot determine payment amount');
 
-  const commissionRate = 0.1;
-  const platformFee = amount * commissionRate;
+  const platformFee = amount * 0.1;
   const workerAmount = amount - platformFee;
 
   const payment = await prisma.payment.upsert({
     where: { orderId },
-    create: {
-      orderId,
-      amount,
-      platformFee,
-      workerAmount,
-      currency: 'usd',
-    },
-    update: {
-      platformFee,
-      workerAmount,
-    },
+    create: { orderId, amount, platformFee, workerAmount, currency: 'usd' },
+    update: { platformFee, workerAmount },
   });
 
   const session = await stripe.checkout.sessions.create({
@@ -84,11 +73,7 @@ export async function createPaymentAndCheckoutSession({
     data: { stripeCheckoutSessionId: session.id },
   });
 
-  return {
-    sessionId: session.id,
-    url: session.url!,
-    paymentId: payment.id,
-  };
+  return { sessionId: session.id, url: session.url!, paymentId: payment.id };
 }
 
 export async function handleCheckoutCompleted(event: Stripe.Event) {
@@ -102,6 +87,7 @@ export async function handleCheckoutCompleted(event: Stripe.Event) {
   const orderId = Number(orderIdStr);
   const customerId = Number(customerIdStr);
 
+  // update الـ payment والـ order في transaction واحدة
   const order = await prisma.$transaction(async (tx) => {
     await tx.payment.update({
       where: { id: paymentId },
@@ -115,39 +101,38 @@ export async function handleCheckoutCompleted(event: Stripe.Event) {
     return tx.order.update({
       where: { id: orderId },
       data: { status: 'CLOSED' },
-      select: {
-        title: true,
-        acceptedProposal: {
-          select: { workerId: true },
-        },
-      },
+      select: { title: true, acceptedProposal: { select: { workerId: true } } },
     });
   });
 
   const workerId = order.acceptedProposal?.workerId;
 
-  // إضافة المبلغ لمحفظة الوركر
   if (workerId) {
-    const payment = await prisma.payment.findUnique({ where: { orderId } });
+    const payment = await prisma.payment.findUnique({
+      where: { orderId },
+      select: { workerAmount: true },
+    });
     const workerAmount = payment?.workerAmount ?? 0;
 
-    await creditWallet(
-      workerId,
-      workerAmount,
-      `مستحقات الأوردر "${order.title}"`,
-      orderId,
-    );
-
-    await NotificationService.create({
-      userId: workerId,
-      type: client.NotificationType.PAYMENT_SUCCEEDED,
-      title: 'تم إضافة المبلغ لمحفظتك 💰',
-      message: `تمت إضافة ${workerAmount.toFixed(2)} $ لمحفظتك مقابل الأوردر "${order.title}"`,
-      data: { orderId },
-    });
+    // إضافة للمحفظة وإشعار الـ worker في نفس الوقت
+    await Promise.all([
+      creditWallet(
+        workerId,
+        workerAmount,
+        `مستحقات الأوردر "${order.title}"`,
+        orderId,
+      ),
+      NotificationService.create({
+        userId: workerId,
+        type: client.NotificationType.PAYMENT_SUCCEEDED,
+        title: 'تم إضافة المبلغ لمحفظتك 💰',
+        message: `تمت إضافة ${workerAmount.toFixed(2)} $ لمحفظتك مقابل الأوردر "${order.title}"`,
+        data: { orderId },
+      }),
+    ]);
   }
 
-  await NotificationService.create({
+  void NotificationService.create({
     userId: customerId,
     type: client.NotificationType.PAYMENT_SUCCEEDED,
     title: 'تم الدفع بنجاح',

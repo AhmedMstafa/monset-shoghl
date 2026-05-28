@@ -3,7 +3,6 @@ import {
   UpdateWorkerProfileInput,
   WorkerProfileInput,
 } from '../validations/worker.validator';
-import { getReviewsForWorker } from './review.service';
 
 const COMPLETION_FIELDS: {
   key: string;
@@ -26,17 +25,17 @@ const COMPLETION_FIELDS: {
   { key: 'hasSocials', source: 'details', weight: 5 },
 ];
 
+// TOTAL_WEIGHT ثابت = 100 — حسبناه مرة واحدة بدل ما نحسبه كل call
+const TOTAL_WEIGHT = COMPLETION_FIELDS.reduce((s, f) => s + f.weight, 0);
+
 function calculateWorkerCompletionRate(
   profile: Record<string, unknown>,
   user: Record<string, unknown>,
   details: any[],
 ): number {
   let earned = 0;
-  let total = 0;
 
   for (const field of COMPLETION_FIELDS) {
-    total += field.weight;
-
     let isFilled = false;
 
     if (field.source === 'profile') {
@@ -51,23 +50,51 @@ function calculateWorkerCompletionRate(
     } else if (field.source === 'user') {
       const value = user[field.key];
       isFilled = value !== null && value !== undefined && value !== '';
-    } else if (field.source === 'details') {
-      // حقول مشتقة من الـ workerProfileDetails
-      if (field.key === 'hasSkills') {
-        isFilled = details.some((d) => d.skillId);
-      } else if (field.key === 'hasLanguages') {
+    } else {
+      if (field.key === 'hasSkills') isFilled = details.some((d) => d.skillId);
+      if (field.key === 'hasLanguages')
         isFilled = details.some((d) => d.languageId);
-      } else if (field.key === 'hasSocials') {
+      if (field.key === 'hasSocials')
         isFilled = details.some((d) => d.workerExternalProfiles?.profileUrl);
-      }
     }
 
     if (isFilled) earned += field.weight;
   }
 
-  return Math.round((earned / total) * 100);
+  return Math.round((earned / TOTAL_WEIGHT) * 100);
 }
 
+// ─── Shared include ──────────────────────────────────────────────────────────
+// بدل ما نكرر نفس الـ include في كل دالة
+const workerFullInclude = {
+  user: {
+    select: {
+      id: true,
+      email: true,
+      phone: true,
+      image: true,
+      isOnline: true,
+      fullName: true,
+      completionRate: true,
+      createdAt: true,
+    },
+  },
+  skills: true,
+  workerProfileDetails: {
+    include: {
+      skill: true,
+      subSkill: true,
+      language: true,
+      tag: true,
+      verification: true,
+      specialization: true,
+      portfolio: true,
+      workerExternalProfiles: true,
+    },
+  },
+} as const;
+
+// ─── createWorker ─────────────────────────────────────────────────────────────
 export async function createWorker(userId: number, data: WorkerProfileInput) {
   const user = await prisma.user.findUnique({
     where: { id: userId },
@@ -79,144 +106,90 @@ export async function createWorker(userId: number, data: WorkerProfileInput) {
   }
 
   const completionRate = calculateWorkerCompletionRate(
-    { ...data } as Record<string, unknown>,
+    data as Record<string, unknown>,
     user as Record<string, unknown>,
     [],
   );
 
-  await prisma.user.update({
-    where: { id: userId },
-    data: { completionRate },
-  });
-
-  return prisma.workerProfile.create({
-    data: {
-      ...data,
-      user: { connect: { id: userId } },
-    },
-    include: {
-      user: {
-        select: {
-          id: true,
-          entityType: true,
-          isOnline: true,
-          lastSeen: true,
-          createdAt: true,
-          completionRate: true,
+  // دمج الـ update والـ create في transaction واحدة بدل query منفصلة
+  const [, worker] = await prisma.$transaction([
+    prisma.user.update({ where: { id: userId }, data: { completionRate } }),
+    prisma.workerProfile.create({
+      data: { ...data, user: { connect: { id: userId } } },
+      include: {
+        user: {
+          select: {
+            id: true,
+            entityType: true,
+            isOnline: true,
+            lastSeen: true,
+            createdAt: true,
+            completionRate: true,
+          },
         },
       },
-    },
-  });
+    }),
+  ]);
+
+  return worker;
 }
 
+// ─── findWorkerById ───────────────────────────────────────────────────────────
 export async function findWorkerById(userId: number) {
-  return prisma.workerProfile.findFirst({
+  // findUnique أسرع من findFirst لأنه يستخدم الـ PK مباشرة
+  return prisma.workerProfile.findUnique({
     where: { userId },
-    include: {
-      user: {
-        select: {
-          id: true,
-          email: true,
-          phone: true,
-          image: true,
-          isOnline: true,
-          fullName: true,
-          completionRate: true,
-          createdAt: true,
-        },
-      },
-      skills: true,
-      workerProfileDetails: {
-        include: {
-          skill: true,
-          subSkill: true,
-          language: true,
-          tag: true,
-          verification: true,
-          specialization: true,
-          portfolio: true,
-          workerExternalProfiles: true,
-        },
-      },
-    },
+    include: workerFullInclude,
   });
 }
 
+// ─── getAllActiveWorkers ───────────────────────────────────────────────────────
+// المشكلة الكبيرة: كان بيعمل query منفصلة لكل worker لجلب reviews (N+1 problem)
+// الحل: جلب كل البيانات في query واحدة وحساب كل حاجة في الـ app layer
 export async function getAllActiveWorkers() {
   const workers = await prisma.workerProfile.findMany({
     where: { user: { accountStatus: 'ACTIVE' } },
     include: {
-      user: {
-        select: {
-          id: true,
-          email: true,
-          phone: true,
-          image: true,
-          isOnline: true,
-          fullName: true,
-          completionRate: true,
-          createdAt: true,
-        },
-      },
-      skills: true,
-      workerProfileDetails: {
-        include: {
-          skill: true,
-          subSkill: true,
-          language: true,
-          tag: true,
-          verification: true,
-          specialization: true,
-          portfolio: true,
-          workerExternalProfiles: true,
-        },
-      },
-      // جلب معرفات طلبات العروض المقبولة والمنجزة لحساب عدد الأشغال والعملاء الفريدين
+      ...workerFullInclude,
       proposals: {
-        where: {
-          status: 'ACCEPTED',
-          order: { status: 'CLOSED' },
-        },
+        where: { status: 'ACCEPTED', order: { status: 'CLOSED' } },
+        select: { order: { select: { customerId: true } } },
+      },
+      // جلب الـ reviews مع الـ workers في نفس الـ query بدل call منفصلة لكل worker
+      reviews: {
         select: {
-          order: {
-            select: {
-              customerId: true,
-            },
-          },
+          rating: true,
+          comment: true,
+          createdAt: true,
+          customer: { select: { firstName: true, lastName: true } },
+          order: { select: { title: true } },
         },
       },
     },
   });
 
-  // نقوم الآن بدمج وعمل Mapping لحساب العدادات والريفيوهات بشكل نظيف جداً وسريع
-  return Promise.all(
-    workers.map(async (worker) => {
-      // 1. حساب الأشغال المنجزة (عدد العروض المقبولة والمغلقة بنجاح)
-      const completedJobsCount = worker.proposals.length;
+  return workers.map((worker) => {
+    const { proposals, reviews, ...cleanWorkerProfile } = worker;
 
-      // 2. حساب عدد العملاء الفريدين بدون تكرار
-      const customerIds = worker.proposals
-        .map((p) => p.order?.customerId)
-        .filter(Boolean);
-      const totalClientsCount = new Set(customerIds).size;
+    const completedJobs = proposals.length;
+    const totalClients = new Set(
+      proposals.map((p) => p.order?.customerId).filter(Boolean),
+    ).size;
+    const averageRating = reviews.length
+      ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
+      : 0;
 
-      // 3. استدعاء السيرفس الخاصة بك لجلب المتوسط الحقيقي للتقييم والنجوم مباشرة لـ هذا المشتغل
-      const reviewData = await getReviewsForWorker(worker.userId);
-
-      // فصل كائن الـ proposals لتجنب إرسال بيانات إضافية غير مستخدمة إلى العميل
-      const { proposals, ...cleanWorkerProfile } = worker;
-
-      return {
-        ...cleanWorkerProfile,
-        completedJobs: completedJobsCount,
-        totalClients: totalClientsCount,
-        ratingQuality: reviewData.averageRating, // استخدام متوسط الريفيوهات الفعلي القادم من دالتك
-        reviewsList: reviewData.reviews, // قائمة التقييمات كاملة جاهزة للاستخدام
-      };
-    }),
-  );
+    return {
+      ...cleanWorkerProfile,
+      completedJobs,
+      totalClients,
+      ratingQuality: averageRating,
+      reviewsList: reviews,
+    };
+  });
 }
 
+// ─── updateWorker ─────────────────────────────────────────────────────────────
 export async function updateWorker(
   userId: number,
   data: UpdateWorkerProfileInput,
@@ -236,11 +209,7 @@ export async function updateWorker(
         },
       },
       workerProfileDetails: {
-        include: {
-          skill: true,
-          language: true,
-          workerExternalProfiles: true,
-        },
+        include: { skill: true, language: true, workerExternalProfiles: true },
       },
     },
   });
@@ -251,14 +220,12 @@ export async function updateWorker(
     updated.workerProfileDetails ?? [],
   );
 
-  await prisma.user.update({
-    where: { id: userId },
-    data: { completionRate },
-  });
+  await prisma.user.update({ where: { id: userId }, data: { completionRate } });
 
   return updated;
 }
 
+// ─── recalculateWorkerCompletion ──────────────────────────────────────────────
 export async function recalculateWorkerCompletion(userId: number) {
   const worker = await findWorkerById(userId);
   if (!worker) return;
@@ -269,14 +236,12 @@ export async function recalculateWorkerCompletion(userId: number) {
     worker.workerProfileDetails ?? [],
   );
 
-  await prisma.user.update({
-    where: { id: userId },
-    data: { completionRate },
-  });
+  await prisma.user.update({ where: { id: userId }, data: { completionRate } });
 
   return completionRate;
 }
 
+// ─── softDeleteWorker ─────────────────────────────────────────────────────────
 export async function softDeleteWorker(userId: number) {
   return prisma.user.update({
     where: { id: userId },

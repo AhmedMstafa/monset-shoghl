@@ -1,14 +1,21 @@
 import { prisma } from '@/lib/prisma';
 
+// ─── getOrCreateWallet ────────────────────────────────────────────────────────
 export async function getOrCreateWallet(workerId: number) {
   return prisma.wallet.upsert({
     where: { workerId },
     create: { workerId, balance: 0 },
     update: {},
-    include: { transactions: { orderBy: { createdAt: 'desc' } } },
+    include: {
+      transactions: {
+        orderBy: { createdAt: 'desc' },
+        take: 20, // pagination بدل ما تجيب كل الـ transactions
+      },
+    },
   });
 }
 
+// ─── getWalletByWorkerId ──────────────────────────────────────────────────────
 export async function getWalletByWorkerId(workerId: number) {
   return prisma.wallet.findUnique({
     where: { workerId },
@@ -21,27 +28,31 @@ export async function getWalletByWorkerId(workerId: number) {
   });
 }
 
+// ─── creditWallet ─────────────────────────────────────────────────────────────
+// دمج الـ upsert والـ transaction في $transaction واحدة لضمان consistency
 export async function creditWallet(
   workerId: number,
   amount: number,
   description: string,
   orderId?: number,
 ) {
-  const wallet = await prisma.wallet.upsert({
-    where: { workerId },
-    create: { workerId, balance: amount },
-    update: { balance: { increment: amount } },
-  });
+  return prisma.$transaction(async (tx) => {
+    const wallet = await tx.wallet.upsert({
+      where: { workerId },
+      create: { workerId, balance: amount },
+      update: { balance: { increment: amount } },
+    });
 
-  await prisma.walletTransaction.create({
-    data: {
-      walletId: wallet.id,
-      amount,
-      type: 'CREDIT',
-      description,
-      orderId: orderId ?? null,
-    },
-  });
+    await tx.walletTransaction.create({
+      data: {
+        walletId: wallet.id,
+        amount,
+        type: 'CREDIT',
+        description,
+        orderId: orderId ?? null,
+      },
+    });
 
-  return wallet;
+    return wallet;
+  });
 }
