@@ -23,24 +23,7 @@ import { toast } from 'sonner';
 import { uploadToCloudinary } from '@/lib/cloudinary';
 import Logout from '@/components/header/logout';
 import { Routs } from '@/constants/enums';
-
-export interface SidebarProps {
-  userType: 'customer' | 'worker';
-  profile: {
-    firstName: string;
-    lastName: string;
-    jobTitle?: string;
-    city?: string;
-    country?: string;
-    completionRate?: number;
-    imageUrl?: string;
-    isOnline?: boolean;
-  };
-  onToggleAvailability?: () => Promise<{ success: boolean; message?: string }>;
-  onSaveImage?: (
-    url: string,
-  ) => Promise<{ success: boolean; message?: string }>;
-}
+import type { SidebarProps } from '@/types/profile';
 
 const CUSTOMER_BASE = '/customer-dashboard/profile';
 const WORKER_BASE = '/worker-dashboard/profile';

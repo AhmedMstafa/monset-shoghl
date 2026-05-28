@@ -2,6 +2,15 @@
 
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
+import type {
+  CustomerOrdersTabsProps,
+  CustomerOrdersEmptyStateProps,
+  OrderMetaProps,
+  InProgressCardProps,
+  OpenOrderCardProps,
+  ClosedOrderCardProps,
+  Order,
+} from '@/types/orders';
 import dictionary from '@/dictionaries/ar.json';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -22,55 +31,21 @@ import {
 import { cn, timeAgo } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
-interface RequiredSkill {
-  skill?: { name: string } | null;
-  subSkill?: { name: string } | null;
-}
-
-interface Order {
-  id: number;
-  title: string;
-  description: string;
-  budget?: number | null;
-  expectedDuration?: string | null;
-  status: string;
-  createdAt: string;
-  customerId: number;
-  requiredSkills?: RequiredSkill[];
-  proposals?: { id: number }[];
-  delivery?: { id: number } | null;
-  payments?: { status: string } | null;
-  acceptedProposal?: {
-    worker: {
-      firstName: string;
-      lastName: string;
-      jobTitle?: string | null;
-      ratingQuality?: number;
-      user?: { image?: string | null };
-    };
-  } | null;
-  customer?: { city?: string | null; country?: string | null };
-}
-
-interface Props {
-  orders: {
-    inProgress: Order[];
-    open: Order[];
-    closed: Order[];
-  };
-}
-
-const t = dictionary.customerOrdersTabs as any;
+const t =
+  dictionary.customerOrdersTabs as (typeof dictionary)['customerOrdersTabs'];
 
 const TABS = [
   { id: 'inProgress', label: t.tabLabels.inProgress },
   { id: 'open', label: t.tabLabels.open },
   { id: 'closed', label: t.tabLabels.closed },
 ] as const;
+import type { OrdersTabId } from '@/types/orders';
 
-type TabId = (typeof TABS)[number]['id'];
+type TabId = OrdersTabId;
 
-export default function CustomerOrdersTabs({ orders }: Props) {
+export default function CustomerOrdersTabs({
+  orders,
+}: CustomerOrdersTabsProps) {
   const [activeTab, setActiveTab] = useState<TabId>('inProgress');
   const current: Order[] = orders[activeTab];
 
@@ -127,7 +102,7 @@ export default function CustomerOrdersTabs({ orders }: Props) {
   );
 }
 
-function EmptyState({ tab }: { tab: TabId }) {
+function EmptyState({ tab }: CustomerOrdersEmptyStateProps) {
   const msg: Record<TabId, string> = {
     inProgress: t.emptyStates.inProgress,
     open: t.emptyStates.open,
@@ -141,7 +116,7 @@ function EmptyState({ tab }: { tab: TabId }) {
   );
 }
 
-function OrderMeta({ order }: { order: Order }) {
+function OrderMeta({ order }: OrderMetaProps) {
   const skills = order.requiredSkills
     ?.map((s) => s.subSkill?.name ?? s.skill?.name)
     .filter(Boolean)
@@ -176,7 +151,7 @@ function OrderMeta({ order }: { order: Order }) {
   );
 }
 
-function InProgressCard({ order }: { order: Order }) {
+function InProgressCard({ order }: InProgressCardProps) {
   const router = useRouter();
   const w = order.acceptedProposal?.worker;
   const alreadyPaid = order.payments?.status === 'SUCCEEDED';
@@ -276,7 +251,7 @@ function InProgressCard({ order }: { order: Order }) {
   );
 }
 
-function OpenOrderCard({ order }: { order: Order }) {
+function OpenOrderCard({ order }: OpenOrderCardProps) {
   const router = useRouter();
   const proposalsCount = order.proposals?.length ?? 0;
 
@@ -339,7 +314,7 @@ function OpenOrderCard({ order }: { order: Order }) {
   );
 }
 
-function ClosedOrderCard({ order }: { order: Order }) {
+function ClosedOrderCard({ order }: ClosedOrderCardProps) {
   const alreadyPaid = order.payments?.status === 'SUCCEEDED';
 
   return (

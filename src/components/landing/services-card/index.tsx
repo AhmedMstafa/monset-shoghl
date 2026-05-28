@@ -2,25 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Star, Clock, MapPin } from 'lucide-react';
 import { timeAgo } from '@/lib/utils';
-
-interface ServiceCardProps {
-  ad: {
-    id: number;
-    title: string;
-    description: string;
-    price: number;
-    createdAt: string | Date;
-    attachments?: { url: string; type: string }[];
-    category?: { name: string };
-    worker?: {
-      firstName?: string;
-      lastName?: string;
-      city?: string;
-      user?: { image?: string };
-      reviews?: { rating: number }[];
-    };
-  };
-}
+import type { ServiceCardProps } from '@/types/ui';
 
 export default function ServiceCard({ ad }: ServiceCardProps) {
   const reviews = ad.worker?.reviews || [];

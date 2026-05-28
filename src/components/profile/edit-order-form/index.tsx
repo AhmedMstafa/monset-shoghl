@@ -8,12 +8,10 @@ import { useRouter } from 'next/navigation';
 import { useTransition, useState } from 'react';
 import { Loader2, Trash2, AlertTriangle, X } from 'lucide-react';
 
-import {
-  updateOrderSchema,
-  UpdateOrderInput,
-} from '@/lib/validations/order.validator';
+import { updateOrderSchema } from '@/lib/validations/order.validator';
 import { updateOrderAction, deleteOrderAction } from '@/lib/actions/order';
 import dictionary from '@/dictionaries/ar.json';
+import type { EditOrderFormProps, UpdateOrderInput } from '@/types/order';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -24,33 +22,8 @@ import {
 } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { InputGroup, InputGroupTextarea } from '@/components/ui/input-group';
-import z from 'zod';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
-interface Skill {
-  id: number;
-  name: string;
-  subSkills: { id: number; name: string }[];
-}
-
-interface Order {
-  id: number;
-  title: string;
-  description: string;
-  budget?: number | null;
-  expectedDuration?: string | null;
-  customerId: number;
-  requiredSkills?: {
-    skill?: { id: number; name: string } | null;
-    subSkill?: { id: number; name: string } | null;
-  }[];
-}
-
-interface EditOrderFormProps {
-  order: Order;
-  availableSkills: Skill[];
-}
-
 // ── Component ─────────────────────────────────────────────────────────────────
 export default function EditOrderForm({
   order,
@@ -72,8 +45,8 @@ export default function EditOrderForm({
   >(currentSkillId);
 
   const t = dictionary.editOrderForm;
-  const form = useForm<z.infer<typeof updateOrderSchema>>({
-    resolver: zodResolver(updateOrderSchema) as any,
+  const form = useForm<UpdateOrderInput>({
+    resolver: zodResolver(updateOrderSchema),
     defaultValues: {
       title: order.title,
       description: order.description,

@@ -21,55 +21,22 @@ import { getAllWorkersAction } from '@/lib/actions/worker';
 import { getAllLookupsAction } from '@/lib/actions/lookup';
 import Breadcrumb from '@/components/breadcrumb';
 
-interface WorkerDetailItem {
-  id: number;
-  skillId: number | null;
-  subSkillId: number | null;
-  skill?: { id: number; name: string } | null;
-}
+import type {
+  WorkerListItem,
+  ProgressBarProps,
+  StarsProps,
+  WorkerCardProps,
+  FilterSectionProps,
+  LookupSkillItem,
+} from '@/types/worker';
 
-interface WorkerType {
-  userId: number;
-  firstName: string;
-  lastName: string;
-  gender: 'MALE' | 'FEMALE';
-  nationality: string;
-  country: string;
-  city: string;
-  jobTitle: string;
-  bio: string;
-  completedJobs: number;
-  totalClients: number;
-  ratingQuality: number;
-  district: string | null;
-  skills?: { id: number; name: string }[];
-  workerProfileDetails?: WorkerDetailItem[];
-  user?: {
-    id: number;
-    email: string;
-    phone: string;
-    image: string | null;
-    isOnline: boolean;
-    fullName: string | null;
-    completionRate: number;
-    createdAt: Date;
-  };
-}
-
-interface LookupSkillItem {
-  id: number;
-  name: string;
-}
+// Use WorkerListItem and helper props from types
 
 function FilterSection({
   title,
   children,
   defaultOpen = true,
-}: {
-  title: string;
-  children: React.ReactNode;
-  defaultOpen?: boolean;
-}) {
+}: FilterSectionProps) {
   const [open, setOpen] = useState(defaultOpen);
   return (
     <div className="border-b border-slate-100 pb-5 mb-5 last:border-none last:pb-0 last:mb-0">
@@ -89,7 +56,7 @@ function FilterSection({
   );
 }
 
-function ProgressBar({ value }: { value: number }) {
+function ProgressBar({ value }: ProgressBarProps) {
   return (
     <div className="flex items-center gap-0.5" dir="ltr">
       {Array.from({ length: 10 }).map((_, i) => (
@@ -104,7 +71,7 @@ function ProgressBar({ value }: { value: number }) {
   );
 }
 
-function Stars({ rating }: { rating: number }) {
+function Stars({ rating }: StarsProps) {
   return (
     <div className="flex items-center gap-0.5" dir="ltr">
       <span className="text-slate-400 text-[11px] font-bold mr-1">
@@ -124,7 +91,7 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
-function WorkerCard({ worker }: { worker: WorkerType }) {
+function WorkerCard({ worker }: WorkerCardProps) {
   const name =
     worker.user?.fullName || `${worker.firstName} ${worker.lastName}`;
   const location = worker.district

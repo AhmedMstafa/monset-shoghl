@@ -19,10 +19,8 @@ import ar, { adsPage } from '@/dictionaries/ar.json';
 import { getAdDetailsAction, getSimilarAdsAction } from '@/lib/actions/ad';
 import { auth } from '@/lib/auth';
 import StartConversationButton from '@/components/messages/start-conversation-button';
-
-interface AdPageProps {
-  params: Promise<{ id: string }>;
-}
+import type { AdDetail, AdSummary } from '@/types/ad';
+import type { AdPageProps } from '@/types/page';
 
 export default async function AdPage({ params }: AdPageProps) {
   const adId = Number((await params).id);
@@ -36,15 +34,15 @@ export default async function AdPage({ params }: AdPageProps) {
     notFound();
   }
 
-  const ad = adRes.data as any;
+  const ad = adRes.data as AdDetail;
 
-  const similarRes = await getSimilarAdsAction(ad.categoryId, adId);
-  const similarAds = similarRes.data || [];
+  const similarRes = await getSimilarAdsAction(ad.categoryId ?? 0, adId);
+  const similarAds = (similarRes.data as AdSummary[]) || [];
 
   const reviews = ad.worker?.reviews || [];
   const avgRating = reviews.length
     ? (
-        reviews.reduce((s: number, r: any) => s + r.rating, 0) / reviews.length
+        reviews.reduce((s: number, r) => s + r.rating, 0) / reviews.length
       ).toFixed(1)
     : '0';
 
@@ -187,7 +185,7 @@ export default async function AdPage({ params }: AdPageProps) {
           </button>
         </div>
 
-        <SimilarAds ads={(similarAds as any) || []} />
+        <SimilarAds ads={similarAds} />
       </div>
     </div>
   );

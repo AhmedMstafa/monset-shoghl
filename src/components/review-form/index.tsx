@@ -5,13 +5,9 @@ import { Star, Send, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { createReviewAction } from '@/lib/actions/review';
 import dictionary from '@/dictionaries/ar.json';
+import type { ReviewFormProps } from '@/types/review';
 
-interface Props {
-  orderId: number;
-  workerName: string;
-}
-
-export default function ReviewForm({ orderId, workerName }: Props) {
+export default function ReviewForm({ orderId, workerName }: ReviewFormProps) {
   const t = dictionary.reviewForm;
   const [rating, setRating] = useState(0);
   const [hovered, setHovered] = useState(0);

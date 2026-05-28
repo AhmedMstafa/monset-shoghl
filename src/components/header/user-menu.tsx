@@ -13,14 +13,7 @@ import {
 import { Settings, User, LogOut } from 'lucide-react';
 import { header } from '@/dictionaries/ar.json';
 import Logout from './logout';
-
-interface UserMenuProps {
-  user: {
-    name?: string | null;
-    email?: string | null;
-    image?: string | null;
-  };
-}
+import type { UserMenuProps } from '@/types/user';
 
 export default async function UserMenu({ user }: UserMenuProps) {
   const session = await auth();

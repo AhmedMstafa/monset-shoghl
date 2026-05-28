@@ -3,12 +3,9 @@ import { getAllLookupsAction } from '@/lib/actions/lookup';
 import { getCustomerOrdersByStatusAction } from '@/lib/actions/order';
 import { redirect, notFound } from 'next/navigation';
 import dictionary from '@/dictionaries/ar.json';
+import type { EditOrderPageProps } from '@/types/page';
 
-interface Props {
-  params: Promise<{ id: string }>;
-}
-
-export default async function EditOrderPage({ params }: Props) {
+export default async function EditOrderPage({ params }: EditOrderPageProps) {
   const t = dictionary.editOrderPage;
   const { id } = await params;
   const orderId = parseInt(id);

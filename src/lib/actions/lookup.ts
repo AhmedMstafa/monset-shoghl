@@ -1,9 +1,22 @@
 'use server';
 
 import { getAllLookups } from '@/lib/services/lookup.service';
-import { ActionResponse } from '@/types/api';
+import type { ActionResponse } from '@/types/api';
 
-export async function getAllLookupsAction(): Promise<ActionResponse> {
+export async function getAllLookupsAction(): Promise<
+  ActionResponse<{
+    categories: Array<{ id: number; name: string }>;
+    skills: Array<{
+      id: number;
+      name: string;
+      subSkills: Array<{ id: number; name: string }>;
+    }>;
+    specializations: Array<{ id: number; name: string }>;
+    languages: Array<{ id: number; name: string }>;
+    tags: Array<{ id: number; name: string }>;
+    workerExternalProfiles: Array<{ logoUrl: string | null; platform: string }>;
+  }>
+> {
   try {
     const data = await getAllLookups();
 

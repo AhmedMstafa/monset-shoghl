@@ -6,6 +6,7 @@ import { RootState } from '@/redux/store';
 import { EntityType } from '@/constants/enums';
 import { auth as authDict } from '@/dictionaries/ar.json';
 
+import type { StepNavProps } from '@/types/register';
 import Form from '../form';
 import FormHeader from '../form/form-header';
 import FormBody from '../form/form-body';
@@ -16,12 +17,7 @@ import SelectionGroup from '../form/selection-group';
 const dict = authDict.register.entity;
 const { common } = authDict.register;
 
-export interface StepEntityProps {
-  onNext: () => void;
-  onPrev: () => void;
-}
-
-export default function StepEntityType({ onNext, onPrev }: StepEntityProps) {
+export default function StepEntityType({ onNext, onPrev }: StepNavProps) {
   const dispatch = useDispatch();
 
   const selected = useSelector(

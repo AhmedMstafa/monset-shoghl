@@ -1,15 +1,9 @@
 'use client';
 
 import React from 'react';
+import type { CustomLabelProps } from '@/types/register';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
-
-interface CustomLabelProps {
-  children: React.ReactNode;
-  subtitle?: string; // إضافة حقل الـ subtitle كاختياري
-  className?: string;
-  required?: boolean;
-}
 
 const FormLabel = ({
   children,

@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { auth } from '@/lib/auth';
-import { ActionResponse } from '@/types/api';
+import type { ActionResponse } from '@/types/api';
 import { NotificationService } from '@/lib/services/notification.service';
 
 export async function getMyNotificationsAction(options?: {

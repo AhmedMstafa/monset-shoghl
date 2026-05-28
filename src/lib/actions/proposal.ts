@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { auth } from '@/lib/auth';
-import { ActionResponse } from '@/types/api';
+import type { ActionResponse } from '@/types/api';
 import * as ProposalService from '@/lib/services/proposal.service';
 import { CreateProposalInput } from '../validations/proposal.validator';
 

@@ -15,33 +15,7 @@ import {
 import { cn } from '@/lib/utils';
 // تأكد من صحة مسار ملف الـ JSON في مشروعك
 import dictionary from '@/dictionaries/ar.json';
-
-type SubSkill = { id: number; name: string };
-type Skill = { id: number; name: string; subSkills: SubSkill[] };
-
-type Order = {
-  id: number;
-  title: string;
-  description: string;
-  budget: number | null;
-  expectedDuration: string | null;
-  status: string;
-  createdAt: string;
-  customerId: number;
-  customer: { firstName: string; lastName: string; image: string | null };
-  requiredSkills: {
-    skill: { id: number; name: string };
-    subSkill: { id: number; name: string } | null;
-  }[];
-  _count?: { proposals: number };
-};
-
-type Props = {
-  orders: Order[];
-  availableSkills: Skill[];
-  currentUserId: string | null;
-  accountType: 'CUSTOMER' | 'WORKER' | null;
-};
+import type { OrdersClientProps } from '@/types/orders';
 
 // دالة الوقت محتفظة بالمنطق الخاص بها، ويمكنك لاحقاً نقل نصوصها للـ JSON أيضاً
 function timeAgo(dateStr: string) {
@@ -63,7 +37,7 @@ export default function OrdersClient({
   availableSkills,
   currentUserId,
   accountType,
-}: Props) {
+}: OrdersClientProps) {
   const router = useRouter();
 
   // اختصار للوصول للنصوص

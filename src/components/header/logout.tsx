@@ -1,8 +1,9 @@
 import { LogOut } from 'lucide-react';
 import { header } from '@/dictionaries/ar.json';
 import { logoutAction } from '@/lib/actions/login';
+import type { LogoutProps } from '@/types/ui';
 
-export default function Logout({ route }: { route?: string }) {
+export default function Logout({ route }: LogoutProps) {
   const logoutWithRoute = logoutAction.bind(null, route);
 
   return (

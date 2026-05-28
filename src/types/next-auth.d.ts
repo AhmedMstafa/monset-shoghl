@@ -1,23 +1,23 @@
-import NextAuth, { DefaultSession } from 'next-auth';
-import { JWT } from 'next-auth/jwt';
-import { client } from '@/lib/prisma';
+import type { DefaultSession } from 'next-auth';
+import type { JWT } from 'next-auth/jwt';
+import type { AccountType } from '@/types/user';
 declare module 'next-auth' {
   interface Session {
     user: {
       id: string;
-      accountType: client.AccountType;
+      accountType: AccountType;
     } & DefaultSession['user'];
   }
 
   interface User {
-    accountType: client.AccountType;
+    accountType: AccountType;
   }
 }
 
 declare module 'next-auth/jwt' {
   interface JWT {
     id: string;
-    accountType: client.AccountType;
+    accountType: AccountType;
     image?: string | null;
     name?: string | null;
   }

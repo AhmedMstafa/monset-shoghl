@@ -28,12 +28,9 @@ import router from 'next/router';
 countriesIcons.registerLocale(arabicLocale);
 const ALL_COUNTRIES_STATIC = Country.getAllCountries();
 
-export default function CustomerLocation({
-  onPrev,
-}: {
-  onNext: () => void;
-  onPrev: () => void;
-}) {
+import type { CustomerLocationProps } from '@/types/register';
+
+export default function CustomerLocation({ onPrev }: CustomerLocationProps) {
   const dispatch = useDispatch();
   const [isPending, startTransition] = useTransition();
 

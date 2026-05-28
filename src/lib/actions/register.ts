@@ -4,7 +4,7 @@ import {
   MasterRegistrationInput,
   masterRegistrationSchema,
 } from '@/lib/validations/auth';
-import { ActionResponse } from '@/types/api';
+import type { ActionResponse } from '@/types/api';
 import { createUser, isUserExist } from '../services/user.service';
 import { createWorker } from '../services/worker.service';
 import { createCustomer } from '../services/customer.service';

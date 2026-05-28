@@ -8,19 +8,14 @@ import { startConversationAction } from '@/lib/actions/message';
 import { messages } from '@/dictionaries/ar.json';
 import { toast } from 'sonner';
 
-interface Props {
-  recipientId: number;
-  label?: string;
-  className?: string;
-  variant?: 'default' | 'outline' | 'ghost';
-}
+import type { StartConversationButtonProps } from '@/types/message';
 
 export default function StartConversationButton({
   recipientId,
   label = messages.startConversation,
   className,
   variant = 'outline',
-}: Props) {
+}: StartConversationButtonProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
@@ -31,8 +26,14 @@ export default function StartConversationButton({
         content: messages.greeting,
       });
 
-      if (res.success && res.data) {
-        router.push(`/messages?conv=${res.data.conversationId}`);
+      if (
+        res.success &&
+        res.data &&
+        typeof res.data === 'object' &&
+        'conversationId' in res.data
+      ) {
+        const data = res.data as { conversationId: string | number };
+        router.push(`/messages?conv=${data.conversationId}`);
       } else {
         toast.error(res.message || messages.startConversationFailed);
       }

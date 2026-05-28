@@ -6,9 +6,7 @@ import { Star, Clock } from 'lucide-react';
 import { timeAgo } from '@/lib/utils';
 import ar from '@/dictionaries/ar.json';
 
-interface SimilarAdsProps {
-  ads: any[];
-}
+import type { SimilarAdsProps } from '@/types/ui';
 
 export default function SimilarAds({ ads }: SimilarAdsProps) {
   if (!ads || ads.length === 0) return null;
@@ -23,10 +21,8 @@ export default function SimilarAds({ ads }: SimilarAdsProps) {
         {ads.map((ad) => {
           const avgRating = ad.worker.reviews.length
             ? (
-                ad.worker.reviews.reduce(
-                  (s: number, r: any) => s + r.rating,
-                  0,
-                ) / ad.worker.reviews.length
+                ad.worker.reviews.reduce((s: number, r) => s + r.rating, 0) /
+                ad.worker.reviews.length
               ).toFixed(1)
             : '0';
 

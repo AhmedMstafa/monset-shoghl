@@ -2,6 +2,7 @@ import { getPublicOrdersAction } from '@/lib/actions/order';
 import { auth } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import OrdersClient from '../../../components/order-client';
+import type { Order } from '@/types/orders';
 
 async function getSkills() {
   return prisma.skill.findMany({
@@ -18,18 +19,20 @@ export default async function OrdersPage() {
     getSkills(),
   ]);
 
-  const orders =
+  const orders: Order[] =
     response.success && response.data
-      ? response.data.map((order: any) => ({
+      ? (response.data as Order[]).map((order) => ({
           ...order,
           createdAt:
-            order.createdAt instanceof Date
-              ? order.createdAt.toISOString()
-              : order.createdAt,
+            typeof order.createdAt === 'string'
+              ? order.createdAt
+              : (order.createdAt as any)?.toISOString?.() ||
+                new Date(order.createdAt as any).toISOString(),
           updatedAt:
-            order.updatedAt instanceof Date
-              ? order.updatedAt.toISOString()
-              : order.updatedAt,
+            typeof order.updatedAt === 'string'
+              ? order.updatedAt
+              : (order.updatedAt as any)?.toISOString?.() ||
+                new Date(order.updatedAt as any).toISOString(),
         }))
       : [];
 

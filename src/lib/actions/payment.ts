@@ -6,7 +6,7 @@ import {
   createPaymentAndCheckoutSession,
   getPaymentByOrderId,
 } from '@/lib/services/payment.service';
-import { ActionResponse } from '@/types/api';
+import type { ActionResponse } from '@/types/api';
 
 export async function initiatePaymentAction(orderId: number) {
   const session = await auth();

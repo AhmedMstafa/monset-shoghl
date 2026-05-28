@@ -1,13 +1,14 @@
 'use client';
 
-import NextLink, { LinkProps as NextLinkProps } from 'next/link';
-import React, { FC, HTMLAttributes, useEffect, useRef, useState } from 'react';
-
-type CustomLinkProps = NextLinkProps & {
-  children: React.ReactNode;
-  href: string;
-  target?: string;
-} & HTMLAttributes<HTMLAnchorElement>;
+import NextLink from 'next/link';
+import {
+  type FC,
+  type HTMLAttributes,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
+import type { CustomLinkProps } from '@/types/link';
 
 const Link: FC<CustomLinkProps> = ({ children, href, ...rest }) => {
   const [prefetching, setPrefetching] = useState(false);

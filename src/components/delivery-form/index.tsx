@@ -4,10 +4,8 @@ import * as React from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import {
-  createDeliverySchema,
-  CreateDeliveryInput,
-} from '@/lib/validations/delivery.validator';
+import { createDeliverySchema } from '@/lib/validations/delivery.validator';
+import type { CreateDeliveryInput, DeliveryFormProps } from '@/types/delivery';
 import { createDeliveryAction } from '@/lib/actions/delivery.action';
 import { Button } from '@/components/ui/button';
 import {
@@ -20,11 +18,7 @@ import { InputGroup, InputGroupTextarea } from '@/components/ui/input-group';
 import FileUploadGroup from '@/app/(auth)/register/_components/form/file-upload-group';
 import { useRouter } from 'next/navigation';
 
-interface Props {
-  orderId: number;
-}
-
-export function DeliveryForm({ orderId }: Props) {
+export function DeliveryForm({ orderId }: DeliveryFormProps) {
   const router = useRouter();
 
   const form = useForm<CreateDeliveryInput>({

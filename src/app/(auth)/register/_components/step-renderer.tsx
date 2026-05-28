@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@/redux/store';
 import dict from '@/dictionaries/ar.json';
 
+import type { StepRendererProps } from '@/types/register';
 import StepPhone from './common/step-phone';
 import StepOtp from './common/step-otp';
 import StepAccountType from './common/account-type';
@@ -25,11 +26,6 @@ import CustomerLocation from './customer/step-location';
 
 import { RegistrationStep, AccountType, EntityType } from '@/constants/enums';
 import PhoneWrapper from '@/app/(auth)/register/_components/common/phone-wrapper';
-
-interface StepRendererProps {
-  currentStep: string;
-  goToStep: (step: string) => void;
-}
 
 export const StepRenderer = ({ currentStep, goToStep }: StepRendererProps) => {
   const { common } = dict.auth.register;

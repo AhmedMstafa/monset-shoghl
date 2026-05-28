@@ -1,5 +1,6 @@
 'use client';
 
+import type { StepNavProps } from '@/types/register';
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -21,15 +22,7 @@ import dictData from '@/dictionaries/ar.json';
 
 const { customerDetails: dict, errors: dictError } = dictData.auth.register;
 
-interface WorkerDetailsProps {
-  onNext: () => void;
-  onPrev: () => void;
-}
-
-export default function WorkerBasicDetails({
-  onNext,
-  onPrev,
-}: WorkerDetailsProps) {
+export default function WorkerBasicDetails({ onNext, onPrev }: StepNavProps) {
   const dispatch = useDispatch();
   const savedData = useSelector((state: RootState) => state.authRegistration);
 

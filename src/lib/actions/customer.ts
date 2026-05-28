@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { auth } from '@/lib/auth';
-import { ActionResponse } from '@/types/api';
+import type { ActionResponse } from '@/types/api';
 import {
   findCustomerById,
   updateCustomer,
@@ -14,7 +14,20 @@ import { updateUser } from '../services/user.service';
 const PROFILE_PATH = '/customer-dashboard/profile';
 
 // ── Get My Profile ────────────────────────────────────────────────────────────
-export async function getMyCustomerProfileAction(): Promise<ActionResponse> {
+export async function getMyCustomerProfileAction(): Promise<
+  ActionResponse<{
+    firstName: string;
+    lastName: string;
+    gender?: string | null;
+    nationality?: string | null;
+    country?: string | null;
+    city?: string | null;
+    district?: string | null;
+    nationalId?: string | null;
+    socialLinks?: Record<string, string> | null;
+    user: { email: string | null; phone: string | null };
+  }>
+> {
   const session = await auth();
 
   if (!session?.user || session.user.accountType !== 'CUSTOMER') {
@@ -31,7 +44,23 @@ export async function getMyCustomerProfileAction(): Promise<ActionResponse> {
 
     return {
       success: true,
-      data: profile,
+      data: {
+        firstName: profile.firstName,
+        lastName: profile.lastName,
+        gender: profile.gender,
+        nationality: profile.nationality,
+        country: profile.country,
+        city: profile.city,
+        district: profile.district,
+        nationalId: profile.nationalId,
+        socialLinks: profile.socialLinks
+          ? (profile.socialLinks as Record<string, string>)
+          : null,
+        user: {
+          email: profile.user.email,
+          phone: profile.user.phone,
+        },
+      },
       message: 'Profile fetched successfully.',
     };
   } catch {

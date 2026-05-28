@@ -3,6 +3,7 @@ import { auth } from '@/lib/auth';
 import { getMyCustomerProfileAction } from '@/lib/actions/customer';
 import { getWorkerProfileAction } from '@/lib/actions/worker';
 import EditProfileForm from '@/components/profile/edit-profile-form';
+import type { WorkerProfileDetail, WorkerDetail } from '@/types/worker';
 
 export default async function EditPage() {
   const session = await auth();
@@ -22,15 +23,15 @@ export default async function EditPage() {
           role: 'customer',
           firstName: p.firstName,
           lastName: p.lastName,
-          gender: p.gender,
-          nationality: p.nationality,
-          country: p.country,
-          city: p.city,
+          gender: (p.gender as 'MALE' | 'FEMALE' | undefined) || undefined,
+          nationality: p.nationality || '',
+          country: p.country || '',
+          city: p.city || '',
           district: p.district ?? null,
           nationalId: p.nationalId ?? null,
           socialLinks: p.socialLinks as Record<string, string> | null,
-          email: p.user.email,
-          phone: p.user.phone,
+          email: p.user?.email ?? undefined,
+          phone: p.user?.phone ?? undefined,
         }}
       />
     );
@@ -40,7 +41,8 @@ export default async function EditPage() {
     const result = await getWorkerProfileAction();
     if (!result.success || !result.data) redirect('/login');
 
-    const p = result.data;
+    const p = result.data as WorkerDetail;
+    const details = (p.workerProfileDetails ?? []) as WorkerProfileDetail[];
 
     return (
       <EditProfileForm
@@ -49,41 +51,56 @@ export default async function EditPage() {
           fullName: p.user?.fullName ?? '',
           firstName: p.firstName,
           lastName: p.lastName,
-          gender: p.gender,
-          nationality: p.nationality,
-          country: p.country,
-          city: p.city,
+          gender: (p.gender as 'MALE' | 'FEMALE' | undefined) || undefined,
+          nationality: p.nationality || '',
+          country: p.country || '',
+          city: p.city || '',
           district: p.district ?? null,
           nationalId: p.nationalId ?? null,
           jobTitle: p.jobTitle,
           bio: p.bio,
           socialLinks: null,
-          email: p.user?.email,
-          phone: p.user?.phone,
-          skills: p.workerProfileDetails
-            ?.filter((d: any) => d.skillId)
-            .map((d: any) => ({
+          email: p.user?.email ?? undefined,
+          phone: p.user?.phone ?? undefined,
+          skills: details
+            .filter(
+              (d): d is WorkerProfileDetail & { skill: { name: string } } =>
+                !!d.skillId && !!d.skill,
+            )
+            .map((d) => ({
               id: d.id,
-              skillId: d.skillId,
+              skillId: d.skillId ?? 0,
               name: d.skill?.name ?? '',
               level: d.skillProficiency ?? 1,
             })),
-          certifications: p.workerProfileDetails
-            ?.filter((d: any) => d.verificationId)
-            .map((d: any) => ({
+          certifications: details
+            .filter(
+              (
+                d,
+              ): d is WorkerProfileDetail & {
+                verification: { documentNumber?: string | null };
+              } => !!d.verificationId && !!d.verification,
+            )
+            .map((d) => ({
               name: d.verification?.documentNumber ?? '',
               level: 1,
               date: '',
             })),
-          languages: p.workerProfileDetails
-            ?.filter((d: any) => d.languageId)
-            .map((d: any) => ({
+          languages: details
+            .filter(
+              (d): d is WorkerProfileDetail & { language: { name: string } } =>
+                !!d.languageId && !!d.language,
+            )
+            .map((d) => ({
               name: d.language?.name ?? '',
               level: d.languageProficiency ?? 1,
             })),
-          portfolioUrls: p.workerProfileDetails
-            ?.filter((d: any) => d.portfolioId)
-            .map((d: any) => d.portfolio?.url ?? ''),
+          portfolioUrls: details
+            .filter(
+              (d): d is WorkerProfileDetail & { portfolio: { url: string } } =>
+                !!d.portfolioId && !!d.portfolio?.url,
+            )
+            .map((d) => d.portfolio?.url ?? ''),
         }}
       />
     );

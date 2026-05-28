@@ -7,11 +7,11 @@ import {
   clearCurrentWorker,
 } from '@/redux/features/worker-ui-slice';
 
-interface WorkerReduxInitializerProps {
-  worker: any;
-}
+import type { WorkerReduxInitializerProps } from '@/types/redux';
 
-export default function WorkerReduxInitializer({ worker }: { worker: any }) {
+export default function WorkerReduxInitializer({
+  worker,
+}: WorkerReduxInitializerProps) {
   const dispatch = useDispatch();
 
   useEffect(() => {

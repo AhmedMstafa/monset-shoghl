@@ -2,7 +2,8 @@
 
 import { revalidatePath } from 'next/cache';
 import { auth } from '@/lib/auth';
-import { ActionResponse } from '@/types/api';
+import type { ActionResponse } from '@/types/api';
+import type { WorkerDetail } from '@/types/worker';
 import { prisma } from '@/lib/prisma';
 import {
   findWorkerById,
@@ -26,7 +27,9 @@ import { getReviewsForWorker } from '../services/review.service';
 
 const PROFILE_PATH = '/worker-dashboard/profile';
 
-export async function getWorkerProfileAction(): Promise<ActionResponse> {
+export async function getWorkerProfileAction(): Promise<
+  ActionResponse<WorkerDetail>
+> {
   const session = await auth();
   if (!session?.user || session.user.accountType !== 'WORKER') {
     return { success: false, message: 'Unauthorized: Workers only.' };

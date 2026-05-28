@@ -6,10 +6,13 @@ import { Controller, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { ad } from '@/dictionaries/ar.json';
 
-import {
-  createAdWithAttachmentsSchema,
+import { createAdWithAttachmentsSchema } from '@/lib/validations/ad.validator';
+import type {
+  Category,
   CreateAdWithAttachmentsInput,
-} from '@/lib/validations/ad.validator';
+  AdAttachment,
+  AddAdFormProps,
+} from '@/types/ad';
 import { createAdAction } from '@/lib/actions/ad';
 
 import { Button } from '@/components/ui/button';
@@ -31,12 +34,7 @@ import {
 
 import FileUploadGroup from '@/app/(auth)/register/_components/form/file-upload-group';
 
-interface Category {
-  id: number;
-  name: string;
-}
-
-export function AddAdForm({ categories = [] }: { categories: Category[] }) {
+export function AddAdForm({ categories = [] }: AddAdFormProps) {
   const form = useForm<CreateAdWithAttachmentsInput>({
     resolver: zodResolver(createAdWithAttachmentsSchema),
     defaultValues: {

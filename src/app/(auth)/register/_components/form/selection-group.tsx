@@ -1,22 +1,9 @@
 'use client';
 
+import type { SelectionGroupProps } from '@/types/register';
 import React from 'react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
-
-interface Option<T> {
-  id: T;
-  label: string;
-  icon: string;
-}
-
-interface SelectionGroupProps<T> {
-  title: string;
-  description: string;
-  value: T | null;
-  onChange: (val: T) => void;
-  options: Option<T>[];
-}
 
 export default function SelectionGroup<T extends string>({
   title,

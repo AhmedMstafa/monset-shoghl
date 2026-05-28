@@ -1,11 +1,9 @@
 import Footer from '@/components/footer';
 import { ProgressBar } from '@/components/progress-bar';
 
-export default function AddNewLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+import type { LayoutProps } from '@/types/app';
+
+export default function AddNewLayout({ children }: Readonly<LayoutProps>) {
   return (
     <>
       {children}

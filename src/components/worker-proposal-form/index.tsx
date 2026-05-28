@@ -19,8 +19,12 @@ import {
   cancelProposalAction,
 } from '@/lib/actions/proposal';
 import dictionary from '@/dictionaries/ar.json';
+import type {
+  ProposalFormData,
+  WorkerProposalFormProps,
+} from '@/types/proposal';
 
-const getProposalSchema = (t: any) =>
+const getProposalSchema = (t: typeof dictionary.workerProposal) =>
   z.object({
     price: z
       .number({ message: t.validation.invalidPrice })
@@ -29,29 +33,12 @@ const getProposalSchema = (t: any) =>
     description: z.string().min(10, t.validation.descMin),
   });
 
-type ProposalFormData = z.infer<ReturnType<typeof getProposalSchema>>;
-
-type ExistingProposal = {
-  id: number;
-  price: number;
-  duration: string;
-  description: string;
-  status: 'PENDING' | 'ACCEPTED' | 'REJECTED' | 'CANCELLED';
-};
-
-type Props = {
-  orderId: number;
-  workerId: number;
-  orderStatus: string;
-  existingProposal: ExistingProposal | null;
-};
-
 export default function WorkerProposalForm({
   orderId,
   workerId,
   orderStatus,
   existingProposal,
-}: Props) {
+}: WorkerProposalFormProps) {
   const t = dictionary.workerProposal;
   const [isPending, startTransition] = React.useTransition();
   const [submitted, setSubmitted] = React.useState(false);

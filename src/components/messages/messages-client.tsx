@@ -15,35 +15,11 @@ import { cn } from '@/lib/utils';
 import { getMessagesAction, sendMessageAction } from '@/lib/actions/message';
 import { messages } from '@/dictionaries/ar.json';
 import { toast } from 'sonner';
-
-interface Conversation {
-  id: number;
-  otherUserId: number;
-  otherName: string;
-  otherImage: string | null;
-  otherJobTitle: string;
-  lastMessage: string;
-  lastMessageAt: string;
-  updatedAt: string;
-}
-
-interface Message {
-  id: number;
-  content: string;
-  senderId: number;
-  createdAt: string;
-  sender: {
-    id: number;
-    image: string | null;
-    workerProfile?: { firstName: string; lastName: string } | null;
-    customerProfile?: { firstName: string; lastName: string } | null;
-  };
-}
-
-interface Props {
-  conversations: Conversation[];
-  currentUserId: number;
-}
+import type {
+  MessageConversation,
+  MessageItem,
+  MessagesClientProps,
+} from '@/types/message';
 
 function timeAgo(dateStr: string) {
   const diffMs = Date.now() - new Date(dateStr).getTime();
@@ -60,10 +36,13 @@ function timeAgo(dateStr: string) {
 export default function MessagesClient({
   conversations,
   currentUserId,
-}: Props) {
-  const [convList, setConvList] = useState(conversations);
-  const [activeConv, setActiveConv] = useState<Conversation | null>(null);
-  const [messages_data, setMessages] = useState<Message[]>([]);
+}: MessagesClientProps) {
+  const [convList, setConvList] =
+    useState<MessageConversation[]>(conversations);
+  const [activeConv, setActiveConv] = useState<MessageConversation | null>(
+    null,
+  );
+  const [messages_data, setMessages] = useState<MessageItem[]>([]);
   const [input, setInput] = useState('');
   const [search, setSearch] = useState('');
   const [loadingMessages, setLoadingMessages] = useState(false);
@@ -75,12 +54,17 @@ export default function MessagesClient({
     c.otherName.toLowerCase().includes(search.toLowerCase()),
   );
 
-  async function openConversation(conv: Conversation) {
+  async function openConversation(conv: MessageConversation) {
     setActiveConv(conv);
     setLoadingMessages(true);
     const res = await getMessagesAction(conv.id);
-    if (res.success && res.data) {
-      setMessages(res.data.messages ?? []);
+    if (
+      res.success &&
+      res.data &&
+      typeof res.data === 'object' &&
+      'messages' in res.data
+    ) {
+      setMessages((res.data as { messages: MessageItem[] }).messages ?? []);
     }
     setLoadingMessages(false);
     setTimeout(() => inputRef.current?.focus(), 100);
@@ -96,7 +80,7 @@ export default function MessagesClient({
     setInput('');
 
     // optimistic update
-    const optimistic: Message = {
+    const optimistic: MessageItem = {
       id: Date.now(),
       content,
       senderId: currentUserId,

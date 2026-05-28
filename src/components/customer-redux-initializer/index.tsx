@@ -4,9 +4,7 @@ import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { setCurrentWorker } from '@/redux/features/worker-ui-slice';
 
-interface CustomerReduxInitializerProps {
-  customer: any;
-}
+import type { CustomerReduxInitializerProps } from '@/types/redux';
 
 export default function CustomerReduxInitializer({
   customer,

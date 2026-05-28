@@ -10,11 +10,9 @@ import QRCodeModal from '@/components/qr-code-modal';
 
 import WorkerReduxInitializer from '@/components/worker-redux-initializer';
 
-export default async function WorkerProfileLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+import type { LayoutProps } from '@/types/app';
+
+export default async function WorkerProfileLayout({ children }: LayoutProps) {
   const result = await getWorkerProfileAction();
 
   if (!result.success || !result.data) {

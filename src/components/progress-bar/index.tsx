@@ -1,10 +1,6 @@
 'use client';
 
-interface ProgressBarProps {
-  percentage?: number;
-  isStatic?: boolean;
-  height?: string;
-}
+import type { ProgressBarProps } from '@/types/ui';
 
 export const ProgressBar = ({
   percentage,

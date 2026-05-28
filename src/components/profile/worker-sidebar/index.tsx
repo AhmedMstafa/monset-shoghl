@@ -22,24 +22,7 @@ import {
 import { useRef, useState, useTransition } from 'react';
 import { toast } from 'sonner';
 import { uploadToCloudinary } from '@/lib/cloudinary';
-
-// ── Types ─────────────────────────────────────────────────────────────────────
-interface WorkerSidebarProps {
-  profile: {
-    firstName: string;
-    lastName: string;
-    jobTitle?: string;
-    city?: string;
-    country?: string;
-    completionRate?: number;
-    imageUrl?: string;
-    isOnline?: boolean;
-  };
-  onToggleAvailability?: () => Promise<{ success: boolean; message?: string }>;
-  onSaveImage?: (
-    url: string,
-  ) => Promise<{ success: boolean; message?: string }>;
-}
+import type { ProfileSidebarProps } from '@/types/profile';
 
 // ── Menu Items (worker) ───────────────────────────────────────────────────────
 const BASE_PATH = '/worker-dashboard/profile';
@@ -63,7 +46,7 @@ export default function WorkerSidebar({
   profile,
   onToggleAvailability,
   onSaveImage,
-}: WorkerSidebarProps) {
+}: ProfileSidebarProps) {
   const pathname = usePathname();
   const fileRef = useRef<HTMLInputElement>(null);
 

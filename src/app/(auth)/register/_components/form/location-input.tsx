@@ -1,5 +1,6 @@
 'use client';
 
+import type { LocationFieldsProps } from '@/types/register';
 import { useMemo, memo } from 'react';
 import { Country, City } from 'country-state-city';
 import { cn } from '@/lib/utils';
@@ -12,23 +13,6 @@ import {
 } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import FormInput from './form-input';
-
-interface LocationFieldsProps {
-  countryCode: string;
-  cityName: string;
-  district: string;
-  area?: string;
-  nationalityCode?: string;
-  showNationality?: boolean;
-  showArea?: boolean;
-  showDistrict?: boolean;
-  onCountryChange: (code: string, name: string) => void;
-  onCityChange: (name: string) => void;
-  onDistrictChange: (value: string) => void;
-  onAreaChange?: (value: string) => void;
-  onNationalityChange?: (code: string) => void;
-  errors?: any;
-}
 
 const arabicNames = new Intl.DisplayNames(['ar'], { type: 'region' });
 

@@ -4,7 +4,7 @@ import { auth } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import { createDelivery } from '@/lib/services/delivery.service';
 import { createDeliverySchema } from '@/lib/validations/delivery.validator';
-import { ActionResponse } from '@/types/api';
+import type { ActionResponse } from '@/types/api';
 
 export async function createDeliveryAction(
   orderId: number,

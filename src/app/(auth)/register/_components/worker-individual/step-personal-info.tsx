@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/redux/store';
 
+import type { StepNavProps } from '@/types/register';
 import Form from '../form';
 import FormHeader from '../form/form-header';
 import FormBody from '../form/form-body';
@@ -23,15 +24,7 @@ import { auth as authDict } from '@/dictionaries/ar.json';
 const dict = authDict.register.stepIndividualInfo;
 const v = authDict.register.validations;
 
-interface StepPersonalInfoProps {
-  onNext: () => void;
-  onPrev: () => void;
-}
-
-export default function StepPersonalInfo({
-  onNext,
-  onPrev,
-}: StepPersonalInfoProps) {
+export default function StepPersonalInfo({ onNext, onPrev }: StepNavProps) {
   const dispatch = useDispatch();
 
   const savedWorker = useSelector(
