@@ -29,9 +29,9 @@ export default function FAQPage() {
         </h1>
 
         <div className="space-y-0">
-          {t.faqs.map((faq) => (
+          {faqs.map((faq) => (
             <div
-              key={faq.question}
+              key={faq.id}
               className="border-b border-gray-200 last:border-b-0"
             >
               <button

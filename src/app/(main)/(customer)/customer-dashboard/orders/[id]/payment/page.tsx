@@ -12,16 +12,12 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import dictionary from '@/dictionaries/ar.json';
-
-type Props = {
-  params: Promise<{ id: string }>;
-  searchParams: Promise<{ payment?: string }>;
-};
+import type { OrderPaymentPageProps } from '@/types/page';
 
 export default async function OrderPaymentPage({
   params,
   searchParams,
-}: Props) {
+}: OrderPaymentPageProps) {
   const { id } = await params;
   const { payment } = await searchParams;
   const orderId = parseInt(id);
@@ -108,7 +104,7 @@ export default async function OrderPaymentPage({
         {!alreadyPaid && payment !== 'success' && (
           <div className="bg-white rounded-xl border border-[#EDF2F7] shadow-sm overflow-hidden">
             {/* Header */}
-            <div className="bg-gradient-to-l from-[#1ebba3]/10 to-transparent px-6 py-5 border-b border-[#EDF2F7]">
+            <div className="bg-linear-to-l from-[#1ebba3]/10 to-transparent px-6 py-5 border-b border-[#EDF2F7]">
               <div className="flex items-center gap-2 justify-end">
                 <div className="text-right">
                   <h1 className="text-[15px] font-bold text-[#2D3748]">

@@ -14,34 +14,7 @@ import {
 import { cn, timeAgo } from '@/lib/utils';
 import Image from 'next/image';
 import ar from '@/dictionaries/ar.json';
-
-type Category = { id: number; name: string };
-
-type Ad = {
-  id: number;
-  title: string;
-  description: string;
-  price: number | null;
-  createdAt: string;
-  category: Category | null;
-  attachments: { id: number; url: string; type: string }[];
-  worker: {
-    firstName: string;
-    lastName: string;
-    jobTitle: string;
-    country: string;
-    city: string;
-    user: { image: string | null; isOnline: boolean };
-    reviews: { rating: number }[];
-  };
-};
-
-type Props = {
-  ads: Ad[];
-  categories: Category[];
-  currentUserId: string | null;
-  accountType: 'CUSTOMER' | 'WORKER' | null;
-};
+import type { AdsClientProps } from '@/types/ad';
 
 function getAvgRating(reviews: { rating: number }[]) {
   if (!reviews.length) return 0;
@@ -50,7 +23,7 @@ function getAvgRating(reviews: { rating: number }[]) {
 
 const ITEMS_PER_PAGE = 8;
 
-export default function AdsClient({ ads, categories }: Props) {
+export default function AdsClient({ ads, categories }: AdsClientProps) {
   const router = useRouter();
 
   const [search, setSearch] = useState('');

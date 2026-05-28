@@ -17,10 +17,8 @@ import { auth } from '@/lib/auth';
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
 import dictionary from '@/dictionaries/ar.json';
-
-type Props = {
-  params: Promise<{ id: string }>;
-};
+import type { Order } from '@/types/orders';
+import type { PublicOrderPageProps } from '@/types/page';
 
 function timeAgo(dateStr: string | Date) {
   const t = dictionary.orderPage.time;
@@ -36,7 +34,9 @@ function timeAgo(dateStr: string | Date) {
   return `${t.before} ${Math.floor(diffDays / 30)} ${t.month}`;
 }
 
-export default async function PublicOrderPage({ params }: Props) {
+export default async function PublicOrderPage({
+  params,
+}: PublicOrderPageProps) {
   const { id } = await params;
   const orderId = parseInt(id);
   const t = dictionary;
@@ -208,7 +208,7 @@ export default async function PublicOrderPage({ params }: Props) {
                 {/* Skills */}
                 {order.requiredSkills?.length > 0 && (
                   <div className="flex flex-wrap gap-2 mb-4 justify-end">
-                    {order.requiredSkills.map((skillItem: any) => (
+                    {order.requiredSkills.map((skillItem) => (
                       <span
                         key={skillItem.id}
                         className="text-[#A0AEC0] text-[12px] hover:text-[#1ebba3] cursor-pointer transition-colors"
@@ -227,7 +227,7 @@ export default async function PublicOrderPage({ params }: Props) {
                     {t.orderPage.attachments}
                   </h4>
                   <div className="space-y-2">
-                    {order.attachments.map((file: any) => (
+                    {order.attachments.map((file) => (
                       <a
                         key={file.id}
                         href={file.fileUrl}

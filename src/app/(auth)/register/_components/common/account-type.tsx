@@ -6,6 +6,7 @@ import { RootState } from '@/redux/store';
 import { AccountType } from '@/constants/enums';
 import dict from '@/dictionaries/ar.json';
 
+import type { StepNavProps } from '@/types/register';
 import Form from '../form';
 import FormHeader from '../form/form-header';
 import FormBody from '../form/form-body';
@@ -15,15 +16,7 @@ import SelectionGroup from '../form/selection-group';
 
 const { accountType: dictAccount, common } = dict.auth.register;
 
-interface StepAccountTypeProps {
-  onNext: () => void;
-  onPrev: () => void;
-}
-
-export default function StepAccountType({
-  onNext,
-  onPrev,
-}: StepAccountTypeProps) {
+export default function StepAccountType({ onNext, onPrev }: StepNavProps) {
   const dispatch = useDispatch();
 
   const selected = useSelector(

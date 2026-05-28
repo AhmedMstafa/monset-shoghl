@@ -1,5 +1,6 @@
 'use client';
 
+import type { PhoneWrapperProps } from '@/types/register';
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/redux/store';
@@ -10,14 +11,6 @@ import {
   ConfirmationResult,
 } from 'firebase/auth';
 import { updateUserData } from '@/redux/features/auth-registration-slice';
-
-interface ChildWithResendProps {
-  onResend?: () => Promise<void>;
-}
-
-interface PhoneWrapperProps {
-  children: React.ReactElement<ChildWithResendProps>;
-}
 
 export default function PhoneWrapper({ children }: PhoneWrapperProps) {
   const dispatch = useDispatch();

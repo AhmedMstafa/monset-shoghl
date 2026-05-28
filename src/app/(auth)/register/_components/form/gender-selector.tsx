@@ -1,13 +1,8 @@
 'use client';
 
+import type { GenderSelectorProps } from '@/types/register';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-
-interface GenderSelectorProps {
-  value: string;
-  onChange: (value: string) => void;
-  label?: string;
-}
 
 const GenderSelector = ({
   value,

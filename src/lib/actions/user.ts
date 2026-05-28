@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { auth } from '@/lib/auth';
-import { ActionResponse } from '@/types/api';
+import type { ActionResponse } from '@/types/api';
 import { updateUser } from '@/lib/services/user.service';
 
 export async function toggleAvailabilityAction(

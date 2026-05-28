@@ -1,8 +1,9 @@
 // src/store/features/worker-ui-slice.ts
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import type { WorkerDetail } from '@/types/worker';
 
 interface WorkerUiState {
-  currentWorker: any | null;
+  currentWorker: WorkerDetail | null;
   showQRModal: boolean;
 }
 
@@ -15,7 +16,7 @@ const workerUiSlice = createSlice({
   name: 'workerUi',
   initialState,
   reducers: {
-    setCurrentWorker: (state, action: PayloadAction<any>) => {
+    setCurrentWorker: (state, action: PayloadAction<WorkerDetail | null>) => {
       state.currentWorker = action.payload;
     },
     clearCurrentWorker: (state) => {

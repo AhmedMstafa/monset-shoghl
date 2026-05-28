@@ -1,5 +1,6 @@
 'use client';
 
+import type { StepNavProps } from '@/types/register';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { updateUserData } from '@/redux/features/auth-registration-slice';
@@ -19,15 +20,7 @@ import dictData from '@/dictionaries/ar.json';
 
 const { customerDetails: t, errors: te } = dictData.auth.register;
 
-interface CustomerDetailsProps {
-  onNext: () => void;
-  onPrev: () => void;
-}
-
-export default function CustomerDetails({
-  onNext,
-  onPrev,
-}: CustomerDetailsProps) {
+export default function CustomerDetails({ onNext, onPrev }: StepNavProps) {
   const dispatch = useDispatch();
   const savedData = useSelector((state: RootState) => state.authRegistration);
 

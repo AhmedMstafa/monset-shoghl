@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { ConfirmationResult } from 'firebase/auth';
+import type { StepOtpProps } from '@/types/register';
 import dict from '@/dictionaries/ar.json';
 
 import Form from '../form';
@@ -14,14 +14,6 @@ import { Routs } from '@/constants/enums';
 import Link from '@/components/link';
 
 const otpDict = dict.auth.register.otp;
-
-interface StepOtpProps {
-  onNext: () => void;
-  onPrev: () => void;
-  phoneNumber: string;
-  confirmationResult: ConfirmationResult | null;
-  onResend?: () => Promise<void>;
-}
 
 export default function StepOtp({
   onNext,

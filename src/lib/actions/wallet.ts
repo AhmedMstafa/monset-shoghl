@@ -2,7 +2,7 @@
 
 import { auth } from '@/lib/auth';
 import { getWalletByWorkerId } from '@/lib/services/wallet.service';
-import { ActionResponse } from '@/types/api';
+import type { ActionResponse } from '@/types/api';
 
 export async function getWalletAction(): Promise<ActionResponse> {
   const session = await auth();

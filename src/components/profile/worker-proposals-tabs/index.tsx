@@ -19,45 +19,13 @@ import {
 } from 'lucide-react';
 import { cn, timeAgo } from '@/lib/utils';
 import { cancelProposalAction } from '@/lib/actions/proposal';
-
-interface CustomerSnippet {
-  firstName: string;
-  lastName: string;
-  city?: string | null;
-  country?: string | null;
-  user?: { image?: string | null };
-}
-
-interface ProposalWithOrder {
-  id: number;
-  price: number;
-  duration: string;
-  description: string;
-  status: string;
-  createdAt: string;
-  order: {
-    id: number;
-    title: string;
-    description: string;
-    budget?: number | null;
-    expectedDuration?: string | null;
-    status: string;
-    delivery?: { id: number } | null;
-    requiredSkills?: {
-      skill?: { name: string } | null;
-      subSkill?: { name: string } | null;
-    }[];
-    customer?: CustomerSnippet;
-  };
-}
-
-interface Props {
-  proposals: {
-    inProgress: ProposalWithOrder[];
-    pending: ProposalWithOrder[];
-    closed: ProposalWithOrder[];
-  };
-}
+import type {
+  ProposalWithOrder,
+  WorkerProposalsTabsProps,
+  ProposalTabId,
+  ProposalEmptyStateProps,
+  ProposalCardProps,
+} from '@/types/proposal';
 
 const t = dictionary.workerProposalsTabs;
 
@@ -67,9 +35,11 @@ const TABS = [
   { id: 'closed', label: t.tabLabels.closed },
 ] as const;
 
-type TabId = (typeof TABS)[number]['id'];
+type TabId = ProposalTabId;
 
-export default function WorkerProposalsTabs({ proposals }: Props) {
+export default function WorkerProposalsTabs({
+  proposals,
+}: WorkerProposalsTabsProps) {
   const [activeTab, setActiveTab] = useState<TabId>('inProgress');
   const current = proposals[activeTab];
 
@@ -124,7 +94,7 @@ export default function WorkerProposalsTabs({ proposals }: Props) {
   );
 }
 
-function EmptyState({ tab }: { tab: TabId }) {
+function EmptyState({ tab }: ProposalEmptyStateProps) {
   const msg: Record<TabId, string> = {
     inProgress: t.emptyStates.inProgress,
     pending: t.emptyStates.pending,
@@ -138,13 +108,7 @@ function EmptyState({ tab }: { tab: TabId }) {
   );
 }
 
-function ProposalCard({
-  proposal,
-  tab,
-}: {
-  proposal: ProposalWithOrder;
-  tab: TabId;
-}) {
+function ProposalCard({ proposal, tab }: ProposalCardProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 

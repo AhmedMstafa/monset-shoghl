@@ -1,13 +1,9 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
+import type { FileUploadGroupProps } from '@/types/register';
 import { Plus, X, Loader2 } from 'lucide-react';
 import { uploadToCloudinary } from '@/lib/cloudinary';
-
-interface FileUploadGroupProps {
-  label: string;
-  onUrlsChange: (urls: string[]) => void;
-}
 
 export default function FileUploadGroup({
   label,

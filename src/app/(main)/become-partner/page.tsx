@@ -82,7 +82,7 @@ export default function BecomePartnerPage() {
                   {b.title}
                 </h3>
                 <p className="text-gray-400 text-sm leading-relaxed">
-                  {b.desc}
+                  {b.description}
                 </p>
               </div>
             ))}

@@ -1,10 +1,6 @@
-export default function Form({
-  children,
-  onSubmit,
-}: {
-  children: React.ReactNode;
-  onSubmit?: (e: React.FormEvent) => void;
-}) {
+import type { RegisterFormProps } from '@/types/register';
+
+export default function Form({ children, onSubmit }: RegisterFormProps) {
   return (
     <form
       onSubmit={onSubmit}

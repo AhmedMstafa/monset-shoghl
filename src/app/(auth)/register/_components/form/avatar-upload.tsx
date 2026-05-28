@@ -1,14 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import type { AvatarUploadProps } from '@/types/register';
 import Image from 'next/image';
 import { Camera, Loader2 } from 'lucide-react';
 import { uploadToCloudinary } from '@/lib/cloudinary';
-
-interface AvatarUploadProps {
-  initialImage?: string;
-  onImageChange: (url: string) => void;
-}
 
 export default function AvatarUpload({
   initialImage,

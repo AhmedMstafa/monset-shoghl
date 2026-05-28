@@ -1,6 +1,6 @@
 'use server';
 
-import { ActionResponse } from '@/types/api';
+import type { ActionResponse } from '@/types/api';
 import { signIn, signOut } from '@/lib/auth';
 import { AuthError } from 'next-auth';
 import { Routs } from '@/constants/enums';

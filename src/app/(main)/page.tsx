@@ -6,10 +6,11 @@ import { getAllAdsAction } from '@/lib/actions/ad';
 import Link from '@/components/link';
 import { Routs } from '@/constants/enums';
 import { landing } from '@/dictionaries/ar.json';
+import type { AdSummary } from '@/types/ad';
 
 export default async function LandingPage() {
   const res = await getAllAdsAction();
-  const ads = ((res?.data as any[]) || []).slice(0, 4);
+  const ads = ((res?.data as AdSummary[]) || []).slice(0, 4);
 
   return (
     <div className="min-h-screen bg-white">
@@ -25,7 +26,7 @@ export default async function LandingPage() {
 
       <section className="py-16 bg-white">
         <div className="container mx-auto px-6 max-w-5xl text-center">
-          <div className="relative w-full h-auto aspect-[16/9] max-w-4xl mx-auto">
+          <div className="relative w-full h-auto aspect-video max-w-4xl mx-auto">
             <Image
               src="/images/how-it-works-section.png"
               alt={landing.howItWorks.imageAlt}
@@ -50,7 +51,7 @@ export default async function LandingPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {ads.map((ad: any) => (
+            {ads.map((ad) => (
               <ServiceCard key={ad.id} ad={ad} />
             ))}
           </div>

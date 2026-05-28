@@ -1,5 +1,6 @@
 'use client';
 
+import type { StepPhoneProps } from '@/types/register';
 import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { updateUserData } from '@/redux/features/auth-registration-slice';
@@ -28,7 +29,7 @@ declare global {
 
 const { phone: phoneDict } = dict.auth.register;
 
-export default function StepPhone({ onNext }: { onNext: () => void }) {
+export default function StepPhone({ onNext }: StepPhoneProps) {
   const [value, setValue] = useState<string | undefined>();
   const [acceptedTerms, setAcceptedTerms] = useState<boolean>(false);
   const [loading, setLoading] = useState(false);

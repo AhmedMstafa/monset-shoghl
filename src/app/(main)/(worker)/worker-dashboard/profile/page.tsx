@@ -15,18 +15,27 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import dictionary from '@/dictionaries/ar.json';
+import type { WorkerDetail, WorkerProfileDetail } from '@/types/worker';
+
+type InfoRow = {
+  icon: typeof Mail | typeof Phone | typeof MapPin | null;
+  label: string;
+  value?: string | null;
+  ltr?: boolean;
+};
+
+import type {
+  WorkerProfileSectionCardProps,
+  StarRowProps,
+  VerifyItemProps,
+} from '@/types/worker';
 
 function SectionCard({
   title,
   children,
   emptyMessage,
   isEmpty = false,
-}: {
-  title: string;
-  children?: React.ReactNode;
-  emptyMessage?: string;
-  isEmpty?: boolean;
-}) {
+}: WorkerProfileSectionCardProps) {
   return (
     <Card className="p-6 border-none shadow-sm rounded-2xl bg-white" dir="rtl">
       <h2 className="font-bold text-slate-700 text-sm mb-1">{title}</h2>
@@ -49,7 +58,7 @@ function SectionCard({
   );
 }
 
-function StarRow({ value, max = 5 }: { value: number; max?: number }) {
+function StarRow({ value, max = 5 }: StarRowProps) {
   const filled = Math.min(Math.round(value), max);
   return (
     <div className="flex gap-0.5">
@@ -66,7 +75,7 @@ function StarRow({ value, max = 5 }: { value: number; max?: number }) {
   );
 }
 
-function VerifyItem({ text, verified }: { text: string; verified: boolean }) {
+function VerifyItem({ text, verified }: VerifyItemProps) {
   return (
     <div className="flex items-center justify-end gap-2 text-sm text-slate-600">
       <span>{text}</span>
@@ -109,19 +118,35 @@ export default async function WorkerProfilePage() {
   const result = await getWorkerProfileAction();
   if (!result.success || !result.data) redirect('/login');
 
-  const worker = result.data as any;
+  const worker = result.data as WorkerDetail;
   const user = worker.user;
-  const details = (worker.workerProfileDetails ?? []) as any[];
+  const details = (worker.workerProfileDetails ?? []) as WorkerProfileDetail[];
 
-  const skills = details.filter((d) => d.skillId !== null && d.skill);
+  const skills = details.filter(
+    (d): d is WorkerProfileDetail & { skill: { name: string } } =>
+      d.skillId !== null && !!d.skill,
+  );
   const certifications = details.filter(
-    (d) =>
+    (
+      d,
+    ): d is WorkerProfileDetail & {
+      verification: { type: string; documentNumber?: string | null };
+    } =>
       d.verificationId !== null &&
-      d.verification &&
+      !!d.verification &&
       d.verification.type === 'FREELANCE_DOCUMENT',
   );
-  const languages = details.filter((d) => d.languageId !== null && d.language);
-  const badges = details.filter((d) => d.tagId !== null && d.tag);
+  const languages = details.filter(
+    (d): d is WorkerProfileDetail & { language: { name: string } } =>
+      d.languageId !== null && !!d.language,
+  );
+  const badges = details.filter(
+    (
+      d,
+    ): d is WorkerProfileDetail & {
+      tag: { name: string; imageUrl?: string | null };
+    } => d.tagId !== null && !!d.tag,
+  );
 
   const extProfiles = details
     .filter((d) => d.workerExternalProfiles?.profileUrl)
@@ -163,7 +188,7 @@ export default async function WorkerProfilePage() {
                       ? t.female
                       : null,
               },
-            ] as any[]
+            ] as InfoRow[]
           )
             .filter((row) => row.value)
             .map((row, i) => (
@@ -203,7 +228,7 @@ export default async function WorkerProfilePage() {
         emptyMessage={t.addSkillsHint}
       >
         <div className="flex flex-wrap gap-2">
-          {skills.map((d: any) => (
+          {skills.map((d) => (
             <span
               key={d.id}
               className="border border-[#26aba4] text-[#26aba4] text-xs px-4 py-1.5 rounded-lg font-medium"
@@ -225,7 +250,7 @@ export default async function WorkerProfilePage() {
         emptyMessage={t.addCertificationsHint}
       >
         <div className="space-y-3">
-          {certifications.map((d: any) => (
+          {certifications.map((d) => (
             <div key={d.id} className="flex items-center justify-between">
               <StarRow value={Math.round(d.skillProficiency ?? 3)} />
               <span className="text-sm text-slate-600 font-medium">
@@ -246,7 +271,7 @@ export default async function WorkerProfilePage() {
         emptyMessage={t.addLanguagesHint}
       >
         <div className="space-y-3">
-          {languages.map((d: any) => (
+          {languages.map((d) => (
             <div key={d.id} className="flex items-center justify-between">
               <StarRow value={Math.round(d.languageProficiency ?? 3)} />
               <span className="text-sm text-slate-600 font-medium">
@@ -277,7 +302,7 @@ export default async function WorkerProfilePage() {
           emptyMessage={t.badgesEmpty}
         >
           <div className="flex flex-wrap gap-3">
-            {badges.map((d: any) => (
+            {badges.map((d) => (
               <div key={d.id} className="flex flex-col items-center gap-1">
                 <div className="w-12 h-12 rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
                   {d.tag?.imageUrl ? (

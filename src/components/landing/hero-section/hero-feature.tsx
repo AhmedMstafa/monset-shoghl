@@ -1,9 +1,4 @@
-import { LucideIcon } from 'lucide-react';
-
-interface HeroFeatureProps {
-  Icon: LucideIcon;
-  text: string;
-}
+import type { HeroFeatureProps } from '@/types/ui';
 
 export default function HeroFeature({ Icon, text }: HeroFeatureProps) {
   return (

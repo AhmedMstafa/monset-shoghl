@@ -1,14 +1,12 @@
 'use client';
 
+import type { AvailabilityToggleProps } from '@/types/profile';
+
 export function AvailabilityToggle({
   initialStatus = false,
   isAvailable,
   onToggle,
-}: {
-  initialStatus?: boolean;
-  isAvailable?: boolean;
-  onToggle?: () => void;
-}) {
+}: AvailabilityToggleProps) {
   const active = isAvailable ?? initialStatus;
 
   return (

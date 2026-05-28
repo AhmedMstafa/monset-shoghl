@@ -13,6 +13,10 @@ import {
   CheckCheck,
   Clock,
 } from 'lucide-react';
+import type {
+  Notification,
+  NotificationsListProps,
+} from '@/types/notification';
 import { cn, timeAgo } from '@/lib/utils';
 import { toast } from 'sonner';
 import {
@@ -21,24 +25,9 @@ import {
   deleteNotificationAction,
 } from '@/lib/actions/notification';
 
-interface Notification {
-  id: string;
-  type: string;
-  title: string;
-  message: string;
-  isRead: boolean;
-  createdAt: string;
-  data?: Record<string, any> | null;
-}
-
-interface NotificationsListProps {
-  notifications: Notification[];
-  unreadCount: number;
-}
-
 function getNotificationLink(
   type: string,
-  data?: Record<string, any> | null,
+  data?: Notification['data'],
 ): string | null {
   if (!data) return null;
   switch (type) {
@@ -79,7 +68,8 @@ function getTypeDot(type: string): string {
   return 'bg-slate-400';
 }
 
-const t = dictionary.notificationsList as any;
+const t =
+  dictionary.notificationsList as (typeof dictionary)['notificationsList'];
 
 export default function NotificationsList({
   notifications: initialNotifications,

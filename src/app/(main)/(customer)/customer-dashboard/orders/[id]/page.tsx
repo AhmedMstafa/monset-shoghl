@@ -22,16 +22,13 @@ import OrderActions from '@/components/order-actions';
 import ProposalActions from '@/components/proposal-actions';
 import ReviewForm from '@/components/review-form';
 import dictionary from '@/dictionaries/ar.json';
-
-type Props = {
-  params: Promise<{ id: string }>;
-  searchParams: Promise<{ payment?: string }>;
-};
+import type { Order, ProposalSummary } from '@/types/orders';
+import type { CustomerOrderPageProps } from '@/types/page';
 
 export default async function CustomerOrderPage({
   params,
   searchParams,
-}: Props) {
+}: CustomerOrderPageProps) {
   const t = dictionary.orderPage;
   const tp = dictionary.proposals;
 
@@ -46,14 +43,22 @@ export default async function CustomerOrderPage({
 
   const customerId = parseInt(session.user.id);
 
-  const [order, proposals, delivery, existingPayment, existingReview] =
-    await Promise.all([
-      OrderService.findOrderById(orderId),
-      ProposalService.getOrderProposals(orderId),
-      DeliveryService.getDeliveryByOrderId(orderId),
-      getPaymentByOrderId(orderId),
-      getReviewForOrder(orderId),
-    ]);
+  const [
+    orderResponse,
+    proposalsResponse,
+    delivery,
+    existingPayment,
+    existingReview,
+  ] = await Promise.all([
+    OrderService.findOrderById(orderId),
+    ProposalService.getOrderProposals(orderId),
+    DeliveryService.getDeliveryByOrderId(orderId),
+    getPaymentByOrderId(orderId),
+    getReviewForOrder(orderId),
+  ]);
+
+  const order = orderResponse as Order | null;
+  const proposals = proposalsResponse as ProposalSummary[];
 
   if (!order) return notFound();
 
@@ -211,27 +216,27 @@ export default async function CustomerOrderPage({
                 <p className="text-[#718096] leading-[1.9] text-[13px] mb-8 whitespace-pre-wrap">
                   {order.description}
                 </p>
-                {order.requiredSkills?.length > 0 && (
+                {order.requiredSkills && order.requiredSkills.length > 0 && (
                   <div className="flex flex-wrap gap-2 mb-4 justify-end">
-                    {order.requiredSkills.map((skillItem: any) => (
+                    {order.requiredSkills.map((skillItem) => (
                       <span
                         key={skillItem.id}
                         className="text-[#A0AEC0] text-[12px] hover:text-[#1ebba3] cursor-pointer transition-colors"
                       >
-                        {skillItem.skill?.name} ,
+                        {skillItem.skill?.name ?? skillItem.subSkill?.name} ,
                       </span>
                     ))}
                   </div>
                 )}
               </div>
 
-              {order.attachments?.length > 0 && (
+              {order.attachments && order.attachments.length > 0 && (
                 <div className="bg-[#FBFDFD] px-8 py-5 border-t border-[#F7FAFC]">
                   <h4 className="text-[13px] font-bold mb-3 text-[#4A5568]">
                     {t.content.attachmentsTitle}
                   </h4>
                   <div className="space-y-2">
-                    {order.attachments.map((file: any) => (
+                    {order.attachments.map((file) => (
                       <a
                         key={file.id}
                         href={file.fileUrl}
@@ -344,7 +349,7 @@ export default async function CustomerOrderPage({
                 </div>
               ) : (
                 <div className="space-y-4">
-                  {proposals.map((bid: any) => (
+                  {proposals.map((bid) => (
                     <div
                       key={bid.id}
                       className={`bg-white rounded-md border shadow-sm p-6 transition-all ${bid.status === 'ACCEPTED' ? 'border-[#1ebba3]/40' : 'border-[#EDF2F7]'}`}

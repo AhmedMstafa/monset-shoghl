@@ -5,11 +5,7 @@ import Link from 'next/link';
 import { useDispatch } from 'react-redux';
 import { setQRModalOpen } from '@/redux/features/worker-ui-slice';
 import dictionary from '@/dictionaries/ar.json';
-interface TopActionNavbarProps {
-  backLink?: string;
-  shareLink?: string;
-  settingsLink?: string;
-}
+import type { TopActionNavbarProps } from '@/types/ui';
 
 export default function TopActionNavbar({ shareLink }: TopActionNavbarProps) {
   const dispatch = useDispatch();

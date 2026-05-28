@@ -21,7 +21,8 @@ export const createAdSchema = z.object({
   categoryId: z
     .number({ message: 'Price must be a valid number' })
     .int()
-    .describe('Please select a category'),
+    .describe('Please select a category')
+    .optional(),
 
   isActive: z.boolean().default(true).optional(),
 });

@@ -19,12 +19,12 @@ import Link from 'next/link';
 import WorkerProposalForm from '@/components/worker-proposal-form';
 import { DeliveryForm } from '@/components/delivery-form';
 import dictionary from '@/dictionaries/ar.json';
+import type { Order, ProposalSummary } from '@/types/orders';
+import type { WorkerOrderPageProps } from '@/types/page';
 
-type Props = {
-  params: Promise<{ id: string }>;
-};
-
-export default async function WorkerOrderPage({ params }: Props) {
+export default async function WorkerOrderPage({
+  params,
+}: WorkerOrderPageProps) {
   const t = dictionary.workerOrderPage;
   const paymentT = dictionary.paymentPage;
   const { id } = await params;
@@ -38,17 +38,20 @@ export default async function WorkerOrderPage({ params }: Props) {
 
   const workerId = parseInt(session.user.id);
 
-  const [order, allProposals, delivery, payment] = await Promise.all([
-    OrderService.findOrderById(orderId),
-    ProposalService.getOrderProposals(orderId),
-    DeliveryService.getDeliveryByOrderId(orderId),
-    getPaymentByOrderId(orderId),
-  ]);
+  const [orderResponse, allProposalsResponse, delivery, payment] =
+    await Promise.all([
+      OrderService.findOrderById(orderId),
+      ProposalService.getOrderProposals(orderId),
+      DeliveryService.getDeliveryByOrderId(orderId),
+      getPaymentByOrderId(orderId),
+    ]);
+
+  const order = orderResponse as Order | null;
+  const allProposals = allProposalsResponse as ProposalSummary[];
 
   if (!order) return notFound();
 
-  const myProposal =
-    allProposals.find((p: any) => p.workerId === workerId) ?? null;
+  const myProposal = allProposals.find((p) => p.workerId === workerId) ?? null;
 
   const proposalsCount = allProposals.length;
 
@@ -272,12 +275,12 @@ export default async function WorkerOrderPage({ params }: Props) {
                 </p>
                 {order.requiredSkills?.length > 0 && (
                   <div className="flex flex-wrap gap-2 mb-4 justify-end">
-                    {order.requiredSkills.map((skillItem: any) => (
+                    {order.requiredSkills.map((skillItem) => (
                       <span
                         key={skillItem.id}
                         className="text-[#A0AEC0] text-[12px] hover:text-[#1ebba3] cursor-pointer transition-colors"
                       >
-                        {skillItem.skill?.name} ,
+                        {skillItem.subSkill?.name ?? skillItem.skill?.name} ,
                       </span>
                     ))}
                   </div>
@@ -290,7 +293,7 @@ export default async function WorkerOrderPage({ params }: Props) {
                     {t.projectCard.attachments}
                   </h4>
                   <div className="space-y-2">
-                    {order.attachments.map((file: any) => (
+                    {order.attachments.map((file) => (
                       <a
                         key={file.id}
                         href={file.fileUrl}

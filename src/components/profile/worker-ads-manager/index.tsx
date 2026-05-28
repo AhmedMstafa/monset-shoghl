@@ -19,36 +19,21 @@ import {
 import { cn, timeAgo } from '@/lib/utils';
 import { deleteAdAction } from '@/lib/actions/ad';
 import { toast } from 'sonner';
+import type {
+  WorkerAd,
+  WorkerAdsManagerProps,
+  EmptyAdsProps,
+  WorkerAdCardProps,
+} from '@/types/ad';
 
 const t = dictionary.workerAdsManager;
 
-interface Ad {
-  id: number;
-  title: string;
-  description: string;
-  price?: number | null;
-  isActive: boolean;
-  createdAt: string;
-  category?: { name: string } | null;
-  attachments?: { url: string; type: string }[];
-  worker?: {
-    firstName: string;
-    lastName: string;
-    city?: string | null;
-    country?: string | null;
-    ratingQuality?: number;
-    user?: { image?: string | null };
-  };
-}
-
-interface Props {
-  ads: Ad[];
-}
-
 // ─────────────────────────────────────────────────────────────────────────────
-export default function WorkerAdsManager({ ads: initialAds }: Props) {
+export default function WorkerAdsManager({
+  ads: initialAds,
+}: WorkerAdsManagerProps) {
   const router = useRouter();
-  const [ads, setAds] = useState<Ad[]>(initialAds);
+  const [ads, setAds] = useState<WorkerAd[]>(initialAds);
 
   return (
     <div className="space-y-5" dir="rtl">
@@ -84,7 +69,7 @@ export default function WorkerAdsManager({ ads: initialAds }: Props) {
   );
 }
 
-function EmptyAds({ onAdd }: { onAdd: () => void }) {
+function EmptyAds({ onAdd }: EmptyAdsProps) {
   return (
     <div className="flex flex-col items-center justify-center py-24 gap-4 text-slate-400">
       <InboxIcon size={40} strokeWidth={1.2} />
@@ -100,13 +85,7 @@ function EmptyAds({ onAdd }: { onAdd: () => void }) {
   );
 }
 
-function AdCard({
-  ad,
-  onDeleted,
-}: {
-  ad: Ad;
-  onDeleted: (id: number) => void;
-}) {
+function AdCard({ ad, onDeleted }: WorkerAdCardProps) {
   const router = useRouter();
   const [isPendingDelete, startDelete] = useTransition();
 

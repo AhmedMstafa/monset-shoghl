@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { auth } from '@/lib/auth';
-import { ActionResponse } from '@/types/api';
+import type { ActionResponse } from '@/types/api';
 import {
   getUserConversations,
   getConversationMessages,
@@ -57,7 +57,11 @@ export async function sendMessageAction(
 
   try {
     const userId = parseInt(session.user.id);
-    const message = await sendMessage(conversationId, userId, parsed.data.content);
+    const message = await sendMessage(
+      conversationId,
+      userId,
+      parsed.data.content,
+    );
 
     revalidatePath('/messages');
     revalidatePath(`/messages/${conversationId}`);
@@ -68,9 +72,10 @@ export async function sendMessageAction(
   }
 }
 
-export async function startConversationAction(
-  formData: { recipientId: number; content: string },
-): Promise<ActionResponse> {
+export async function startConversationAction(formData: {
+  recipientId: number;
+  content: string;
+}): Promise<ActionResponse> {
   const session = await auth();
   if (!session?.user) return { success: false, message: 'Unauthorized' };
 

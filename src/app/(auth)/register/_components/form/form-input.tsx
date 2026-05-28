@@ -1,18 +1,10 @@
 import React, { useState, ElementType } from 'react';
+import type { FormInputProps } from '@/types/register';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils'; // هنستخدمها فقط لدمج الكلاسات الخارجية
 import { Eye, EyeOff, LucideIcon } from 'lucide-react';
-
-interface FormInputProps extends React.ComponentPropsWithRef<'input'> {
-  label: string;
-  error?: string;
-  required?: boolean;
-  multiline?: boolean;
-  icon?: LucideIcon;
-  rows?: number;
-}
 
 export default function FormInput({
   label,

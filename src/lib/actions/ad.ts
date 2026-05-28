@@ -5,11 +5,13 @@ import { AdService } from '@/lib/services/ad.service';
 import { revalidatePath } from 'next/cache';
 import {
   createAdWithAttachmentsSchema,
-  CreateAdWithAttachmentsInput,
   updateAdSchema,
+} from '@/lib/validations/ad.validator';
+import type {
+  CreateAdWithAttachmentsInput,
   UpdateAdInput,
 } from '@/lib/validations/ad.validator';
-import { ActionResponse } from '@/types/api';
+import type { ActionResponse } from '@/types/api';
 
 export async function createAdAction(
   formData: CreateAdWithAttachmentsInput,

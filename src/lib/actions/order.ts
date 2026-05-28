@@ -8,7 +8,7 @@ import {
   UpdateOrderInput,
 } from '@/lib/validations/order.validator';
 import * as OrderService from '@/lib/services/order.service';
-import { ActionResponse } from '@/types/api';
+import type { ActionResponse } from '@/types/api';
 import { auth } from '../auth';
 import { client } from '../prisma';
 

@@ -2,6 +2,13 @@
 
 import { useState, useTransition } from 'react';
 import { useForm, useWatch, Controller, useFieldArray } from 'react-hook-form';
+import type {
+  Control,
+  FieldErrors,
+  UseFormRegister,
+  UseFormSetValue,
+  UseFormWatch,
+} from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Card } from '@/components/ui/card';
@@ -18,6 +25,14 @@ import {
   Languages,
   Image as ImageIcon,
 } from 'lucide-react';
+import type {
+  CustomerFormValues,
+  CustomerProfile,
+  EditProfileFormProps,
+  Lookups,
+  WorkerFormValues,
+  WorkerProfile,
+} from '@/types/profile';
 
 import dictionary from '@/dictionaries/ar.json';
 import { updateCustomerProfileAction } from '@/lib/actions/customer';
@@ -37,33 +52,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-
-interface SubSkill {
-  id: number;
-  name: string;
-}
-interface SkillItem {
-  id: number;
-  name: string;
-  subSkills: SubSkill[];
-}
-interface LookupItem {
-  id: number;
-  name: string;
-}
-interface ExternalProfileItem {
-  platform: string;
-  logoUrl?: string | null;
-}
-
-interface Lookups {
-  categories?: LookupItem[];
-  skills?: SkillItem[];
-  languages?: LookupItem[];
-  specializations?: LookupItem[];
-  tags?: LookupItem[];
-  workerExternalProfiles?: ExternalProfileItem[];
-}
 
 const socialLinksSchema = z.object({
   khamsat: z.string().optional(),
@@ -155,77 +143,16 @@ const workerSchema = z.object({
   socialLinks: socialLinksSchema.optional(),
 });
 
-type CustomerFormValues = z.infer<typeof customerSchema>;
-type WorkerFormValues = z.infer<typeof workerSchema>;
+import type {
+  SectionCardProps,
+  StarRatingProps,
+  SkillTagProps,
+  PersonalInfoSectionProps,
+  CustomerFormProps,
+  WorkerFormProps,
+} from '@/types/profile';
 
-type BaseProfile = {
-  firstName: string;
-  lastName: string;
-  gender: 'MALE' | 'FEMALE';
-  nationality: string;
-  country: string;
-  city: string;
-  district?: string | null;
-  nationalId?: string | null;
-  socialLinks?: Record<string, string> | null;
-  email?: string;
-  phone?: string;
-};
-
-type CustomerProfile = BaseProfile & { role: 'customer' };
-
-type WorkerProfile = BaseProfile & {
-  role: 'worker';
-  fullName?: string;
-  categoryId?: number;
-  jobTitle?: string;
-  bio?: string;
-  skills?: {
-    id?: number;
-    skillId?: number;
-    subSkillId?: number;
-    name: string;
-    level: number;
-  }[];
-  certifications?: {
-    id?: number;
-    name: string;
-    level: number;
-  }[];
-  languages?: {
-    id?: number;
-    languageId?: number;
-    name: string;
-    level: number;
-  }[];
-  badges?: {
-    id?: number;
-    tagId?: number;
-    name: string;
-  }[];
-  externalProfiles?: {
-    id?: number;
-    detailId?: number;
-    platform: string;
-    profileUrl: string;
-  }[];
-  portfolioUrls?: string[];
-};
-
-type EditProfileFormProps = {
-  profile: CustomerProfile | WorkerProfile;
-  lookups?: Lookups | null;
-};
-
-function SectionCard({
-  icon: Icon,
-  title,
-  children,
-}: {
-  icon: React.ElementType;
-  title: string;
-  children: React.ReactNode;
-}) {
+function SectionCard({ icon: Icon, title, children }: SectionCardProps) {
   return (
     <Card className="p-6 border-none shadow-sm rounded-2xl bg-white" dir="rtl">
       <div className="flex items-center gap-2 mb-4">
@@ -240,13 +167,7 @@ function SectionCard({
   );
 }
 
-function StarRating({
-  value,
-  onChange,
-}: {
-  value: number;
-  onChange: (v: number) => void;
-}) {
+function StarRating({ value, onChange }: StarRatingProps) {
   return (
     <div className="flex gap-1">
       {[1, 2, 3, 4, 5].map((s) => (
@@ -270,7 +191,7 @@ function StarRating({
   );
 }
 
-function SkillTag({ name, onRemove }: { name: string; onRemove: () => void }) {
+function SkillTag({ name, onRemove }: SkillTagProps) {
   return (
     <div className="flex items-center gap-2 border border-[#26aba4] bg-[#f0f9f9] rounded-xl px-4 py-2 text-sm text-[#26aba4]">
       <button
@@ -296,18 +217,7 @@ function PersonalInfoSection({
   setCountryCode,
   setValue,
   watch,
-}: {
-  register: any; // eslint-disable-line @typescript-eslint/no-explicit-any
-  control: any; // eslint-disable-line @typescript-eslint/no-explicit-any
-  errors: any; // eslint-disable-line @typescript-eslint/no-explicit-any
-  profile: CustomerProfile | WorkerProfile;
-  showJobTitle?: boolean;
-  showBio?: boolean;
-  countryCode: string;
-  setCountryCode: (code: string) => void;
-  setValue: any; // eslint-disable-line @typescript-eslint/no-explicit-any
-  watch: any; // eslint-disable-line @typescript-eslint/no-explicit-any
-}) {
+}: PersonalInfoSectionProps) {
   return (
     <>
       <SectionCard icon={User} title={t.personalInfoTitle}>
@@ -463,7 +373,7 @@ function PersonalInfoSection({
   );
 }
 
-function CustomerForm({ profile }: { profile: CustomerProfile }) {
+function CustomerForm({ profile }: CustomerFormProps) {
   const [isPending, startTransition] = useTransition();
   const [countryCode, setCountryCode] = useState('');
 
@@ -526,13 +436,7 @@ function CustomerForm({ profile }: { profile: CustomerProfile }) {
   );
 }
 
-function WorkerForm({
-  profile,
-  lookups,
-}: {
-  profile: WorkerProfile;
-  lookups?: Lookups | null;
-}) {
+function WorkerForm({ profile, lookups }: WorkerFormProps) {
   const [isPending, startTransition] = useTransition();
   const [countryCode, setCountryCode] = useState('');
   const [activeSkillId, setActiveSkillId] = useState<number | null>(null);

@@ -1,5 +1,6 @@
 'use client';
 
+import type { StepNavProps } from '@/types/register';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/redux/store';
@@ -17,12 +18,7 @@ import { auth as authDict } from '@/dictionaries/ar.json';
 const dict = authDict.register.stepIndividualBio;
 const v = authDict.register.validations;
 
-interface StepBioProps {
-  onNext: () => void;
-  onPrev: () => void;
-}
-
-export default function StepBio({ onNext, onPrev }: StepBioProps) {
+export default function StepBio({ onNext, onPrev }: StepNavProps) {
   const dispatch = useDispatch();
   const savedData = useSelector((state: RootState) => state.authRegistration);
   const savedWorker = savedData.workerProfile;

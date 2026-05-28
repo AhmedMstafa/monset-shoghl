@@ -2,11 +2,9 @@ import Footer from '@/components/footer';
 import Header from '@/components/header';
 import { ProgressBar } from '@/components/progress-bar';
 
-export default function MainLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+import type { LayoutProps } from '@/types/app';
+
+export default function MainLayout({ children }: Readonly<LayoutProps>) {
   return (
     <>
       <ProgressBar isStatic />

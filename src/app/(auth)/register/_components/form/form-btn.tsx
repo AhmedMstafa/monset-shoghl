@@ -1,12 +1,7 @@
+import type { FormBTNProps } from '@/types/register';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { Loader2 } from 'lucide-react';
-
-interface FormBTNProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'ghost';
-  text: string;
-  isLoading?: boolean;
-}
 
 export default function FormBTN({
   variant = 'primary',

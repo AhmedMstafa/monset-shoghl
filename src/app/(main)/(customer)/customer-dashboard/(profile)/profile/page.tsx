@@ -3,6 +3,11 @@ import { CheckCircle2, XCircle } from 'lucide-react';
 import { getMyCustomerProfileAction } from '@/lib/actions/customer';
 import { redirect } from 'next/navigation';
 import dictionary from '@/dictionaries/ar.json';
+import type {
+  SectionTitleProps,
+  InfoItemProps,
+  VerifyItemProps,
+} from '@/types/ui';
 
 export default async function ProfilePage() {
   const t = dictionary.customerProfilePage;
@@ -84,7 +89,7 @@ export default async function ProfilePage() {
 }
 
 // ── UI helpers ────────────────────────────────────────────────────────────────
-function SectionTitle({ children }: { children: React.ReactNode }) {
+function SectionTitle({ children }: SectionTitleProps) {
   return (
     <div className="flex flex-col items-start gap-1">
       <h3 className="text-base font-bold text-[#003a56]">{children}</h3>
@@ -93,15 +98,7 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
   );
 }
 
-function InfoItem({
-  label,
-  value,
-  ltr = false,
-}: {
-  label: string;
-  value: string | null | undefined;
-  ltr?: boolean;
-}) {
+function InfoItem({ label, value, ltr = false }: InfoItemProps) {
   if (!value) return null;
   return (
     <div className="space-y-1">
@@ -116,7 +113,7 @@ function InfoItem({
   );
 }
 
-function VerifyItem({ text, verified }: { text: string; verified: boolean }) {
+function VerifyItem({ text, verified }: VerifyItemProps) {
   return (
     <div className="flex items-center justify-between text-sm">
       <span className={verified ? 'text-green-500' : 'text-slate-300'}>

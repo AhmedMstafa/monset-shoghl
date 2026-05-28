@@ -15,11 +15,9 @@ export const metadata: Metadata = {
     'إعلانات لخدمات المشتغلين والمستقلين كأفراد أو شركات في مختلف المجالات التقنيه والفنيه والصيانه والمقاولات والإستشارات.',
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+import type { LayoutProps } from '@/types/app';
+
+export default function RootLayout({ children }: Readonly<LayoutProps>) {
   return (
     <html lang="ar" dir="rtl">
       <body className={`${fontSans.variable} antialiased`}>

@@ -8,18 +8,13 @@ import {
   rejectProposalAction,
 } from '@/lib/actions/proposal';
 import dictionary from '@/dictionaries/ar.json';
-
-type Props = {
-  proposalId: number;
-  orderId: number;
-  customerId: number;
-};
+import type { ProposalActionsProps } from '@/types/proposal';
 
 export default function ProposalActions({
   proposalId,
   orderId,
   customerId,
-}: Props) {
+}: ProposalActionsProps) {
   const t = dictionary.proposalActions;
   const [isPending, startTransition] = React.useTransition();
   const [action, setAction] = React.useState<'accept' | 'reject' | null>(null);

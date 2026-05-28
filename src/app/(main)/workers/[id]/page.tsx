@@ -15,8 +15,15 @@ import {
 import TopActionNavbar from '@/components/top-action-navbar';
 import QRCodeModal from '@/components/qr-code-modal';
 import StartConversationButton from '@/components/messages/start-conversation-button';
+import type { AdSummary } from '@/types/ad';
+import type {
+  WorkerDetail,
+  WorkerProfileDetail,
+  WorkerGridBlocksProps,
+} from '@/types/worker';
+import type { WorkerDetailPageProps } from '@/types/page';
 
-function GridBlocks({ level }: { level: number }) {
+function GridBlocks({ level }: WorkerGridBlocksProps) {
   const filled = Math.min(Math.max(Math.round(level) * 2, 0), 10);
   return (
     <div className="grid grid-cols-5 gap-[3px] w-[90px]" dir="ltr">
@@ -30,18 +37,14 @@ function GridBlocks({ level }: { level: number }) {
   );
 }
 
-export default function WorkerDetailPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default function WorkerDetailPage({ params }: WorkerDetailPageProps) {
   const t = dictionary.workers;
   const { id } = use(params);
   const workerId = Number(id);
   const dispatch = useDispatch();
 
-  const [worker, setWorker] = useState<any>(null);
-  const [workerAds, setWorkerAds] = useState<any[]>([]);
+  const [worker, setWorker] = useState<WorkerDetail | null>(null);
+  const [workerAds, setWorkerAds] = useState<AdSummary[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -50,7 +53,7 @@ export default function WorkerDetailPage({
     Promise.all([getWorkerDetailByIdAction(workerId), getAllAdsAction()]).then(
       ([workerRes, adsRes]) => {
         if (workerRes.success && workerRes.data) {
-          setWorker(workerRes.data);
+          setWorker(workerRes.data as WorkerDetail);
           const serializableWorkerData = JSON.parse(
             JSON.stringify(workerRes.data),
           );
@@ -58,7 +61,9 @@ export default function WorkerDetailPage({
         }
         if (adsRes.success && Array.isArray(adsRes.data)) {
           setWorkerAds(
-            adsRes.data.filter((ad: any) => ad.worker?.userId === workerId),
+            adsRes.data.filter(
+              (ad: AdSummary) => ad.worker?.userId === workerId,
+            ),
           );
         }
         loading && setLoading(false);
@@ -107,24 +112,41 @@ export default function WorkerDetailPage({
   const completedJobs = worker.completedJobs ?? 0;
   const ratingQuality = worker.ratingQuality ?? 0;
 
-  const details: any[] = worker.workerProfileDetails ?? [];
+  const details: WorkerProfileDetail[] = worker.workerProfileDetails ?? [];
 
   const skillsList: { name: string }[] =
-    worker.skills?.length > 0
+    worker.skills && worker.skills.length > 0
       ? worker.skills
-      : details.filter((d) => d.skill).map((d) => d.skill);
+      : details
+          .filter(
+            (
+              d,
+            ): d is WorkerProfileDetail & {
+              skill: { id: number; name: string };
+            } => !!d.skill,
+          )
+          .map((d) => d.skill);
 
   const certsList: { name: string; level: number }[] = details
-    .filter((d) => d.verification?.documentNumber)
+    .filter(
+      (
+        d,
+      ): d is WorkerProfileDetail & {
+        verification: { documentNumber: string };
+      } => !!d.verification?.documentNumber,
+    )
     .map((d) => ({
-      name: d.verification.documentNumber as string,
+      name: d.verification.documentNumber,
       level: Math.min(Math.max(Math.round(d.skillProficiency ?? 3), 1), 5),
     }));
 
   const languagesList: { name: string; level: number }[] = details
-    .filter((d) => d.language?.name)
+    .filter(
+      (d): d is WorkerProfileDetail & { language: { name: string } } =>
+        !!d.language?.name,
+    )
     .map((d) => ({
-      name: d.language.name as string,
+      name: d.language.name,
       level: Math.min(Math.max(Math.round(d.languageProficiency ?? 3), 1), 5),
     }));
 
@@ -137,10 +159,13 @@ export default function WorkerDetailPage({
 
   const badgeIcons = ['🏆', '📅', '⭐'];
   const badges: { name: string; icon: string }[] = details
-    .filter((d) => d.tag?.name)
+    .filter(
+      (d): d is WorkerProfileDetail & { tag: { name: string } } =>
+        !!d.tag?.name,
+    )
     .slice(0, 3)
     .map((d, i) => ({
-      name: d.tag.name as string,
+      name: d.tag.name,
       icon: badgeIcons[i] ?? '🏅',
     }));
 
@@ -149,11 +174,29 @@ export default function WorkerDetailPage({
     profileUrl: string;
     logoUrl?: string;
   }[] = details
-    .filter((d) => d.workerExternalProfiles?.platform)
+    .filter(
+      (
+        d,
+      ): d is WorkerProfileDetail & {
+        workerExternalProfiles: {
+          platform: string;
+          profileUrl: string;
+          logoUrl?: string;
+        };
+      } =>
+        !!d.workerExternalProfiles?.platform &&
+        !!d.workerExternalProfiles?.profileUrl,
+    )
     .map((d) => d.workerExternalProfiles);
 
-  const portfolioImages: { url: string; title?: string }[] = details
-    .filter((d) => d.portfolio?.url)
+  const portfolioImages: { url: string; title?: string | null }[] = details
+    .filter(
+      (
+        d,
+      ): d is WorkerProfileDetail & {
+        portfolio: { url: string; title?: string | null };
+      } => !!d.portfolio?.url,
+    )
     .map((d) => d.portfolio);
 
   const platformColors: Record<string, { bg: string; text: string }> = {
@@ -181,7 +224,7 @@ export default function WorkerDetailPage({
 
       <div className="max-w-5xl mx-auto px-4 -mt-6 relative z-10">
         <div className="flex flex-col md:flex-row gap-5 items-start">
-          <div className="w-full md:w-[290px] flex-shrink-0" dir="rtl">
+          <div className="w-full md:w-[290px] shrink-0" dir="rtl">
             <div className="bg-white rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.05)] overflow-hidden border border-gray-100">
               <div className="flex flex-col items-center pt-6 pb-5 px-5 text-center">
                 <div className="relative mb-4">
@@ -209,7 +252,7 @@ export default function WorkerDetailPage({
                     <img
                       src="https://flagcdn.com/sa.svg"
                       alt="sa"
-                      className="w-5 h-3.5 rounded-sm object-cover shadow-sm flex-shrink-0"
+                      className="w-5 h-3.5 rounded-sm object-cover shadow-sm shrink-0"
                     />
                   )}
                 </div>
@@ -223,13 +266,13 @@ export default function WorkerDetailPage({
                 <div className="w-full space-y-1.5 border-t border-b border-gray-50 py-3 my-1">
                   {fullLocation && (
                     <div className="flex items-center gap-2 text-gray-500 text-xs justify-start px-1">
-                      <MapPin className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" />
+                      <MapPin className="w-3.5 h-3.5 text-gray-400 shrink-0" />
                       <span className="truncate">{fullLocation}</span>
                     </div>
                   )}
                   {worker.user?.email && (
                     <div className="flex items-center gap-2 text-gray-500 text-xs justify-start px-1">
-                      <Mail className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" />
+                      <Mail className="w-3.5 h-3.5 text-gray-400 shrink-0" />
                       <span className="truncate select-all">
                         {worker.user.email}
                       </span>
@@ -237,7 +280,7 @@ export default function WorkerDetailPage({
                   )}
                   {worker.user?.phone && (
                     <div className="flex items-center gap-2 text-gray-500 text-xs justify-start px-1">
-                      <Phone className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" />
+                      <Phone className="w-3.5 h-3.5 text-gray-400 shrink-0" />
                       <span className="truncate select-all" dir="ltr">
                         {worker.user.phone}
                       </span>
@@ -395,7 +438,7 @@ export default function WorkerDetailPage({
                       className="flex items-center gap-1.5 justify-start"
                     >
                       <CheckCircle
-                        className={`w-4 h-4 flex-shrink-0 ${v.ok ? 'text-emerald-500 fill-emerald-50' : 'text-gray-300'}`}
+                        className={`w-4 h-4 shrink-0 ${v.ok ? 'text-emerald-500 fill-emerald-50' : 'text-gray-300'}`}
                       />
                       <span
                         className={`text-[11px] ${v.ok ? 'text-gray-600 font-medium' : 'text-gray-400'}`}
@@ -519,7 +562,7 @@ export default function WorkerDetailPage({
                 </p>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {workerAds.map((ad: any) => (
+                  {workerAds.map((ad) => (
                     <Link
                       key={ad.id}
                       href={`/ads/${ad.id}`}
@@ -533,7 +576,7 @@ export default function WorkerDetailPage({
                             className="w-full h-full object-cover"
                           />
                         ) : (
-                          <div className="w-full h-full bg-gradient-to-br from-purple-400 via-pink-400 to-red-400 flex items-center justify-center">
+                          <div className="w-full h-full bg-linear-to-br from-purple-400 via-pink-400 to-red-400 flex items-center justify-center">
                             <span className="text-white/40 text-2xl">🖥</span>
                           </div>
                         )}

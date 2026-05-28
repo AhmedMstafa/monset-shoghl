@@ -16,6 +16,7 @@ import {
   DollarSign,
 } from 'lucide-react';
 
+import type { OrderActionsProps, UpdateOrderInput } from '@/types/order';
 import { updateOrderSchema } from '@/lib/validations/order.validator';
 import {
   deleteOrderAction,
@@ -29,17 +30,12 @@ export default function OrderActions({
   customerId,
   status,
   initialData,
-}: {
-  orderId: number;
-  customerId: number;
-  status: 'OPEN' | 'IN_PROGRESS' | 'CLOSED' | 'CANCELLED' | 'PAUSED';
-  initialData: { title: string; description: string; budget: number };
-}) {
+}: OrderActionsProps) {
   const t = dictionary.orderActions;
   const [isPending, startTransition] = React.useTransition();
   const [isEditing, setIsEditing] = React.useState(false);
 
-  const form = useForm({
+  const form = useForm<UpdateOrderInput>({
     resolver: zodResolver(updateOrderSchema),
     defaultValues: {
       title: initialData.title,
@@ -48,7 +44,7 @@ export default function OrderActions({
     },
   });
 
-  const onSave = (data: any) => {
+  const onSave = (data: UpdateOrderInput) => {
     startTransition(async () => {
       try {
         const result = await updateOrderAction(orderId, customerId, data);

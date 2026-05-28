@@ -1,17 +1,10 @@
 import { useState } from 'react';
+import type { PhoneInputFormProps } from '@/types/register';
 import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input';
 import arLocale from 'react-phone-number-input/locale/ar.json';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import 'react-phone-number-input/style.css';
-
-interface PhoneInputFormProps {
-  label: string;
-  value?: string;
-  onChange?: (value?: string) => void;
-  errorText?: string;
-  required?: boolean;
-}
 
 export default function PhoneInputForm({
   label,

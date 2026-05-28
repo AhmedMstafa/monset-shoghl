@@ -1,18 +1,10 @@
 'use client';
 
 import React from 'react';
+import type { OTPFormInputProps } from '@/types/register';
 import { OTPInput, SlotProps, REGEXP_ONLY_DIGITS } from 'input-otp'; // استيراد ريجيكس الأرقام
 import { cn } from '@/lib/utils';
 import { Label } from '@/components/ui/label';
-
-interface OTPFormInputProps {
-  label?: string;
-  value: string;
-  onChange: (value: string) => void;
-  isError?: boolean;
-  disabled?: boolean;
-  maxLength?: number;
-}
 
 export default function OTPFormInput({
   label,

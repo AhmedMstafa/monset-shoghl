@@ -1,5 +1,6 @@
 'use client';
 
+import type { StepNavProps } from '@/types/register';
 import { useState, useMemo, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -19,7 +20,7 @@ const { workerSkills: dict, common } = authDict.register;
 interface SubSkill {
   id: number;
   name: string;
-  skillId: number;
+  skillId?: number;
 }
 
 interface SkillCategory {
@@ -28,13 +29,7 @@ interface SkillCategory {
   subSkills: SubSkill[];
 }
 
-export default function StepSkills({
-  onNext,
-  onPrev,
-}: {
-  onNext: () => void;
-  onPrev: () => void;
-}) {
+export default function StepSkills({ onNext, onPrev }: StepNavProps) {
   const dispatch = useDispatch();
 
   const savedSkillIds = useSelector(

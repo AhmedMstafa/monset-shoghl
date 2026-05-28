@@ -12,11 +12,9 @@ import QRCodeModal from '@/components/qr-code-modal';
 
 import CustomerReduxInitializer from '@/components/customer-redux-initializer';
 
-export default async function ProfileLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+import type { LayoutProps } from '@/types/app';
+
+export default async function ProfileLayout({ children }: LayoutProps) {
   const result = await getMyCustomerProfileAction();
 
   if (!result.success || !result.data) {

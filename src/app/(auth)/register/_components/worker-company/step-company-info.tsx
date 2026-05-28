@@ -1,5 +1,6 @@
 'use client';
 
+import type { StepSkipProps } from '@/types/register';
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/redux/store';
@@ -18,16 +19,11 @@ import { auth as authDict } from '@/dictionaries/ar.json';
 
 const dict = authDict.register.stepCompanyInfo;
 
-interface StepCompanyInfoProps {
-  onNext: () => void;
-  onPrev: () => void;
-  onSkip: () => void;
-}
-
 export default function StepCompanyInfo({
   onNext,
   onPrev,
-}: StepCompanyInfoProps) {
+  onSkip,
+}: StepSkipProps) {
   const dispatch = useDispatch();
 
   const savedCompany = useSelector(

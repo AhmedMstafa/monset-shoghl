@@ -4,14 +4,11 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import Image from 'next/image';
 import { ChevronRight, ChevronLeft } from 'lucide-react';
+import type { Attachment, AdImagesSliderProps } from '@/types/media';
 
 import 'swiper/swiper-bundle.css';
 
-export default function AdImagesSlider({
-  attachments,
-}: {
-  attachments: any[];
-}) {
+export default function AdImagesSlider({ attachments }: AdImagesSliderProps) {
   if (!attachments || attachments.length === 0) return null;
 
   return (

@@ -24,14 +24,11 @@ import LocationFields from '../form/location-input';
 import FormLabel from '../form/form-label';
 import dictData from '@/dictionaries/ar.json';
 import router from 'next/router';
+import type { StepBackProps } from '@/types/register';
 
 countriesIcons.registerLocale(arabicLocale);
 
-interface CompanyLocationProps {
-  onPrev: () => void;
-}
-
-export default function CompanyLocation({ onPrev }: CompanyLocationProps) {
+export default function CompanyLocation({ onPrev }: StepBackProps) {
   const dispatch = useDispatch();
   const [isPending, startTransition] = useTransition();
   const ALL_COUNTRIES_STATIC = Country.getAllCountries();

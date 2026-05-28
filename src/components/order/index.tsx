@@ -4,13 +4,10 @@ import * as React from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
-import { z } from 'zod';
 import { order } from '@/dictionaries/ar.json';
+import type { AddOrderFormProps, CreateOrderInput, Skill } from '@/types/order';
 
-import {
-  createOrderSchema,
-  CreateOrderInput,
-} from '@/lib/validations/order.validator';
+import { createOrderSchema } from '@/lib/validations/order.validator';
 import { createOrderAction } from '@/lib/actions/order';
 
 import { Button } from '@/components/ui/button';
@@ -26,17 +23,7 @@ import FileUploadGroup from '@/app/(auth)/register/_components/form/file-upload-
 import Link from '../link';
 import { Routs } from '@/constants/enums';
 
-interface Skill {
-  id: number;
-  name: string;
-  subSkills: { id: number; name: string }[];
-}
-
-interface AddOrderFormProps {
-  availableSkills: Skill[];
-}
-
-type FormInput = z.input<typeof createOrderSchema>;
+type FormInput = CreateOrderInput;
 
 export function AddOrderForm({ availableSkills }: AddOrderFormProps) {
   const [selectedMainSkill, setSelectedMainSkill] = React.useState<
