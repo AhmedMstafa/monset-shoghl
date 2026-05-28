@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/link';
 import Image from 'next/image';
 import { Star, Clock } from 'lucide-react';
 import { timeAgo } from '@/lib/utils';

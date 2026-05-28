@@ -15,7 +15,7 @@ import * as DeliveryService from '@/lib/services/delivery.service';
 import { getPaymentByOrderId } from '@/lib/services/payment.service';
 import { auth } from '@/lib/auth';
 import { notFound, redirect } from 'next/navigation';
-import Link from 'next/link';
+import Link from '@/components/link';
 import WorkerProposalForm from '@/components/worker-proposal-form';
 import { DeliveryForm } from '@/components/delivery-form';
 import dictionary from '@/dictionaries/ar.json';

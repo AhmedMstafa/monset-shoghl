@@ -5,6 +5,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import { order } from '@/dictionaries/ar.json';
+import { useRouter } from 'next/navigation';
 import type { AddOrderFormProps, CreateOrderInput, Skill } from '@/types/order';
 
 import { createOrderSchema } from '@/lib/validations/order.validator';
@@ -26,6 +27,7 @@ import { Routs } from '@/constants/enums';
 type FormInput = CreateOrderInput;
 
 export function AddOrderForm({ availableSkills }: AddOrderFormProps) {
+  const router = useRouter();
   const [selectedMainSkill, setSelectedMainSkill] = React.useState<
     number | null
   >(null);
@@ -50,6 +52,7 @@ export function AddOrderForm({ availableSkills }: AddOrderFormProps) {
       if (result.success) {
         toast.success(order.success);
         form.reset();
+        router.push(Routs.ROOT);
         setSelectedMainSkill(null);
       } else {
         toast.error(result.message || order.dbError);

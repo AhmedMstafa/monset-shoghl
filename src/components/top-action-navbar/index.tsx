@@ -1,7 +1,7 @@
 'use client';
 
 import { EllipsisVertical, Share2 } from 'lucide-react';
-import Link from 'next/link';
+import Link from '@/components/link';
 import { useDispatch } from 'react-redux';
 import { setQRModalOpen } from '@/redux/features/worker-ui-slice';
 import dictionary from '@/dictionaries/ar.json';

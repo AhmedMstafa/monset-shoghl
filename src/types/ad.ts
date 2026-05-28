@@ -39,6 +39,7 @@ export type AdSummary = {
   categoryId?: number;
   attachments: AdAttachment[];
   worker?: AdWorker | null;
+  reviews: { rating: number }[];
 };
 
 export type AdDetail = AdSummary & {
