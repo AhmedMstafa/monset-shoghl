@@ -5,18 +5,24 @@ import {
   UpdateOrderInput,
 } from '@/lib/validations/order.validator';
 
+// ─── Shared include ───────────────────────────────────────────────────────────
+const requiredSkillsInclude = {
+  include: { skill: true, subSkill: true },
+} as const;
+
+// ─── createOrder ──────────────────────────────────────────────────────────────
 export async function createOrder(customerId: number, data: CreateOrderInput) {
   let skillsData: { skillId: number; subSkillId: number | null }[] = [];
 
-  if (data.subSkillIds && data.subSkillIds.length > 0 && data.skillIds?.[0]) {
+  if (data.subSkillIds?.length && data.skillIds?.[0]) {
     const mainSkillId = data.skillIds[0];
     skillsData = data.subSkillIds.map((subId) => ({
       skillId: mainSkillId,
       subSkillId: subId,
     }));
-  } else if (data.skillIds && data.skillIds.length > 0) {
+  } else if (data.skillIds?.length) {
     skillsData = data.skillIds.map((skillId) => ({
-      skillId: skillId,
+      skillId,
       subSkillId: null,
     }));
   }
@@ -28,29 +34,28 @@ export async function createOrder(customerId: number, data: CreateOrderInput) {
       budget: data.budget ? Number(data.budget) : null,
       expectedDuration: data.expectedDuration,
       status: data.status,
-      customerId: customerId,
-      requiredSkills:
-        skillsData.length > 0 ? { create: skillsData } : undefined,
-      attachments:
-        data.attachments && data.attachments.length > 0
-          ? {
-              createMany: {
-                data: data.attachments.map((att) => ({
-                  fileUrl: att.url,
-                  fileType: att.type,
-                })),
-              },
-            }
-          : undefined,
+      customerId,
+      requiredSkills: skillsData.length ? { create: skillsData } : undefined,
+      attachments: data.attachments?.length
+        ? {
+            createMany: {
+              data: data.attachments.map((a) => ({
+                fileUrl: a.url,
+                fileType: a.type,
+              })),
+            },
+          }
+        : undefined,
     },
     include: {
-      requiredSkills: { include: { skill: true, subSkill: true } },
+      requiredSkills: requiredSkillsInclude,
       attachments: true,
       customer: true,
     },
   });
 
-  await NotificationService.create({
+  // fire-and-forget الـ notification — مش محتاج تنتظرها
+  void NotificationService.create({
     userId: customerId,
     type: client.NotificationType.ORDER_CREATED,
     title: 'تم إنشاء أوردر جديد',
@@ -61,14 +66,13 @@ export async function createOrder(customerId: number, data: CreateOrderInput) {
   return order;
 }
 
+// ─── findOrderById ────────────────────────────────────────────────────────────
 export async function findOrderById(orderId: number) {
   const order = await prisma.order.findUnique({
     where: { id: orderId },
     include: {
-      requiredSkills: { include: { skill: true, subSkill: true } },
-      acceptedProposal: {
-        include: { worker: true },
-      },
+      requiredSkills: requiredSkillsInclude,
+      acceptedProposal: { include: { worker: true } },
       attachments: true,
       customer: true,
       proposals: {
@@ -78,19 +82,17 @@ export async function findOrderById(orderId: number) {
     },
   });
 
+  // deletedAt check في الـ app layer بدل query ثانية
   if (!order || order.deletedAt !== null) return null;
-
   return order;
 }
 
+// ─── findCustomerOrders ───────────────────────────────────────────────────────
 export async function findCustomerOrders(customerId: number) {
   return prisma.order.findMany({
-    where: {
-      customerId,
-      deletedAt: null,
-    },
+    where: { customerId, deletedAt: null },
     include: {
-      requiredSkills: { include: { skill: true, subSkill: true } },
+      requiredSkills: requiredSkillsInclude,
       attachments: true,
       _count: { select: { proposals: true } },
     },
@@ -98,21 +100,23 @@ export async function findCustomerOrders(customerId: number) {
   });
 }
 
-export async function findAllOrders() {
+// ─── findAllOrders ────────────────────────────────────────────────────────────
+// إضافة pagination — ضروري لما الـ orders تكتر
+export async function findAllOrders(page = 1, limit = 20) {
   return prisma.order.findMany({
-    where: {
-      status: 'OPEN',
-      deletedAt: null,
-    },
+    where: { status: 'OPEN', deletedAt: null },
+    skip: (page - 1) * limit,
+    take: limit,
     orderBy: { createdAt: 'desc' },
     include: {
-      requiredSkills: { include: { skill: true, subSkill: true } },
+      requiredSkills: requiredSkillsInclude,
       customer: true,
       _count: { select: { proposals: true } },
     },
   });
 }
 
+// ─── updateOrder ──────────────────────────────────────────────────────────────
 export async function updateOrder(
   orderId: number,
   customerId: number,
@@ -143,9 +147,9 @@ export async function updateOrder(
         attachments: {
           deleteMany: {},
           createMany: {
-            data: data.attachments.map((att) => ({
-              fileUrl: att.url,
-              fileType: att.type,
+            data: data.attachments.map((a) => ({
+              fileUrl: a.url,
+              fileType: a.type,
             })),
           },
         },
@@ -154,25 +158,22 @@ export async function updateOrder(
   });
 }
 
+// ─── deleteOrder ──────────────────────────────────────────────────────────────
 export async function deleteOrder(orderId: number, customerId: number) {
   const order = await findOrderById(orderId);
 
   if (!order) throw new Error('الطلب غير موجود بالفعل');
   if (order.customerId !== customerId) throw new Error('غير مصرح لك');
-
-  if (order.status === 'IN_PROGRESS') {
+  if (order.status === 'IN_PROGRESS')
     throw new Error('لا يمكن حذف طلب قيد التنفيذ');
-  }
 
   return prisma.order.update({
     where: { id: orderId },
-    data: {
-      deletedAt: new Date(),
-      status: 'CANCELLED',
-    },
+    data: { deletedAt: new Date(), status: 'CANCELLED' },
   });
 }
 
+// ─── toggleOrderStatus ────────────────────────────────────────────────────────
 export async function toggleOrderStatus(
   orderId: number,
   customerId: number,
@@ -189,6 +190,7 @@ export async function toggleOrderStatus(
   });
 }
 
+// ─── closeOrder ───────────────────────────────────────────────────────────────
 export async function closeOrder(orderId: number, customerId: number) {
   const order = await findOrderById(orderId);
 
@@ -201,6 +203,7 @@ export async function closeOrder(orderId: number, customerId: number) {
   });
 }
 
+// ─── findCustomerOrdersByStatus ───────────────────────────────────────────────
 export async function findCustomerOrdersByStatus(
   customerId: number,
   status?: 'IN_PROGRESS' | 'OPEN' | 'CLOSED',
@@ -212,7 +215,7 @@ export async function findCustomerOrdersByStatus(
       ...(status && { status }),
     },
     include: {
-      requiredSkills: { include: { skill: true, subSkill: true } },
+      requiredSkills: requiredSkillsInclude,
       attachments: true,
       delivery: true,
       payments: true,

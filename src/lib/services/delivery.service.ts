@@ -7,19 +7,27 @@ export async function createDelivery(
   workerId: number,
   data: CreateDeliveryInput,
 ) {
-  const order = await prisma.order.findUnique({
-    where: { id: orderId },
-    include: { acceptedProposal: true },
-  });
+  // جلب الـ order والتحقق من عدم وجود delivery في نفس الوقت
+  const [order, existing] = await Promise.all([
+    prisma.order.findUnique({
+      where: { id: orderId },
+      select: {
+        status: true,
+        customerId: true,
+        title: true,
+        acceptedProposal: { select: { workerId: true } },
+      },
+    }),
+    prisma.orderDelivery.findUnique({
+      where: { orderId },
+      select: { id: true },
+    }),
+  ]);
 
   if (!order) throw new Error('الأوردر مش موجود');
   if (order.status !== 'IN_PROGRESS') throw new Error('الأوردر مش قيد التنفيذ');
   if (order.acceptedProposal?.workerId !== workerId)
     throw new Error('مش مصرح لك');
-
-  const existing = await prisma.orderDelivery.findUnique({
-    where: { orderId },
-  });
   if (existing) throw new Error('سبق تسليم الأوردر');
 
   const delivery = await prisma.orderDelivery.create({
@@ -31,8 +39,7 @@ export async function createDelivery(
     },
   });
 
-  // إشعار الكاستمر
-  await NotificationService.create({
+  void NotificationService.create({
     userId: order.customerId,
     type: client.NotificationType.MESSAGE_RECEIVED,
     title: 'تم تسليم الأوردر',

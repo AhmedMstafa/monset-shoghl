@@ -2,6 +2,7 @@ import { prisma } from '@/lib/prisma';
 import { CreateNotificationInput } from '../validations/notification.validator';
 
 export const NotificationService = {
+  // ─── create ───────────────────────────────────────────────────────────────
   async create(input: CreateNotificationInput) {
     return prisma.notification.create({
       data: {
@@ -14,24 +15,27 @@ export const NotificationService = {
     });
   },
 
+  // ─── createBulk ───────────────────────────────────────────────────────────
+  // createMany أسرع بكتير من loop of create — query واحدة بدل N queries
   async createBulk(userIds: number[], input: CreateNotificationInput) {
-    const notifications = userIds.map((userId) => ({
-      userId,
-      type: input.type,
-      title: input.title,
-      message: input.message,
-      data: input.data,
-    }));
-
-    return prisma.notification.createMany({ data: notifications });
+    return prisma.notification.createMany({
+      data: userIds.map((userId) => ({
+        userId,
+        type: input.type,
+        title: input.title,
+        message: input.message,
+        data: input.data,
+      })),
+    });
   },
 
-  // 3. جلب نوتيفيكيشنز اليوزر (مع pagination بسيطة)
+  // ─── getUserNotifications ─────────────────────────────────────────────────
+  // composite index على (userId, isRead) و (userId, createdAt) بيخلي الـ query دي سريعة جداً
   async getUserNotifications(
     userId: number,
     options?: { limit?: number; offset?: number; unreadOnly?: boolean },
   ) {
-    const { limit = 20, offset = 0, unreadOnly = false } = options || {};
+    const { limit = 20, offset = 0, unreadOnly = false } = options ?? {};
 
     return prisma.notification.findMany({
       where: {
@@ -42,36 +46,36 @@ export const NotificationService = {
       orderBy: { createdAt: 'desc' },
       take: limit,
       skip: offset,
+      // select الحقول اللي الـ UI محتاجها بس
+      select: {
+        id: true,
+        type: true,
+        title: true,
+        message: true,
+        isRead: true,
+        createdAt: true,
+        data: true,
+      },
     });
   },
 
-  // 4. عدد النوتيفيكيشنز الغير مقروءة (للـ badge)
+  // ─── getUnreadCount ───────────────────────────────────────────────────────
+  // count سريعة جداً مع الـ composite index (userId, isRead)
   async getUnreadCount(userId: number) {
     return prisma.notification.count({
-      where: {
-        userId,
-        isRead: false,
-        deletedAt: null,
-      },
+      where: { userId, isRead: false, deletedAt: null },
     });
   },
 
-  // 5. قراءة نوتيفيكيشن معينة
+  // ─── markAsRead ───────────────────────────────────────────────────────────
   async markAsRead(notificationId: string, userId: number) {
     return prisma.notification.updateMany({
-      where: {
-        id: notificationId,
-        userId,
-        isRead: false,
-      },
-      data: {
-        isRead: true,
-        readAt: new Date(),
-      },
+      where: { id: notificationId, userId, isRead: false },
+      data: { isRead: true, readAt: new Date() },
     });
   },
 
-  // 6. قراءة كل النوتيفيكيشنز لليوزر
+  // ─── markAllAsRead ────────────────────────────────────────────────────────
   async markAllAsRead(userId: number) {
     return prisma.notification.updateMany({
       where: { userId, isRead: false, deletedAt: null },
@@ -79,7 +83,7 @@ export const NotificationService = {
     });
   },
 
-  // 7. Soft delete نوتيفيكيشن
+  // ─── delete ───────────────────────────────────────────────────────────────
   async delete(notificationId: string, userId: number) {
     return prisma.notification.updateMany({
       where: { id: notificationId, userId },
