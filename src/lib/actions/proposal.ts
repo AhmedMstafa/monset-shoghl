@@ -5,6 +5,7 @@ import { auth } from '@/lib/auth';
 import type { ActionResponse } from '@/types/api';
 import * as ProposalService from '@/lib/services/proposal.service';
 import { CreateProposalInput } from '../validations/proposal.validator';
+import { logger } from '../logger';
 
 export async function acceptProposalAction(
   proposalId: number,
@@ -29,7 +30,7 @@ export async function acceptProposalAction(
 
     return { success: true, message: 'تم قبول العرض بنجاح' };
   } catch (error) {
-    console.error('Accept Proposal Error:', error);
+    logger.error('Accept Proposal Error:', error);
     return {
       success: false,
       message: error instanceof Error ? error.message : 'حدث خطأ غير متوقع',
@@ -59,7 +60,7 @@ export async function rejectProposalAction(
 
     return { success: true, message: 'تم رفض العرض' };
   } catch (error) {
-    console.error('Reject Proposal Error:', error);
+    logger.error('Reject Proposal Error:', error);
     return {
       success: false,
       message: error instanceof Error ? error.message : 'حدث خطأ غير متوقع',
@@ -89,7 +90,7 @@ export async function createProposalAction(
 
     return { success: true, message: 'تم إرسال عرضك بنجاح' };
   } catch (error) {
-    console.error('Create Proposal Error:', error);
+    logger.error('Create Proposal Error:', error);
     return {
       success: false,
       message: error instanceof Error ? error.message : 'حدث خطأ غير متوقع',
@@ -116,7 +117,7 @@ export async function cancelProposalAction(
 
     return { success: true, message: 'تم إلغاء عرضك' };
   } catch (error) {
-    console.error('Cancel Proposal Error:', error);
+    logger.error('Cancel Proposal Error:', error);
     return {
       success: false,
       message: error instanceof Error ? error.message : 'حدث خطأ غير متوقع',
@@ -156,7 +157,7 @@ export async function getWorkerProposalsAction(
       message: 'Proposals fetched successfully',
     };
   } catch (error) {
-    console.error('Get Worker Proposals Error:', error);
+    logger.error('Get Worker Proposals Error:', error);
     return {
       success: false,
       message: 'Failed to fetch proposals',

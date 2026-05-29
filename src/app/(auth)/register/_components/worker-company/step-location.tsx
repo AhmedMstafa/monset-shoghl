@@ -105,12 +105,12 @@ export default function CompanyLocation({ onPrev }: StepBackProps) {
         } else {
           toast.error(result.message);
           if (result.errors) {
-            console.error('Validation Errors:', result.errors);
+            logger.error('Validation Errors:', result.errors);
           }
         }
       } catch (error) {
         toast.error('unexpected error, please try again later');
-        console.error(error);
+        logger.error(error);
       }
     });
   };

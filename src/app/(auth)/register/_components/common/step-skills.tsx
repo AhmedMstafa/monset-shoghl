@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils';
 import { auth as authDict } from '@/dictionaries/ar.json';
 import FormBTN from '../form/form-btn';
 import { getAllLookupsAction } from '@/lib/actions/lookup';
+import { logger } from '@/lib/logger';
 
 const { workerSkills: dict, common } = authDict.register;
 
@@ -53,7 +54,7 @@ export default function StepSkills({ onNext, onPrev }: StepNavProps) {
           if (res.data.skills.length > 0) setExpandedCat(res.data.skills[0].id);
         }
       } catch (error) {
-        console.error('Lookup fetch failed:', error);
+        logger.error('Lookup fetch failed:', error);
       } finally {
         setLoading(false);
       }

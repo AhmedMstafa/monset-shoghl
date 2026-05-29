@@ -2,6 +2,7 @@
 
 import { getAllLookups } from '@/lib/services/lookup.service';
 import type { ActionResponse } from '@/types/api';
+import { logger } from '../logger';
 
 export async function getAllLookupsAction(): Promise<
   ActionResponse<{
@@ -33,7 +34,7 @@ export async function getAllLookupsAction(): Promise<
       message: 'تم جلب البيانات بنجاح',
     };
   } catch (error: any) {
-    console.error('Error in getAllLookupsAction:', error);
+    logger.error('Error in getAllLookupsAction:', error);
 
     return {
       success: false,

@@ -12,6 +12,7 @@ import { createCompany } from '../services/company.service';
 import { createWorkerProfileDetail } from '../services/worker-details.service';
 import { createPortfolioImage } from '../services/portfolio-image.service';
 import { signIn } from '@/lib/auth';
+import { logger } from '../logger';
 
 export async function registerUserAction(
   input: MasterRegistrationInput,
@@ -95,7 +96,7 @@ export async function registerUserAction(
               subSkillId: undefined,
             });
           } catch (e) {
-            console.error('Skill Error:', e);
+            logger.error('Skill Error:', e);
           }
         }
       }
@@ -108,7 +109,7 @@ export async function registerUserAction(
               subSkillId: id,
             });
           } catch (e) {
-            console.error('SubSkill Error:', e);
+            logger.error('SubSkill Error:', e);
           }
         }
       }
@@ -122,7 +123,7 @@ export async function registerUserAction(
               detail: img.detail || undefined,
             });
           } catch (e) {
-            console.error('Image Error:', e);
+            logger.error('Image Error:', e);
           }
         }
       }
@@ -159,7 +160,7 @@ export async function registerUserAction(
               subSkillId: undefined,
             });
           } catch (e) {
-            console.error('Skill Error:', e);
+            logger.error('Skill Error:', e);
           }
         }
       }
@@ -173,7 +174,7 @@ export async function registerUserAction(
               subSkillId: id,
             });
           } catch (e) {
-            console.error('SubSkill Error:', e);
+            logger.error('SubSkill Error:', e);
           }
         }
       }
@@ -188,7 +189,7 @@ export async function registerUserAction(
               detail: img.detail || undefined,
             });
           } catch (e) {
-            console.error('Image Error:', e);
+            logger.error('Image Error:', e);
           }
         }
       }

@@ -11,6 +11,7 @@ import * as OrderService from '@/lib/services/order.service';
 import type { ActionResponse } from '@/types/api';
 import { auth } from '../auth';
 import { client } from '../prisma';
+import { logger } from '../logger';
 
 export async function createOrderAction(
   data: CreateOrderInput,
@@ -36,7 +37,7 @@ export async function createOrderAction(
       message: 'Order created successfully!',
     };
   } catch (error: unknown) {
-    console.error('Create Order Action Error:', error);
+    logger.error('Create Order Action Error:', error);
     return {
       success: false,
       message:
@@ -67,7 +68,7 @@ export async function updateOrderAction(
       message: 'Order updated successfully!',
     };
   } catch (error: unknown) {
-    console.error('Update Order Action Error:', error);
+    logger.error('Update Order Action Error:', error);
     return {
       success: false,
       message:

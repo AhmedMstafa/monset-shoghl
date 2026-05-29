@@ -1,3 +1,5 @@
+import { logger } from './logger';
+
 const CLOUD_NAME = 'dkch4ilxx';
 const UPLOAD_PRESET = 'imdf2pqz';
 
@@ -18,7 +20,7 @@ export const uploadToCloudinary = async (
     const data = await response.json();
     return data.secure_url;
   } catch (error) {
-    console.error('Cloudinary Error:', error);
+    logger.error('Cloudinary Error:', error);
     return null;
   }
 };

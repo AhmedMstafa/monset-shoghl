@@ -29,6 +29,7 @@ countriesIcons.registerLocale(arabicLocale);
 const ALL_COUNTRIES_STATIC = Country.getAllCountries();
 
 import type { CustomerLocationProps } from '@/types/register';
+import { logger } from '@/lib/logger';
 
 export default function CustomerLocation({ onPrev }: CustomerLocationProps) {
   const dispatch = useDispatch();
@@ -112,7 +113,7 @@ export default function CustomerLocation({ onPrev }: CustomerLocationProps) {
         }
       } catch (error) {
         toast.error('unexpected error, please try again later');
-        console.error(error);
+        logger.error(error);
       }
     });
   };

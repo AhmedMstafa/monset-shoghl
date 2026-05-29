@@ -29,6 +29,7 @@ import type {
   FilterSectionProps,
   LookupSkillItem,
 } from '@/types/worker';
+import { logger } from '@/lib/logger';
 
 // Use WorkerListItem and helper props from types
 
@@ -211,7 +212,7 @@ export default function WorkersPage() {
           setSkills(lookupsRes.data.skills || []);
         }
       } catch (error) {
-        console.error('Error loading workers data:', error);
+        logger.error('Error loading workers data:', error);
       } finally {
         setLoading(false);
       }
