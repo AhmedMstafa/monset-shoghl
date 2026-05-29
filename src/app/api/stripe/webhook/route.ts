@@ -13,7 +13,7 @@ export async function POST(request: Request) {
   const sig = headerList.get('stripe-signature');
 
   if (!sig || !process.env.STRIPE_WEBHOOK_SECRET) {
-    console.error('[WEBHOOK] Missing signature or secret');
+    logger.error('[WEBHOOK] Missing signature or secret');
     return new Response('Webhook Secret or Signature missing', { status: 400 });
   }
 
@@ -26,7 +26,7 @@ export async function POST(request: Request) {
       process.env.STRIPE_WEBHOOK_SECRET,
     );
   } catch (error: unknown) {
-    console.error('[WEBHOOK] Signature verification failed:', error);
+    logger.error('[WEBHOOK] Signature verification failed:', error);
     return new Response('Signature verification failed', { status: 400 });
   }
 
@@ -34,7 +34,7 @@ export async function POST(request: Request) {
     try {
       await handleCheckoutCompleted(event);
     } catch (error) {
-      console.error('[WEBHOOK] Handler failed:', error);
+      logger.error('[WEBHOOK] Handler failed:', error);
       return new Response('Handler failed', { status: 500 });
     }
 

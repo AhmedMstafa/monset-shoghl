@@ -17,6 +17,7 @@ import FormInput from '../form/form-input';
 import FormLabel from '../form/form-label';
 
 import dictData from '@/dictionaries/ar.json';
+import { logger } from '@/lib/logger';
 
 const { customerDetails: t, errors: te } = dictData.auth.register;
 
@@ -103,7 +104,7 @@ export default function CustomerDetails({ onNext, onPrev }: StepNavProps) {
       );
       onNext();
     } catch (err) {
-      console.error('Email Check Error:', err);
+      logger.error('Email Check Error:', err);
     } finally {
       setLoading(false);
     }

@@ -11,6 +11,7 @@ import {
   ConfirmationResult,
 } from 'firebase/auth';
 import { updateUserData } from '@/redux/features/auth-registration-slice';
+import { logger } from '@/lib/logger';
 
 export default function PhoneWrapper({ children }: PhoneWrapperProps) {
   const dispatch = useDispatch();
@@ -40,7 +41,7 @@ export default function PhoneWrapper({ children }: PhoneWrapperProps) {
         }),
       );
     } catch (error) {
-      console.error('Resend Error:', error);
+      logger.error('Resend Error:', error);
       if (window.recaptchaVerifier) {
         window.recaptchaVerifier.clear();
         window.recaptchaVerifier = undefined;

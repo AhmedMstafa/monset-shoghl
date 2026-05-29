@@ -140,7 +140,7 @@ function makeEmail(first: string, last: string, suffix: string) {
 
 // ─── main ─────────────────────────────────────────────────────────────────────
 async function main() {
-  console.log('🗑  مسح البيانات القديمة...');
+  logger.log('🗑  مسح البيانات القديمة...');
 
   // الحذف بالترتيب الصحيح (child قبل parent)
   await prisma.message.deleteMany();
@@ -174,7 +174,7 @@ async function main() {
   await prisma.tag.deleteMany();
 
   // ── Lookup data (نفس بياناتك الأصلية) ────────────────────────────────────
-  console.log('📚 إنشاء بيانات الـ Lookup...');
+  logger.log('📚 إنشاء بيانات الـ Lookup...');
 
   await prisma.category.createMany({
     data: [
@@ -356,7 +356,7 @@ async function main() {
   const categories = await prisma.category.findMany({ select: { id: true } });
 
   // ── 100 Workers ───────────────────────────────────────────────────────────
-  console.log('👷 إنشاء 100 مشتغل...');
+  logger.log('👷 إنشاء 100 مشتغل...');
   const workerIds: number[] = [];
 
   for (let i = 0; i < 100; i++) {
@@ -416,7 +416,7 @@ async function main() {
   }
 
   // ── 100 Customers ─────────────────────────────────────────────────────────
-  console.log('🧑‍💼 إنشاء 100 كاستمر...');
+  logger.log('🧑‍💼 إنشاء 100 كاستمر...');
   const customerIds: number[] = [];
 
   for (let i = 0; i < 100; i++) {
@@ -451,7 +451,7 @@ async function main() {
   }
 
   // ── 100 Orders + 100 Proposals ────────────────────────────────────────────
-  console.log('📋 إنشاء 100 أوردر و 100 طلب...');
+  logger.log('📋 إنشاء 100 أوردر و 100 طلب...');
 
   // توزيع الـ statuses: 50 OPEN, 30 IN_PROGRESS, 20 CLOSED
   const statusPool: client.OrderStatus[] = [
@@ -518,18 +518,18 @@ async function main() {
     prisma.customerProfile.count(),
   ]);
 
-  console.log('\n✅ Seed اكتمل بنجاح!');
-  console.log(`   👤 Users total : ${users}`);
-  console.log(`   👷 Workers     : ${workers}`);
-  console.log(`   🧑 Customers   : ${customers}`);
-  console.log(`   📋 Orders      : ${orders}`);
-  console.log(`   📨 Proposals   : ${proposals}`);
-  console.log('\n🔑 كلمة السر لأي حساب: Demo@1234');
+  logger.log('\n✅ Seed اكتمل بنجاح!');
+  logger.log(`   👤 Users total : ${users}`);
+  logger.log(`   👷 Workers     : ${workers}`);
+  logger.log(`   🧑 Customers   : ${customers}`);
+  logger.log(`   📋 Orders      : ${orders}`);
+  logger.log(`   📨 Proposals   : ${proposals}`);
+  logger.log('\n🔑 كلمة السر لأي حساب: Demo@1234');
 }
 
 main()
   .catch((e) => {
-    console.error(e);
+    logger.error(e);
     process.exit(1);
   })
   .finally(() => prisma.$disconnect());

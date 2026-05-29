@@ -16,6 +16,7 @@ import Link from '@/components/link';
 import { Routs } from '@/constants/enums';
 
 import { auth } from '@/dictionaries/ar.json';
+import { logger } from '@/lib/logger';
 const t = auth.login;
 
 export default function Login() {
@@ -67,7 +68,7 @@ export default function Login() {
         setErrors({ email: result.message });
       }
     } catch (err) {
-      console.error('Login Error:', err);
+      logger.error('Login Error:', err);
       setErrors({ email: t.serverError });
     } finally {
       setLoading(false);

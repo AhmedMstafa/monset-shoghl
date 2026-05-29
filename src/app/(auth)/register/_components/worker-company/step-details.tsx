@@ -101,7 +101,7 @@ export default function WorkerBasicDetails({ onNext, onPrev }: StepNavProps) {
       );
       onNext();
     } catch (err) {
-      console.error(err);
+      logger.error(err);
     } finally {
       setLoading(false);
     }

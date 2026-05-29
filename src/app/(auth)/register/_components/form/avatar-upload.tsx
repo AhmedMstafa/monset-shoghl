@@ -5,6 +5,7 @@ import type { AvatarUploadProps } from '@/types/register';
 import Image from 'next/image';
 import { Camera, Loader2 } from 'lucide-react';
 import { uploadToCloudinary } from '@/lib/cloudinary';
+import { logger } from '@/lib/logger';
 
 export default function AvatarUpload({
   initialImage,
@@ -24,7 +25,7 @@ export default function AvatarUpload({
           onImageChange(url);
         }
       } catch (err) {
-        console.error('Upload Error:', err);
+        logger.error('Upload Error:', err);
       } finally {
         setIsUploading(false);
       }

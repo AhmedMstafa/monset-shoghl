@@ -164,7 +164,7 @@ export const StepRenderer = ({ currentStep, goToStep }: StepRendererProps) => {
       return (
         <CustomerLocation
           onPrev={() => goToStep(RegistrationStep.DETAILS)}
-          onNext={() => console.log('Final Step Customer')}
+          onNext={() => logger.log('Final Step Customer')}
         />
       );
 

@@ -2,6 +2,7 @@ import NextAuth from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
 import { authConfig } from './auth.config';
 import { loginUser } from '@/lib/services/auth.login.service';
+import { logger } from './logger';
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
@@ -16,7 +17,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           });
 
           if (result && result.user) {
-            console.log('User authenticated:', result.user);
+            logger.log('User authenticated:', result.user);
             return {
               id: result.user.id.toString(),
               email: result.user.email,

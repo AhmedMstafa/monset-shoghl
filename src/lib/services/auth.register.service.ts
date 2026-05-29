@@ -26,9 +26,9 @@ export function generateToken(
     return jwt.sign({ userId, accountType }, JWT_SECRET, signOptions);
   } catch (error) {
     if (error instanceof Error) {
-      console.error('Token generation failed:', error.message);
+      logger.error('Token generation failed:', error.message);
     } else {
-      console.error('Unknown error during token generation');
+      logger.error('Unknown error during token generation');
     }
     throw new Error('Failed to generate token');
   }
@@ -39,9 +39,9 @@ export function verifyToken(token: string): TokenPayload | null {
     return jwt.verify(token, JWT_SECRET) as TokenPayload;
   } catch (error) {
     if (error instanceof Error) {
-      console.error('JWT verification failed:', error.message);
+      logger.error('JWT verification failed:', error.message);
     } else {
-      console.error('Unknown error during JWT verification');
+      logger.error('Unknown error during JWT verification');
     }
     return null;
   }

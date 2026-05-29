@@ -24,6 +24,7 @@ import {
 } from '@/lib/services/external-profile.service';
 import { updateVerification } from '@/lib/services/verification.service';
 import { getReviewsForWorker } from '../services/review.service';
+import { logger } from '../logger';
 
 const PROFILE_PATH = '/worker-dashboard/profile';
 
@@ -323,7 +324,7 @@ export async function updateWorkerProfileAction(formData: {
     revalidatePath(PROFILE_PATH);
     return { success: true, message: 'تم حفظ كافة التغييرات بنجاح' };
   } catch (error) {
-    console.error('updateWorkerProfileAction Error:', error);
+    logger.error('updateWorkerProfileAction Error:', error);
     return { success: false, message: 'فشل في حفظ التغييرات' };
   }
 }
@@ -383,7 +384,7 @@ export async function getWorkerDetailByIdAction(
 
     return { success: true, data: fullWorkerData };
   } catch (error) {
-    console.error('Error in getWorkerDetailByIdAction:', error);
+    logger.error('Error in getWorkerDetailByIdAction:', error);
     return { success: false, message: 'فشل في جلب تفاصيل المشتغل.' };
   }
 }
