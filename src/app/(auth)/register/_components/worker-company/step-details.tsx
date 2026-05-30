@@ -19,6 +19,7 @@ import FormInput from '../form/form-input';
 import FormLabel from '../form/form-label';
 
 import dictData from '@/dictionaries/ar.json';
+import { logger } from '@/lib/logger';
 
 const { customerDetails: dict, errors: dictError } = dictData.auth.register;
 

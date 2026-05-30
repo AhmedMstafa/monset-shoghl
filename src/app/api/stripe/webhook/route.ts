@@ -2,9 +2,10 @@ import Stripe from 'stripe';
 import { handleCheckoutCompleted } from '@/lib/services/payment.service';
 import { headers } from 'next/headers';
 import { revalidatePath } from 'next/cache';
+import { logger } from '@/lib/logger';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: '2025-12-15.clover',
+  apiVersion: '2026-02-25.clover',
 });
 
 export async function POST(request: Request) {

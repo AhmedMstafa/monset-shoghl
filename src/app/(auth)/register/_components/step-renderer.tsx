@@ -26,6 +26,7 @@ import CustomerLocation from './customer/step-location';
 
 import { RegistrationStep, AccountType, EntityType } from '@/constants/enums';
 import PhoneWrapper from '@/app/(auth)/register/_components/common/phone-wrapper';
+import { logger } from '@/lib/logger';
 
 export const StepRenderer = ({ currentStep, goToStep }: StepRendererProps) => {
   const { common } = dict.auth.register;

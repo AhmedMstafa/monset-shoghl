@@ -2,7 +2,6 @@
 
 import * as React from 'react';
 import { useForm, Controller } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import {
   Edit3,
@@ -16,14 +15,19 @@ import {
   DollarSign,
 } from 'lucide-react';
 
-import type { OrderActionsProps, UpdateOrderInput } from '@/types/order';
-import { updateOrderSchema } from '@/lib/validations/order.validator';
+import type { OrderActionsProps } from '@/types/order';
 import {
   deleteOrderAction,
   toggleOrderAction,
   updateOrderAction,
 } from '@/lib/actions/order';
 import dictionary from '@/dictionaries/ar.json';
+
+type UpdateFormValues = {
+  title: string;
+  description: string;
+  budget: number | undefined;
+};
 
 export default function OrderActions({
   orderId,
@@ -35,19 +39,35 @@ export default function OrderActions({
   const [isPending, startTransition] = React.useTransition();
   const [isEditing, setIsEditing] = React.useState(false);
 
-  const form = useForm<UpdateOrderInput>({
-    resolver: zodResolver(updateOrderSchema),
+  const form = useForm<UpdateFormValues>({
     defaultValues: {
       title: initialData.title,
       description: initialData.description,
-      budget: initialData.budget,
+      budget: initialData.budget ?? undefined,
     },
   });
 
-  const onSave = (data: UpdateOrderInput) => {
+  const onSave = (data: UpdateFormValues) => {
+    if (!data.title || data.title.length < 5) {
+      form.setError('title', {
+        message: 'العنوان يجب أن يكون 5 حروف على الأقل',
+      });
+      return;
+    }
+    if (!data.description || data.description.length < 20) {
+      form.setError('description', {
+        message: 'الوصف يجب أن يكون 20 حرف على الأقل',
+      });
+      return;
+    }
+
     startTransition(async () => {
       try {
-        const result = await updateOrderAction(orderId, customerId, data);
+        const result = await updateOrderAction(orderId, customerId, {
+          title: data.title,
+          description: data.description,
+          budget: data.budget,
+        });
         if (result.success) {
           toast.success(t.messages.updateSuccess);
           setIsEditing(false);
@@ -140,9 +160,13 @@ export default function OrderActions({
               render={({ field, fieldState }) => (
                 <div>
                   <input
-                    {...field}
                     type="number"
-                    onChange={(e) => field.onChange(Number(e.target.value))}
+                    value={field.value ?? ''}
+                    onChange={(e) =>
+                      field.onChange(
+                        e.target.value ? Number(e.target.value) : undefined,
+                      )
+                    }
                     className={`w-full h-10 bg-gray-50 border rounded-md px-3 text-[12px] text-right focus:outline-none focus:ring-1 focus:ring-[#1ebba3] transition-all ${
                       fieldState.invalid ? 'border-red-300' : 'border-gray-100'
                     }`}

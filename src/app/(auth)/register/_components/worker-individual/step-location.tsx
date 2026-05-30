@@ -25,6 +25,7 @@ import LocationFields from '../form/location-input';
 import dictData from '@/dictionaries/ar.json';
 import router from 'next/router';
 import type { StepBackProps } from '@/types/register';
+import { logger } from '@/lib/logger';
 
 countriesIcons.registerLocale(arabicLocale);
 
@@ -101,7 +102,7 @@ export default function WorkerLocation({ onPrev }: StepBackProps) {
         } else {
           toast.error(result.message);
           if (result.errors) {
-            logger.error('Validation Errors:', result.errors);
+            logger.error('Validation Errors:');
           }
         }
       } catch (error) {

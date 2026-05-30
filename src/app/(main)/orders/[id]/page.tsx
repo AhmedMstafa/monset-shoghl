@@ -180,9 +180,9 @@ export default async function PublicOrderPage({
                   </div>
                 </div>
                 <div className="w-12 h-12 rounded-full overflow-hidden border border-[#EDF2F7] bg-[#F7FAFC] flex items-center justify-center shrink-0">
-                  {customer.image ? (
+                  {customer.user?.image ? (
                     <img
-                      src={customer.image}
+                      src={customer.user.image}
                       alt={customer.firstName}
                       className="w-full h-full object-cover"
                     />

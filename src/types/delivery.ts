@@ -3,11 +3,6 @@ export type DeliveryAttachmentInput = {
   type: string;
 };
 
-export type CreateDeliveryInput = {
-  details: string;
-  attachments?: DeliveryAttachmentInput[];
-};
-
 export interface DeliveryFormProps {
   orderId: number;
 }

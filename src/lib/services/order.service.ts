@@ -74,7 +74,13 @@ export async function findOrderById(orderId: number) {
       requiredSkills: requiredSkillsInclude,
       acceptedProposal: { include: { worker: true } },
       attachments: true,
-      customer: true,
+      customer: {
+        include: {
+          user: {
+            select: { image: true, isOnline: true },
+          },
+        },
+      },
       proposals: {
         include: { worker: true },
         orderBy: { createdAt: 'desc' },

@@ -25,6 +25,7 @@ import FormLabel from '../form/form-label';
 import dictData from '@/dictionaries/ar.json';
 import router from 'next/router';
 import type { StepBackProps } from '@/types/register';
+import { logger } from '@/lib/logger';
 
 countriesIcons.registerLocale(arabicLocale);
 

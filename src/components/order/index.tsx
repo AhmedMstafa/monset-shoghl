@@ -2,15 +2,11 @@
 
 import * as React from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import { order } from '@/dictionaries/ar.json';
 import { useRouter } from 'next/navigation';
-import type { AddOrderFormProps, CreateOrderInput, Skill } from '@/types/order';
-
-import { createOrderSchema } from '@/lib/validations/order.validator';
+import type { AddOrderFormProps } from '@/types/order';
 import { createOrderAction } from '@/lib/actions/order';
-
 import { Button } from '@/components/ui/button';
 import {
   Field,
@@ -24,7 +20,16 @@ import FileUploadGroup from '@/app/(auth)/register/_components/form/file-upload-
 import Link from '../link';
 import { Routs } from '@/constants/enums';
 
-type FormInput = CreateOrderInput;
+type OrderFormValues = {
+  title: string;
+  description: string;
+  status: 'OPEN' | 'IN_PROGRESS' | 'CLOSED';
+  budget?: number | undefined;
+  expectedDuration?: string;
+  skillIds?: number[];
+  subSkillIds?: number[];
+  attachments?: { url: string; type: 'IMAGE' | 'VIDEO' | 'FILE' }[];
+};
 
 export function AddOrderForm({ availableSkills }: AddOrderFormProps) {
   const router = useRouter();
@@ -32,8 +37,7 @@ export function AddOrderForm({ availableSkills }: AddOrderFormProps) {
     number | null
   >(null);
 
-  const form = useForm<FormInput>({
-    resolver: zodResolver(createOrderSchema),
+  const form = useForm<OrderFormValues>({
     defaultValues: {
       title: '',
       description: '',
@@ -46,9 +50,33 @@ export function AddOrderForm({ availableSkills }: AddOrderFormProps) {
 
   const selectedSubSkillIds = form.watch('subSkillIds') ?? [];
 
-  const onSubmit = async (data: FormInput) => {
+  const onSubmit = async (data: OrderFormValues) => {
+    // validation يدوي
+    if (!data.title || data.title.length < 5) {
+      form.setError('title', {
+        message: 'العنوان يجب أن يكون 5 حروف على الأقل',
+      });
+      return;
+    }
+    if (!data.description || data.description.length < 20) {
+      form.setError('description', {
+        message: 'الوصف يجب أن يكون 20 حرف على الأقل',
+      });
+      return;
+    }
+
     try {
-      const result = await createOrderAction(data as CreateOrderInput);
+      const result = await createOrderAction({
+        title: data.title,
+        description: data.description,
+        status: data.status,
+        budget: data.budget,
+        expectedDuration: data.expectedDuration,
+        skillIds: data.skillIds,
+        subSkillIds: data.subSkillIds,
+        attachments: data.attachments,
+      });
+
       if (result.success) {
         toast.success(order.success);
         form.reset();
@@ -65,13 +93,11 @@ export function AddOrderForm({ availableSkills }: AddOrderFormProps) {
   const toggleSubSkill = (subId: number) => {
     const currentSub = [...selectedSubSkillIds];
     const index = currentSub.indexOf(subId);
-
     if (index > -1) {
       currentSub.splice(index, 1);
     } else {
       currentSub.push(subId);
     }
-
     form.setValue('subSkillIds', currentSub, { shouldValidate: true });
     if (selectedMainSkill) {
       form.setValue('skillIds', [selectedMainSkill], { shouldValidate: true });
@@ -88,7 +114,7 @@ export function AddOrderForm({ availableSkills }: AddOrderFormProps) {
           name="title"
           control={form.control}
           render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
+            <Field data-invalid={!!fieldState.error}>
               <FieldLabel className="text-sm font-bold text-gray-700 mb-2 block">
                 {order.titleLabel}
               </FieldLabel>
@@ -97,7 +123,7 @@ export function AddOrderForm({ availableSkills }: AddOrderFormProps) {
                 placeholder={order.titlePlaceholder}
                 className="h-12 bg-gray-50 border-gray-200 rounded-lg focus:ring-[#26b1a5]"
               />
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+              {fieldState.error && <FieldError errors={[fieldState.error]} />}
             </Field>
           )}
         />
@@ -106,7 +132,7 @@ export function AddOrderForm({ availableSkills }: AddOrderFormProps) {
           name="description"
           control={form.control}
           render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
+            <Field data-invalid={!!fieldState.error}>
               <FieldLabel className="text-sm font-bold text-gray-700 mb-2 block">
                 {order.descriptionLabel}
               </FieldLabel>
@@ -118,7 +144,7 @@ export function AddOrderForm({ availableSkills }: AddOrderFormProps) {
                   className="bg-gray-50 border-gray-200 rounded-lg min-h-[150px] p-4 text-sm leading-loose"
                 />
               </InputGroup>
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+              {fieldState.error && <FieldError errors={[fieldState.error]} />}
             </Field>
           )}
         />
@@ -126,8 +152,8 @@ export function AddOrderForm({ availableSkills }: AddOrderFormProps) {
         <Controller
           name="attachments"
           control={form.control}
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
+          render={({ field }) => (
+            <Field>
               <FileUploadGroup
                 label={order.attachmentsLabel}
                 onUrlsChange={(urls) => {
@@ -180,6 +206,7 @@ export function AddOrderForm({ availableSkills }: AddOrderFormProps) {
                     <label
                       key={sub.id}
                       className={`px-4 py-1.5 rounded-full border cursor-pointer text-xs transition-all ${
+                        sub.id !== undefined &&
                         selectedSubSkillIds.includes(sub.id)
                           ? 'bg-[#26b1a5] border-[#26b1a5] text-white'
                           : 'bg-white border-gray-200 text-gray-500 hover:border-[#26b1a5]'
@@ -188,8 +215,13 @@ export function AddOrderForm({ availableSkills }: AddOrderFormProps) {
                       <input
                         type="checkbox"
                         className="hidden"
-                        checked={selectedSubSkillIds.includes(sub.id)}
-                        onChange={() => toggleSubSkill(sub.id)}
+                        checked={
+                          sub.id !== undefined &&
+                          selectedSubSkillIds.includes(sub.id)
+                        }
+                        onChange={() =>
+                          sub.id !== undefined && toggleSubSkill(sub.id)
+                        }
                       />
                       {sub.name}
                     </label>

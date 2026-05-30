@@ -20,12 +20,12 @@ export type WorkerReview = {
 export type AdWorker = {
   id?: number;
   userId?: number;
-  firstName?: string;
+  firstName: string;
   lastName?: string;
   jobTitle?: string | null;
   city?: string;
   country?: string;
-  user?: AdWorkerUser | null;
+  user: AdWorkerUser;
   reviews: WorkerReview[];
 };
 
@@ -38,7 +38,7 @@ export type AdSummary = {
   category?: Category | null;
   categoryId?: number;
   attachments: AdAttachment[];
-  worker?: AdWorker | null;
+  worker: AdWorker;
   reviews: { rating: number }[];
 };
 

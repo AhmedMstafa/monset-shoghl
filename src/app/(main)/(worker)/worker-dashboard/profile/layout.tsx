@@ -20,7 +20,7 @@ export default async function WorkerProfileLayout({ children }: LayoutProps) {
   }
 
   const worker = result.data;
-  const workerId = worker.userId || worker.id;
+  const workerId = worker.userId;
 
   const sidebarProfile = {
     firstName: worker.firstName,
@@ -72,7 +72,7 @@ export default async function WorkerProfileLayout({ children }: LayoutProps) {
             />
           </div>
 
-          <main className="flex-1 min-h-[500px]">{children}</main>
+          <main className="flex-1 min-h-125">{children}</main>
         </div>
       </div>
 

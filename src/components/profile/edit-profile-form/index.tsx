@@ -206,7 +206,9 @@ function SkillTag({ name, onRemove }: SkillTagProps) {
   );
 }
 
-function PersonalInfoSection({
+function PersonalInfoSection<
+  TFieldValues extends CustomerFormValues | WorkerFormValues,
+>({
   register,
   control,
   errors,
@@ -217,7 +219,13 @@ function PersonalInfoSection({
   setCountryCode,
   setValue,
   watch,
-}: PersonalInfoSectionProps) {
+}: PersonalInfoSectionProps<TFieldValues>) {
+  const regWorker = register as unknown as UseFormRegister<WorkerFormValues>;
+  const regCust = register as unknown as UseFormRegister<CustomerFormValues>;
+  const valCust = setValue as unknown as UseFormSetValue<CustomerFormValues>;
+  const watchCust = watch as unknown as UseFormWatch<CustomerFormValues>;
+  const errorsCust = errors as unknown as FieldErrors<CustomerFormValues>;
+
   return (
     <>
       <SectionCard icon={User} title={t.personalInfoTitle}>
@@ -227,15 +235,15 @@ function PersonalInfoSection({
               label={t.firstNameLabel}
               placeholder={t.firstNamePlaceholder}
               required
-              {...register('firstName')}
-              error={errors.firstName?.message}
+              {...regCust('firstName')}
+              error={errorsCust.firstName?.message}
             />
             <FormInput
               label={t.lastNameLabel}
               placeholder={t.lastNamePlaceholder}
               required
-              {...register('lastName')}
-              error={errors.lastName?.message}
+              {...regCust('lastName')}
+              error={errorsCust.lastName?.message}
             />
           </div>
 
@@ -263,7 +271,7 @@ function PersonalInfoSection({
           <div className="grid grid-cols-2 gap-4 items-start">
             <Controller
               name="gender"
-              control={control}
+              control={control as unknown as Control<CustomerFormValues>}
               render={({ field }) => (
                 <GenderSelector
                   value={field.value === 'MALE' ? 'male' : 'female'}
@@ -279,16 +287,16 @@ function PersonalInfoSection({
                 label={t.jobTitleLabel}
                 placeholder={t.jobTitlePlaceholder}
                 required
-                {...register('jobTitle')}
-                error={errors.jobTitle?.message}
+                {...regWorker('jobTitle')}
+                error={(errors as unknown as FieldErrors<WorkerFormValues>).jobTitle?.message}
               />
             ) : (
               <FormInput
                 label={t.nationalityLabel}
                 placeholder={t.nationalityLabel}
                 required
-                {...register('nationality')}
-                error={errors.nationality?.message}
+                {...regCust('nationality')}
+                error={errorsCust.nationality?.message}
               />
             )}
           </div>
@@ -298,8 +306,8 @@ function PersonalInfoSection({
               label={t.nationalityLabel}
               placeholder={t.nationalityLabel}
               required
-              {...register('nationality')}
-              error={errors.nationality?.message}
+              {...regCust('nationality')}
+              error={errorsCust.nationality?.message}
             />
           )}
         </div>
@@ -333,8 +341,8 @@ function PersonalInfoSection({
             placeholder="0000000000000"
             required
             dir="ltr"
-            {...register('nationalId')}
-            error={errors.nationalId?.message}
+            {...regCust('nationalId')}
+            error={errorsCust.nationalId?.message}
           />
         </div>
       </SectionCard>
@@ -345,7 +353,7 @@ function PersonalInfoSection({
             label=""
             placeholder={t.bioPlaceholder}
             multiline
-            {...register('bio')}
+            {...regWorker('bio')}
           />
         </SectionCard>
       )}
@@ -353,20 +361,20 @@ function PersonalInfoSection({
       <SectionCard icon={MapPin} title={t.locationTitle}>
         <LocationFields
           countryCode={countryCode}
-          cityName={watch('city') ?? ''}
-          district={watch('district') ?? ''}
+          cityName={watchCust('city') ?? ''}
+          district={watchCust('district') ?? ''}
           showNationality={false}
           showDistrict={true}
-          errors={errors}
+          errors={errorsCust as unknown as Record<string, string>}
           onCountryChange={(code, name) => {
             setCountryCode(code);
-            setValue('country', name, { shouldValidate: true });
-            setValue('city', '');
+            valCust('country', name, { shouldValidate: true });
+            valCust('city', '');
           }}
           onCityChange={(name) =>
-            setValue('city', name, { shouldValidate: true })
+            valCust('city', name, { shouldValidate: true })
           }
-          onDistrictChange={(val) => setValue('district', val)}
+          onDistrictChange={(val) => valCust('district', val)}
         />
       </SectionCard>
     </>

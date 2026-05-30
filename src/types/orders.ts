@@ -22,6 +22,7 @@ export type OrderCustomer = {
   image?: string | null;
   completionRate?: number | null;
   country?: string | null;
+  city?: string | null;
   user?: { image?: string | null };
 };
 
@@ -57,8 +58,8 @@ export type Order = {
   updatedAt?: string;
   customerId: number;
   customer?: OrderCustomer | null;
-  requiredSkills?: RequiredSkill[];
-  attachments?: OrderAttachment[];
+  requiredSkills: RequiredSkill[];
+  attachments: OrderAttachment[];
   proposals?: ProposalSummary[];
   delivery?: {
     id: number;
