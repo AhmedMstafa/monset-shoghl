@@ -183,17 +183,19 @@ export interface SkillTagProps {
   onRemove: () => void;
 }
 
-export interface PersonalInfoSectionProps {
-  register: UseFormRegister<CustomerFormValues | WorkerFormValues>;
-  control: Control<CustomerFormValues | WorkerFormValues>;
-  errors: FieldErrors<CustomerFormValues | WorkerFormValues>;
+export interface PersonalInfoSectionProps<
+  TFieldValues extends CustomerFormValues | WorkerFormValues = CustomerFormValues | WorkerFormValues,
+> {
+  register: UseFormRegister<TFieldValues>;
+  control: Control<TFieldValues>;
+  errors: FieldErrors<TFieldValues>;
   profile: CustomerProfile | WorkerProfile;
   showJobTitle?: boolean;
   showBio?: boolean;
   countryCode: string;
   setCountryCode: (code: string) => void;
-  setValue: UseFormSetValue<CustomerFormValues | WorkerFormValues>;
-  watch: UseFormWatch<CustomerFormValues | WorkerFormValues>;
+  setValue: UseFormSetValue<TFieldValues>;
+  watch: UseFormWatch<TFieldValues>;
 }
 
 export interface CustomerFormProps {

@@ -9,7 +9,9 @@ export type WorkerProfileDetailLanguage = {
 };
 
 export type WorkerProfileDetailVerification = {
+  type?: string | null; // ✅ أضف السطر ده
   documentNumber?: string | null;
+  email?: string | null;
 };
 
 export type WorkerProfileDetailTag = {
@@ -29,7 +31,7 @@ export type WorkerExternalProfile = {
   id?: number;
   platform?: string;
   profileUrl?: string;
-  logoUrl?: string;
+  logoUrl?: string | null;
 };
 
 export type WorkerProfileDetail = {
@@ -66,7 +68,7 @@ export type WorkerProfileUser = {
   isOnline?: boolean;
   fullName?: string | null;
   completionRate?: number | null;
-  createdAt?: string | null;
+  createdAt?: string | Date | null;
 };
 
 export type WorkerDetail = {

@@ -3,6 +3,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import * as client from '../generated/prisma/client';
 import * as dotenv from 'dotenv';
 import bcrypt from 'bcryptjs';
+import { logger } from '@/lib/logger';
 
 dotenv.config();
 

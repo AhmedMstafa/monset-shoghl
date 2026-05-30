@@ -188,7 +188,7 @@ function WorkerCard({ worker }: WorkerCardProps) {
 
 export default function WorkersPage() {
   const t = dictionary.workers;
-  const [workers, setWorkers] = useState<WorkerType[]>([]);
+  const [workers, setWorkers] = useState<WorkerListItem[]>([]);
   const [skills, setSkills] = useState<LookupSkillItem[]>([]);
   const [loading, setLoading] = useState(true);
 

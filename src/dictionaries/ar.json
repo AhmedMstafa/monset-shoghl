@@ -344,6 +344,7 @@
     "customerProfileTitle": "حسابي الشخصي"
   },
   "profileSidebar": {
+    "userFallback": "مستخدم شُغل",
     "sectionTitle": "الحساب الشخصي",
     "account": "الحساب الشخصي",
     "orders": "طلباتي",
@@ -506,7 +507,10 @@
     "country": "بلد الإقامة",
     "gender": "النوع",
     "male": "ذكر",
-    "female": "أنثى"
+    "female": "أنثى",
+    "verifyEmail": "البريد الإلكتروني",
+    "verifyPhone": "رقم الجوال",
+    "verifyNationalId": "الهوية الوطنية"
   },
   "customerProfilePage": {
     "personalInfoTitle": "معلوماتك الشخصية",

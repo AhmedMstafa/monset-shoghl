@@ -1,12 +1,11 @@
-import NextAuth from 'next-auth';
-import { authConfig } from '@/lib/auth.config';
-import { NextRequest } from 'next/server';
+import NextAuth, { NextAuthRequest } from 'next-auth';
+import { authConfig } from './lib/auth.config';
 
 const { auth } = NextAuth(authConfig);
 
-export const proxy = auth((req: NextRequest) => {
+export const proxy = auth((req: NextAuthRequest) => {
   const { nextUrl } = req;
-  const isLoggedIn = !!(req as any).auth;
+  const isLoggedIn = !!req.auth;
 
   // مثال: حماية مسارات الـ dashboard
   if (nextUrl.pathname.startsWith('/dashboard') && !isLoggedIn) {

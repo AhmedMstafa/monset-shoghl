@@ -16,6 +16,7 @@ const PROFILE_PATH = '/customer-dashboard/profile';
 // ── Get My Profile ────────────────────────────────────────────────────────────
 export async function getMyCustomerProfileAction(): Promise<
   ActionResponse<{
+    userId?: number;
     firstName: string;
     lastName: string;
     gender?: string | null;
@@ -25,7 +26,13 @@ export async function getMyCustomerProfileAction(): Promise<
     district?: string | null;
     nationalId?: string | null;
     socialLinks?: Record<string, string> | null;
-    user: { email: string | null; phone: string | null };
+    completionRate: number;
+    user: {
+      email: string | null;
+      phone: string | null;
+      image?: string | null;
+      isOnline?: boolean;
+    };
   }>
 > {
   const session = await auth();
@@ -53,12 +60,15 @@ export async function getMyCustomerProfileAction(): Promise<
         city: profile.city,
         district: profile.district,
         nationalId: profile.nationalId,
+        completionRate: profile.completionRate,
         socialLinks: profile.socialLinks
           ? (profile.socialLinks as Record<string, string>)
           : null,
         user: {
           email: profile.user.email,
           phone: profile.user.phone,
+          image: profile.user.image,
+          isOnline: profile.user.isOnline,
         },
       },
       message: 'Profile fetched successfully.',

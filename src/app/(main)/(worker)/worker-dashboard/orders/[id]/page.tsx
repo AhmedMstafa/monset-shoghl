@@ -21,6 +21,7 @@ import { DeliveryForm } from '@/components/delivery-form';
 import dictionary from '@/dictionaries/ar.json';
 import type { Order, ProposalSummary } from '@/types/orders';
 import type { WorkerOrderPageProps } from '@/types/page';
+import { ProposalStatus } from '../../../../../../../generated/prisma/client';
 
 export default async function WorkerOrderPage({
   params,
@@ -64,6 +65,7 @@ export default async function WorkerOrderPage({
       : order.status === 'IN_PROGRESS'
         ? 'text-blue-500'
         : 'text-[#A0AEC0]';
+  if (!order.customer) return notFound();
 
   const customer = order.customer;
   const isAcceptedWorker = order.acceptedProposal?.workerId === workerId;
@@ -326,7 +328,7 @@ export default async function WorkerOrderPage({
                         price: myProposal.price,
                         duration: myProposal.duration,
                         description: myProposal.description,
-                        status: myProposal.status,
+                        status: myProposal.status as ProposalStatus,
                       }
                     : null
                 }

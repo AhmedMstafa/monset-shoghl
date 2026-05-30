@@ -75,7 +75,6 @@ export default function WorkerProposalForm({
       try {
         const result = await cancelProposalAction(
           existingProposal.id,
-          workerId,
         );
         if (result.success) {
           toast.success(t.messages.cancelSuccess);

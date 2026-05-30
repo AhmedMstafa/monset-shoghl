@@ -1,4 +1,5 @@
-import type { NextAuthConfig } from 'next-auth';
+import type { NextAuthConfig, User } from 'next-auth';
+import type { AccountType } from '@/types/user';
 
 export const authConfig = {
   session: {
@@ -12,19 +13,21 @@ export const authConfig = {
   callbacks: {
     async jwt({ token, user }) {
       if (user) {
-        token.id = user.id as string;
-        token.accountType = user.accountType;
-        token.picture = user.image as string;
-        token.name = user.name as string;
+        const u = user as User;
+        token.id = u.id as string;
+        token.accountType = u.accountType;
+        token.picture = u.image as string;
+        token.name = u.name as string;
       }
       return token;
     },
     async session({ session, token }) {
       if (session.user) {
-        session.user.id = token.id;
-        session.user.accountType = token.accountType;
-        session.user.image = token.picture as string;
-        session.user.name = token.name as string;
+        const u = session.user as User;
+        u.id = token.id as string;
+        u.accountType = token.accountType as AccountType;
+        u.image = token.picture as string;
+        u.name = token.name as string;
       }
       return session;
     },

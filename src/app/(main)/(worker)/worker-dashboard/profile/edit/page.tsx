@@ -122,7 +122,7 @@ export default async function WorkerEditPage() {
           })),
         portfolioUrls: portfolios.map((d) => d.portfolio?.url ?? ''),
       }}
-      lookups={lookups}
+      lookups={lookups as any}
     />
   );
 }

@@ -134,8 +134,12 @@ export default function Sidebar({
       >
         <div className="relative w-24 h-24 mx-auto mb-3">
           <img
-            src={imageUrl ?? '/profile-man.png'}
-            alt={fullName}
+            src={
+              imageUrl && imageUrl.startsWith('http')
+                ? imageUrl
+                : '/images/user.svg'
+            }
+            alt={fullName || 'profile'}
             className="w-full h-full rounded-xl object-cover border-4 border-slate-50 shadow-sm"
           />
 

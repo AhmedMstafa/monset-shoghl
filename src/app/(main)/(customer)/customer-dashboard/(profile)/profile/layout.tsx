@@ -22,13 +22,13 @@ export default async function ProfileLayout({ children }: LayoutProps) {
   }
 
   const profile = result.data;
-  const customerId = profile.userId || profile.id;
+  const customerId = profile.userId || undefined;
 
   const sidebarProfile = {
-    firstName: profile.firstName,
-    lastName: profile.lastName,
-    city: profile.city,
-    country: profile.country,
+    firstName: profile.firstName ?? '',
+    lastName: profile.lastName ?? '',
+    city: profile.city ?? undefined,
+    country: profile.country ?? undefined,
     completionRate: profile.completionRate ?? 0,
     isOnline: profile.user?.isOnline ?? false,
     imageUrl: profile.user?.image ?? undefined,
@@ -73,7 +73,7 @@ export default async function ProfileLayout({ children }: LayoutProps) {
             />
           </div>
 
-          <main className="flex-1 min-h-[500px]">{children}</main>
+          <main className="flex-1 min-h-125">{children}</main>
         </div>
       </div>
 

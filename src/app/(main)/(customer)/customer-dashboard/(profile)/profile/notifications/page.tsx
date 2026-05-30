@@ -9,10 +9,12 @@ export default async function NotificationsPage() {
 
   const result = await getMyNotificationsAction({ limit: 50 });
 
-  const notifications = result.success
-    ? (result.data?.notifications ?? [])
-    : [];
-  const unreadCount = result.success ? (result.data?.unreadCount ?? 0) : 0;
+  const data = result.data as
+    | { notifications: any[]; unreadCount: number }
+    | undefined;
+
+  const notifications = result.success ? (data?.notifications ?? []) : [];
+  const unreadCount = result.success ? (data?.unreadCount ?? 0) : 0;
 
   return (
     <NotificationsList

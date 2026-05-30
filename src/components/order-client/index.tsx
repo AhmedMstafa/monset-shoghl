@@ -13,11 +13,10 @@ import {
   ChevronLeft,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-// تأكد من صحة مسار ملف الـ JSON في مشروعك
 import dictionary from '@/dictionaries/ar.json';
-import type { OrdersClientProps } from '@/types/orders';
+import type { Order, OrdersClientProps } from '@/types/orders';
+import type { Skill } from '@/types/order';
 
-// دالة الوقت محتفظة بالمنطق الخاص بها، ويمكنك لاحقاً نقل نصوصها للـ JSON أيضاً
 function timeAgo(dateStr: string) {
   const diffMs = Date.now() - new Date(dateStr).getTime();
   const diffMins = Math.floor(diffMs / 60000);
@@ -39,8 +38,6 @@ export default function OrdersClient({
   accountType,
 }: OrdersClientProps) {
   const router = useRouter();
-
-  // اختصار للوصول للنصوص
   const t = dictionary;
 
   const [search, setSearch] = useState('');
@@ -61,7 +58,7 @@ export default function OrdersClient({
 
   function toggleCategory(cat: Skill) {
     const isCatSelected = selectedSkillIds.includes(cat.id);
-    const subIds = cat.subSkills.map((s) => s.id);
+    const subIds = cat.subSkills.map((s) => s.id).filter(Boolean) as number[];
 
     if (isCatSelected) {
       setSelectedSkillIds((prev) => prev.filter((id) => id !== cat.id));
@@ -102,14 +99,19 @@ export default function OrdersClient({
         !search ||
         order.title.toLowerCase().includes(search.toLowerCase()) ||
         order.description.toLowerCase().includes(search.toLowerCase());
+
       const matchSkill =
         selectedSkillIds.length === 0 ||
-        order.requiredSkills.some((s) => selectedSkillIds.includes(s.skill.id));
+        order.requiredSkills.some(
+          (s) => s.skill?.id && selectedSkillIds.includes(s.skill.id),
+        );
+
       const matchSubSkill =
         selectedSubSkillIds.length === 0 ||
         order.requiredSkills.some(
-          (s) => s.subSkill && selectedSubSkillIds.includes(s.subSkill.id),
+          (s) => s.subSkill?.id && selectedSubSkillIds.includes(s.subSkill.id),
         );
+
       return (
         matchSearch &&
         matchSkill &&
@@ -127,7 +129,6 @@ export default function OrdersClient({
 
   return (
     <div className="min-h-screen bg-[#F9FAFB] text-right" dir="rtl">
-      {/* Breadcrumbs */}
       <div className="bg-white border-b border-slate-100 py-3 mb-6">
         <div className="max-w-7xl mx-auto px-4 flex items-center gap-2 text-[12px] text-slate-400">
           <span className="hover:text-[#1DB9C3] cursor-pointer transition-colors">
@@ -162,7 +163,6 @@ export default function OrdersClient({
             </div>
           </div>
 
-          {/* Categories & Skills */}
           <div className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
             <div className="p-4 border-b border-slate-50 bg-[#FDFDFD] flex items-center justify-between">
               <h3 className="font-bold text-slate-800 text-[15px]">
@@ -225,8 +225,13 @@ export default function OrdersClient({
                           </span>
                           <input
                             type="checkbox"
-                            checked={selectedSubSkillIds.includes(sub.id)}
-                            onChange={() => toggleSubSkill(sub.id)}
+                            checked={
+                              sub.id !== undefined &&
+                              selectedSubSkillIds.includes(sub.id)
+                            }
+                            onChange={() =>
+                              sub.id !== undefined && toggleSubSkill(sub.id)
+                            }
                             className="w-3.5 h-3.5 rounded border-slate-200 text-[#1DB9C3] accent-[#1DB9C3]"
                           />
                         </label>
@@ -238,7 +243,6 @@ export default function OrdersClient({
             </div>
           </div>
 
-          {/* Budget Range */}
           <div className="bg-white rounded-xl border border-slate-100 shadow-sm p-5">
             <h3 className="font-bold text-slate-800 mb-5 text-[15px]">
               {t.ordersList.priceFilter}
@@ -266,7 +270,6 @@ export default function OrdersClient({
             </div>
           </div>
 
-          {/* Reset Filters */}
           {(search ||
             selectedSkillIds.length > 0 ||
             selectedSubSkillIds.length > 0 ||
@@ -280,7 +283,7 @@ export default function OrdersClient({
           )}
         </aside>
 
-        {/* Main List Area */}
+        {/* Main List */}
         <div className="lg:col-span-3">
           <div className="flex items-center justify-between mb-6 px-1">
             <h2 className="text-lg font-bold text-slate-800">
@@ -330,7 +333,10 @@ export default function OrdersClient({
                       <div className="flex items-center gap-1.5 text-[#1DB9C3] bg-[#1DB9C3]/5 px-3 py-1.5 rounded-lg shrink-0 border border-[#1DB9C3]/10">
                         <MessageSquare size={14} />
                         <span className="text-xs font-bold">
-                          {order._count?.proposals ?? 0} {t.ordersList.offers}
+                          {(order as any)._count?.proposals ??
+                            order.proposals?.length ??
+                            0}{' '}
+                          {t.ordersList.offers}
                         </span>
                       </div>
                     </div>
@@ -345,7 +351,7 @@ export default function OrdersClient({
                           key={idx}
                           className="bg-[#F8FAFB] text-slate-500 px-3 py-1 rounded text-[11px] border border-slate-50"
                         >
-                          {s.subSkill?.name ?? s.skill.name}
+                          {s.subSkill?.name ?? s.skill?.name}
                         </span>
                       ))}
                     </div>
@@ -383,7 +389,6 @@ export default function OrdersClient({
             </div>
           )}
 
-          {/* Pagination */}
           {totalPages > 1 && (
             <div className="flex justify-center mt-12 gap-2">
               {[...Array(totalPages)].map((_, i) => (

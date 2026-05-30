@@ -23,7 +23,7 @@ export default function QRCodeModal() {
   const jobTitle = currentWorker.jobTitle || '';
 
   const profileId =
-    currentWorker.id || currentWorker.userId || currentWorker.user?.id;
+    currentWorker.userId || currentWorker.user?.id;
 
   const isCustomer = !currentWorker.jobTitle;
 

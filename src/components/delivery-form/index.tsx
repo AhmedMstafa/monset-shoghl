@@ -1,11 +1,12 @@
 'use client';
 
 import * as React from 'react';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Controller, useForm } from 'react-hook-form';
+import { useForm, Controller } from 'react-hook-form';
 import { toast } from 'sonner';
-import { createDeliverySchema } from '@/lib/validations/delivery.validator';
-import type { CreateDeliveryInput, DeliveryFormProps } from '@/types/delivery';
+import type {
+  DeliveryFormProps,
+  DeliveryAttachmentInput,
+} from '@/types/delivery';
 import { createDeliveryAction } from '@/lib/actions/delivery.action';
 import { Button } from '@/components/ui/button';
 import {
@@ -18,20 +19,35 @@ import { InputGroup, InputGroupTextarea } from '@/components/ui/input-group';
 import FileUploadGroup from '@/app/(auth)/register/_components/form/file-upload-group';
 import { useRouter } from 'next/navigation';
 
+type DeliveryFormValues = {
+  details: string;
+  attachments: DeliveryAttachmentInput[];
+};
+
 export function DeliveryForm({ orderId }: DeliveryFormProps) {
   const router = useRouter();
 
-  const form = useForm<CreateDeliveryInput>({
-    resolver: zodResolver(createDeliverySchema),
+  const form = useForm<DeliveryFormValues>({
     defaultValues: {
       details: '',
       attachments: [],
     },
   });
 
-  async function onSubmit(data: CreateDeliveryInput) {
+  async function onSubmit(data: DeliveryFormValues) {
+    if (data.details.trim().length < 10) {
+      form.setError('details', {
+        message: 'الوصف مطلوب (10 حروف على الأقل)',
+      });
+      return;
+    }
+
     try {
-      const result = await createDeliveryAction(orderId, data);
+      const result = await createDeliveryAction(orderId, {
+        details: data.details,
+        attachments: data.attachments,
+      });
+
       if (result.success) {
         toast.success('تم تسليم الأوردر بنجاح، في انتظار تأكيد الدفع');
         router.refresh();
@@ -54,7 +70,7 @@ export function DeliveryForm({ orderId }: DeliveryFormProps) {
             name="details"
             control={form.control}
             render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid}>
+              <Field data-invalid={!!fieldState.error}>
                 <FieldLabel className="text-foreground font-bold text-sm sm:text-base mb-2 block">
                   التفاصيل <span className="text-destructive">*</span>
                 </FieldLabel>
@@ -66,9 +82,7 @@ export function DeliveryForm({ orderId }: DeliveryFormProps) {
                     className="min-h-28 sm:min-h-32 bg-secondary border-none rounded-lg p-3 sm:p-4 text-sm sm:text-base focus-visible:ring-primary/30"
                   />
                 </InputGroup>
-                {fieldState.invalid && (
-                  <FieldError errors={[fieldState.error]} />
-                )}
+                {fieldState.error && <FieldError errors={[fieldState.error]} />}
               </Field>
             )}
           />
@@ -77,20 +91,17 @@ export function DeliveryForm({ orderId }: DeliveryFormProps) {
             name="attachments"
             control={form.control}
             render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid}>
+              <Field data-invalid={!!fieldState.error}>
                 <FileUploadGroup
                   label="الملفات"
                   onUrlsChange={(urls) => {
-                    const formatted = urls.map((url) => ({
-                      url,
-                      type: 'FILE',
-                    }));
+                    const formatted: DeliveryAttachmentInput[] = urls.map(
+                      (url) => ({ url, type: 'FILE' }),
+                    );
                     field.onChange(formatted);
                   }}
                 />
-                {fieldState.invalid && (
-                  <FieldError errors={[fieldState.error]} />
-                )}
+                {fieldState.error && <FieldError errors={[fieldState.error]} />}
               </Field>
             )}
           />

@@ -2,16 +2,14 @@
 
 import * as React from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
 import { useTransition, useState } from 'react';
 import { Loader2, Trash2, AlertTriangle, X } from 'lucide-react';
 
-import { updateOrderSchema } from '@/lib/validations/order.validator';
 import { updateOrderAction, deleteOrderAction } from '@/lib/actions/order';
 import dictionary from '@/dictionaries/ar.json';
-import type { EditOrderFormProps, UpdateOrderInput } from '@/types/order';
+import type { EditOrderFormProps } from '@/types/order';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -23,8 +21,16 @@ import {
 import { Input } from '@/components/ui/input';
 import { InputGroup, InputGroupTextarea } from '@/components/ui/input-group';
 
-// ── Types ─────────────────────────────────────────────────────────────────────
-// ── Component ─────────────────────────────────────────────────────────────────
+// ─── Local form type منفصل عن الـ zod ────────────────────────────────────────
+type EditOrderFormValues = {
+  title: string;
+  description: string;
+  budget: number | undefined;
+  expectedDuration: string | undefined;
+  skillIds: number[];
+  subSkillIds: number[];
+};
+
 export default function EditOrderForm({
   order,
   availableSkills,
@@ -45,8 +51,8 @@ export default function EditOrderForm({
   >(currentSkillId);
 
   const t = dictionary.editOrderForm;
-  const form = useForm<UpdateOrderInput>({
-    resolver: zodResolver(updateOrderSchema),
+
+  const form = useForm<EditOrderFormValues>({
     defaultValues: {
       title: order.title,
       description: order.description,
@@ -60,9 +66,30 @@ export default function EditOrderForm({
   const selectedSubSkillIds = form.watch('subSkillIds') ?? [];
 
   // ── Submit ────────────────────────────────────────────────────────────────────
-  const onSubmit = (data: UpdateOrderInput) => {
+  const onSubmit = (data: EditOrderFormValues) => {
+    if (!data.title || data.title.length < 5) {
+      form.setError('title', {
+        message: 'العنوان يجب أن يكون 5 حروف على الأقل',
+      });
+      return;
+    }
+    if (!data.description || data.description.length < 20) {
+      form.setError('description', {
+        message: 'الوصف يجب أن يكون 20 حرف على الأقل',
+      });
+      return;
+    }
+
     startTransition(async () => {
-      const result = await updateOrderAction(order.id, order.customerId, data);
+      const result = await updateOrderAction(order.id, order.customerId, {
+        title: data.title,
+        description: data.description,
+        budget: data.budget,
+        expectedDuration: data.expectedDuration,
+        skillIds: data.skillIds,
+        subSkillIds: data.subSkillIds,
+      });
+
       if (result.success) {
         toast.success(t.updateSuccess);
         router.push('/customer-dashboard/profile/orders');
@@ -113,7 +140,7 @@ export default function EditOrderForm({
             name="title"
             control={form.control}
             render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid}>
+              <Field data-invalid={!!fieldState.error}>
                 <FieldLabel className="text-sm font-bold text-gray-700 mb-2 block">
                   {t.titleLabel}
                 </FieldLabel>
@@ -122,9 +149,7 @@ export default function EditOrderForm({
                   placeholder={t.titlePlaceholder}
                   className="h-12 bg-gray-50 border-gray-200 rounded-lg"
                 />
-                {fieldState.invalid && (
-                  <FieldError errors={[fieldState.error]} />
-                )}
+                {fieldState.error && <FieldError errors={[fieldState.error]} />}
               </Field>
             )}
           />
@@ -134,7 +159,7 @@ export default function EditOrderForm({
             name="description"
             control={form.control}
             render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid}>
+              <Field data-invalid={!!fieldState.error}>
                 <FieldLabel className="text-sm font-bold text-gray-700 mb-2 block">
                   {t.descriptionLabel}
                 </FieldLabel>
@@ -146,9 +171,7 @@ export default function EditOrderForm({
                     className="bg-gray-50 border-gray-200 rounded-lg min-h-[150px] p-4 text-sm leading-loose"
                   />
                 </InputGroup>
-                {fieldState.invalid && (
-                  <FieldError errors={[fieldState.error]} />
-                )}
+                {fieldState.error && <FieldError errors={[fieldState.error]} />}
               </Field>
             )}
           />
@@ -158,22 +181,22 @@ export default function EditOrderForm({
             name="budget"
             control={form.control}
             render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid}>
+              <Field data-invalid={!!fieldState.error}>
                 <FieldLabel className="text-sm font-bold text-gray-700 mb-2 block">
                   {t.budgetLabel}
                 </FieldLabel>
                 <Input
-                  {...field}
                   type="number"
+                  value={field.value ?? ''}
+                  onChange={(e) =>
+                    field.onChange(
+                      e.target.value ? Number(e.target.value) : undefined,
+                    )
+                  }
                   placeholder={t.budgetPlaceholder}
                   className="h-12 bg-gray-50 border-gray-200 rounded-lg"
-                  onChange={(e) =>
-                    field.onChange(e.target.valueAsNumber || undefined)
-                  }
                 />
-                {fieldState.invalid && (
-                  <FieldError errors={[fieldState.error]} />
-                )}
+                {fieldState.error && <FieldError errors={[fieldState.error]} />}
               </Field>
             )}
           />
@@ -183,18 +206,17 @@ export default function EditOrderForm({
             name="expectedDuration"
             control={form.control}
             render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid}>
+              <Field data-invalid={!!fieldState.error}>
                 <FieldLabel className="text-sm font-bold text-gray-700 mb-2 block">
                   {t.expectedDurationLabel}
                 </FieldLabel>
                 <Input
                   {...field}
+                  value={field.value ?? ''}
                   placeholder={t.expectedDurationPlaceholder}
                   className="h-12 bg-gray-50 border-gray-200 rounded-lg"
                 />
-                {fieldState.invalid && (
-                  <FieldError errors={[fieldState.error]} />
-                )}
+                {fieldState.error && <FieldError errors={[fieldState.error]} />}
               </Field>
             )}
           />
@@ -235,6 +257,7 @@ export default function EditOrderForm({
                       <label
                         key={sub.id}
                         className={`px-4 py-1.5 rounded-full border cursor-pointer text-xs transition-all ${
+                          sub.id !== undefined &&
                           selectedSubSkillIds.includes(sub.id)
                             ? 'bg-[#26b1a5] border-[#26b1a5] text-white'
                             : 'bg-white border-gray-200 text-gray-500 hover:border-[#26b1a5]'
@@ -243,8 +266,13 @@ export default function EditOrderForm({
                         <input
                           type="checkbox"
                           className="hidden"
-                          checked={selectedSubSkillIds.includes(sub.id)}
-                          onChange={() => toggleSubSkill(sub.id)}
+                          checked={
+                            sub.id !== undefined &&
+                            selectedSubSkillIds.includes(sub.id)
+                          }
+                          onChange={() =>
+                            sub.id !== undefined && toggleSubSkill(sub.id)
+                          }
                         />
                         {sub.name}
                       </label>
@@ -255,7 +283,7 @@ export default function EditOrderForm({
           </Field>
         </FieldGroup>
 
-        {/* ── Footer actions ── */}
+        {/* Footer */}
         <div className="flex items-center justify-between pt-6 border-t border-gray-100">
           <Button
             type="button"
@@ -289,29 +317,23 @@ export default function EditOrderForm({
         </div>
       </form>
 
-      {/* ── Confirm Delete Modal (بدون Dialog library) ── */}
+      {/* Confirm Delete Modal */}
       {showConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
-          {/* Overlay */}
           <div
             className="absolute inset-0 bg-black/40 backdrop-blur-sm"
             onClick={() => setShowConfirm(false)}
           />
-
-          {/* Modal */}
           <div
             className="relative bg-white rounded-2xl shadow-xl p-6 w-full max-w-md mx-4 z-10"
             dir="rtl"
           >
-            {/* Close */}
             <button
               onClick={() => setShowConfirm(false)}
               className="absolute top-4 left-4 text-slate-400 hover:text-slate-600"
             >
               <X size={18} />
             </button>
-
-            {/* Icon + Title */}
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center shrink-0">
                 <AlertTriangle size={18} className="text-red-500" />
@@ -320,11 +342,9 @@ export default function EditOrderForm({
                 {t.confirmDeleteTitle}
               </h3>
             </div>
-
             <p className="text-sm text-slate-500 leading-relaxed mb-6">
               {t.confirmDeleteMessage}
             </p>
-
             <div className="flex gap-3 justify-end">
               <Button
                 variant="outline"
