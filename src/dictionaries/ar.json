@@ -1,0 +1,1345 @@
+{
+  "commonPages": {
+    "notFound": {
+      "title": "404",
+      "heading": "الصفحة غير موجودة",
+      "description": "عذراً، يبدو أن الصفحة التي تحاول الوصول إليها غير موجودة أو تم نقلها.",
+      "button": "العودة للرئيسية"
+    },
+    "loading": {
+      "text": "جاري تحميل البيانات..."
+    },
+    "error": {
+      "heading": "حدث خطأ غير متوقع!",
+      "description": "نعتذر، واجه النظام مشكلة أثناء معالجة طلبك.",
+      "button": "حاول المحاولة مرة أخرى"
+    }
+  },
+  "header": {
+    "homePage": "الرئيسية",
+    "advertisements": "الاعلانات",
+    "requests": "الطلبات",
+    "workers": "المشتغلين",
+    "projects": "المشاريع",
+    "contactUs": "تواصل معنا",
+    "beAWorker": "كن مشتغل",
+    "login": "تسجيل الدخول",
+    "requestAQuote": "اطلب عرض سعر",
+    "searchHere": "ابحث هنا",
+    "addPost": "أضف إعلان",
+    "addOrder": "أضف طلب",
+    "profile": "الملف الشخصي",
+    "settings": "الإعدادات",
+    "logout": "تسجيل الخروج",
+    "welcome": "مرحباً",
+    "userName": " ",
+    "Or": "أو"
+  },
+  "landing": {
+    "heroSection": {
+      "title": "منصة",
+      "titleHighlight": "شُغل",
+      "description": "هناك حقيقة مثبتة منذ زمن طويل وهي أن المحتوى المقروء لصفحة ما سيلهي القارئ عن التركيز على الشكل الخارجي للنص أو شكل توضع الفقرات في الصفحة التي يقرأها.",
+      "aboutButton": "عن المنصة",
+      "features": {
+        "concept": "مفهوم جديد",
+        "freedom": "حرية في التعامل",
+        "timeValue": "تثمين للوقت",
+        "comprehensiveness": "شمولية في الخدمات"
+      }
+    },
+    "quoteSection": {
+      "infoLabel": "معلومات",
+      "title": "لماذا طلب عرض السعر..؟",
+      "reasons": {
+        "first": "أولاً",
+        "firstDesc": "ستطلب ولن تبحث وتستوفر عنا البحث.",
+        "second": "ثانياً",
+        "secondDesc": "ستكشف سعر السوق للخدمة التي تبحث عنها.",
+        "third": "ثالثاً",
+        "thirdDesc": "ستتصفح السيرة الذكية للمشتغلين الجاهزين لخدمتك.",
+        "fourth": "رابعاً",
+        "fourthDesc": "ستختار السعر والمشتغل الأنسب لك بكل ثقة وراحة بال."
+      },
+      "form": {
+        "titleLabel": "عنوان الطلب",
+        "descriptionLabel": "اكتب تفاصيل الطلب",
+        "descriptionPlaceholder": "صف مشروعك هنا...",
+        "nextButton": "التالي"
+      },
+      "benefits": {
+        "timeSavingTitle": "توفير الوقت",
+        "growthTitle": "النمو والتطور"
+      }
+    },
+    "mainPage": {
+      "whyQuoteTitle": "لماذا طلب عرض سعر افضل؟",
+      "servicesLabel": "بعض الخدمات ووظائف شغل",
+      "servicesTitle": "اهم الخدمات الاحترافية لتطوير وتنمية اعمالك",
+      "viewAll": "عرض الكل"
+    },
+    "howItWorks": {
+      "imageAlt": "خطوات استخدام منصة شغل"
+    }
+  },
+  "ad": {
+    "pageTitle": "أضف إعلان..",
+
+    "pageDescription": "هناك حقيقة مثبتة منذ زمن طويل وهي أن المحتوى المقروء لصفحة ما سيلهي القارئ عن التركيز على الشكل الخارجي للنص أو شكل توضع الفقرات.",
+    "publishSuccess": "تم نشر الإعلان بنجاح",
+    "dbError": "خطأ في قاعدة البيانات: تأكد من صلاحية الحساب",
+    "serverError": "فشل الاتصال بالسيرفر",
+    "titleLabel": "عنوان الإعلان *",
+    "titlePlaceholder": "على سبيل المثال: بناء موقع على منصة الانترنت",
+    "descriptionLabel": "اكتب تفاصيل إعلان *",
+    "descriptionPlaceholder": "صف مشروعك هنا",
+    "priceLabel": "السعر",
+    "currency": "ريال",
+    "imagesLabel": "الصور",
+    "categoryLabel": "اختر التصنيف *",
+    "categoryPlaceholder": "التصنيف",
+    "publishing": "جاري النشر...",
+    "publish": "نشر"
+  },
+  "adDetails": {
+    "nextAd": "الإعلان التالي",
+    "breadcrumbAds": "الإعلانات",
+    "breadcrumbGeneral": "عام",
+    "adDetailsTitle": "تفاصيل الإعلان",
+    "report": "إرسال بلاغ",
+    "share": "مشاركة",
+    "favorite": "مفضلة",
+    "call": "اتصال",
+    "whatsapp": "واتس اب",
+    "sendMessage": "إرسال رسالة",
+    "askPlaceholder": "اكتب سؤالك للمعلن هنا",
+    "send": "إرسال",
+    "similarAds": "إعلانات مشابهة",
+    "time": {
+      "mins": "دقيقة",
+      "hours": "ساعة",
+      "days": "يوم",
+      "ago": "قبل"
+    },
+    "general": "عام",
+    "verified": "موثق",
+    "details": "تفاصيل الإعلان"
+  },
+  "adsList": {
+    "breadcrumbAds": "الإعلانات",
+    "breadcrumbAll": "كل الإعلانات",
+    "searchByWorker": "البحث باسم المشتغل",
+    "searchPlaceholder": "ابحث هنا...",
+    "categories": "الأشغال والمجالات",
+    "all": "الكل",
+    "rating": "التقييم",
+    "starsOrMore": "نجوم فأكثر",
+    "online": "متصل",
+    "onlineOnly": "مشتغلين متصلين بالإنترنت فقط",
+    "priceRange": "تحديد السعر",
+    "from": "من",
+    "to": "إلى",
+    "reviews": "مراجعة",
+    "popular": "الأكثر استخداماً",
+    "resetFilters": "إعادة تعيين الفلاتر",
+    "newestFirst": "الأحدث أولاً",
+    "noResults": "لا توجد إعلانات مطابقة",
+    "noImage": "لا توجد صورة",
+    "usageOptions": {
+      "individuals": "الأفراد",
+      "companies": "الشركات",
+      "lessThanMe": "ناقص مني",
+      "accounts": "حسابات مواقف",
+      "mostResponsive": "الأكثر رد على الطلبات"
+    }
+  },
+  "order": {
+    "pageTitle": "طلب عرض سعر ..",
+    "pageDescription": "هناك حقيقة مثبتة منذ زمن طويل وهي أن المحتوى المقروء لصفحة ما سيلهي القارئ عن التركيز على الشكل الخارجي للنص أو شكل توضع الفقرات في الصفحة التي يقرأها.",
+    "titleLabel": "عنوان الطلب",
+    "titlePlaceholder": "على سبيل المثال ، بناء موقع على شبكة الانترنت",
+    "descriptionLabel": "اكتب تفاصيل الطلب",
+    "descriptionPlaceholder": "التفاصيل :\nالميزانية :\nحضور أو عن بعد :\nالوقت المحدد للتنفيذ :",
+    "attachmentsLabel": "إضافة الملفات",
+    "skillsLabel": "ما هي المهارات المطلوبة؟",
+    "skillsPlaceholder": "ادخل المهارات هنا",
+    "subSkillsHint": "اختر التخصصات الدقيقة:",
+    "send": "إرسال",
+    "sending": "جاري الإرسال...",
+    "back": "رجوع",
+    "success": "تم إرسال طلب عرض السعر بنجاح",
+    "serverError": "حدث خطأ في السيرفر",
+    "dbError": "حدث خطأ أثناء إرسال الطلب"
+  },
+  "ordersList": {
+    "pageTitle": "الطلبات المتاحة",
+    "searchPlaceholder": "ابحث في الطلبات...",
+    "filterTitle": "الأشغال والمجالات",
+    "priceFilter": "تحديد السعر",
+    "from": "من",
+    "to": "إلى",
+    "resetFilters": "إعادة ضبط الفلاتر",
+    "noProjects": "مفيش مشاريع مطابقة للبحث حالياً",
+    "myOrder": "طلبي",
+    "openProject": "مشروع مفتوح",
+    "offers": "عروض",
+    "postedSince": "نُشر",
+    "sortLatest": "الترتيب: الأحدث",
+    "currency": "ريال"
+  },
+  "orderStatus": {
+    "OPEN": "مفتوح",
+    "PAUSED": "متوقف",
+    "IN_PROGRESS": "قيد التنفيذ",
+    "CLOSED": "مغلق",
+    "CANCELLED": "ملغي"
+  },
+  "durations": {
+    "LESS_THAN_A_WEEK": "أقل من أسبوع",
+    "ONE_TO_TWO_WEEKS": "أسبوع إلى أسبوعين",
+    "TWO_TO_FOUR_WEEKS": "أسبوعين إلى شهر",
+    "ONE_TO_THREE_MONTHS": "شهر إلى 3 أشهر",
+    "MORE_THAN_THREE_MONTHS": "أكثر من 3 أشهر"
+  },
+  "orderPage": {
+    "details": "التفاصيل",
+    "statusLabel": "حالة العرض",
+    "offersCount": "عدد العروض",
+    "budget": "الميزانية",
+    "duration": "المدة المتوقعة",
+    "publishDate": "تاريخ النشر",
+    "owner": "صاحب الطلب",
+    "verifiedCustomer": "عميل موثق",
+    "attachments": "الملفات المرفقة",
+    "attachment": "ملف مرفق",
+    "addOfferNow": "أضف عرضك الآن",
+    "loginToOffer": "لتقديم عرض لهذا الطلب تأكد من تسجيل الدخول أولاً",
+    "loginBtn": "تسجيل الدخول",
+    "noAccount": "ليس لديك حساب؟",
+    "registerNow": "سجل الآن مجاناً",
+    "proposals": "العروض المقدمة",
+    "proposal": "عرض مقدم",
+    "loginToSeeOffers": "سجّل دخولك لعرض تفاصيل العروض المقدمة",
+    "time": {
+      "now": "الآن",
+      "before": "قبل",
+      "minute": "دقيقة",
+      "hour": "ساعة",
+      "day": "يوم",
+      "month": "شهر"
+    },
+    "breadcrumb": {
+      "orders": "الاعلانات",
+      "programming": "برمجة",
+      "webDesign": "تصميم مواقع"
+    },
+    "sidebar": {
+      "detailsTitle": "التفاصيل",
+      "statusLabel": "حالة العرض",
+      "proposalsCount": "عدد العروض",
+      "budgetLabel": "الميزانية",
+      "locationLabel": "المكان",
+      "publishDateLabel": "تاريخ النشر",
+      "currency": "ريال",
+      "locationValue": "السعودية، الرياض",
+      "timeAgo": "قبل 30 دقيقة"
+    },
+    "content": {
+      "attachmentsTitle": "الملفات المرفقة",
+      "defaultFileName": "ملف مرفق",
+      "proposalsTitle": "العروض المقدمة",
+      "noProposals": "لا توجد عروض حتى الآن"
+    },
+    "statuses": {
+      "OPEN": "تلقي العروض",
+      "PAUSED": "متوقف",
+      "IN_PROGRESS": "قيد التنفيذ",
+      "CLOSED": "مغلق",
+      "CANCELLED": "ملغي"
+    },
+    "paymentMessages": {
+      "successTitle": "تم الدفع بنجاح!",
+      "successMessage": "تم الدفع بنجاح! سيتم إشعار الفريلانسر للبدء في العمل.",
+      "cancelMessage": "تم إلغاء عملية الدفع. يمكنك المحاولة مجدداً."
+    },
+    "payNowButton": "ادفع دلوقتي",
+    "deliveryTitle": "تسليم الطلب",
+    "reviewCardTitle": "تقييمك للفريلانسر",
+    "fileFallbackName": "ملف"
+  },
+  "reviewForm": {
+    "title": "قيّم تجربتك",
+    "subtitlePrefix": "كيف كانت تجربتك مع",
+    "subtitleSuffix": "؟",
+    "ratingLabels": ["", "سيء", "مقبول", "جيد", "جيد جداً", "ممتاز"],
+    "commentPlaceholder": "أضف تعليقاً (اختياري)...",
+    "submit": "إرسال التقييم",
+    "submitting": "جاري الإرسال...",
+    "messages": {
+      "noRating": "يرجى اختيار تقييم",
+      "submitSuccess": "تم إرسال تقييمك بنجاح",
+      "successTitle": "شكراً على تقييمك!",
+      "successSubtitle": "تم إرسال تقييمك للفريلانسر",
+      "submitError": "فشل إرسال التقييم"
+    }
+  },
+  "proposals": {
+    "freelancer": "فريلانسر",
+    "durationLabel": "مدة التنفيذ",
+    "durationValue": "ايام",
+    "priceLabel": "قيمة العرض",
+    "currency": "ريال",
+    "accepted": "✓ تم قبول هذا العرض",
+    "rejected": "✗ تم رفض هذا العرض",
+    "cancelled": "ملغي من الفريلانسر",
+    "writeInquiry": "اكتب استفسارك",
+    "timeAgo": "قبل 30 دقيقة"
+  },
+  "proposalStatus": {
+    "ACCEPTED": "تم قبول هذا العرض",
+    "REJECTED": "تم رفض هذا العرض",
+    "CANCELLED": "ملغي من الفريلانسر",
+    "PENDING": "قيد الانتظار"
+  },
+  "customerOrder": {
+    "breadcrumbBase": "لوحة التحكم",
+    "sidebar": {
+      "location": "المكان",
+      "saudiArabia": "السعودية",
+      "riyadh": "الرياض"
+    },
+    "proposalsSection": {
+      "title": "العروض المقدمة",
+      "noProposals": "لا توجد عروض حتى الآن",
+      "days": "أيام",
+      "executionPeriod": "مدة التنفيذ",
+      "proposalValue": "قيمة العرض",
+      "freelancer": "فريلانسر",
+      "writeInquiry": "اكتب استفسارك"
+    }
+  },
+
+  "customerCard": {
+    "title": "صاحب الطلب",
+    "verified": "عميل موثق",
+    "completionRate": "نسبة الإتمام",
+    "country": "الدولة"
+  },
+  "workerOrder": {
+    "expectedDuration": "المدة المتوقعة"
+  },
+  "topActionNavbar": {
+    "shareCopied": "تم نسخ رابط العامل بنجاح!",
+    "mobileMenuDescription": "قائمة التنقل الجانبية لمنصة شغل"
+  },
+  "qrCodeModal": {
+    "printTitle": "طباعة رمز QR",
+    "customerLabel": "عميل",
+    "downloadNormal": "تحميل كصورة عادية",
+    "downloadLarge": "تحميل كصورة كبيرة",
+    "print": "طباعة"
+  },
+  "profileLayouts": {
+    "workerProfileTitle": "الملف الشخصي",
+    "customerProfileTitle": "حسابي الشخصي"
+  },
+  "profileSidebar": {
+    "userFallback": "مستخدم شُغل",
+    "sectionTitle": "الحساب الشخصي",
+    "account": "الحساب الشخصي",
+    "orders": "طلباتي",
+    "proposals": "العروض",
+    "ads": "إعلاناتي",
+    "wallet": "المحفظة الإلكترونية",
+    "notifications": "الاشعارات",
+    "editAccount": "تعديل حسابي",
+    "logout": "تسجيل الخروج",
+    "completed": "مكتمل",
+    "status": "الحالة",
+    "available": "متاح",
+    "unavailable": "غير متاح",
+    "toggleStatus": "اضغط لتغيير الحالة",
+    "changeImage": "تغيير الصورة",
+    "imageUploadSuccess": "تم تحديث الصورة بنجاح",
+    "imageUploadError": "فشل رفع الصورة",
+    "imageUploadLinkError": "لم يتم الحصول على رابط الصورة",
+    "statusChangeError": "فشل تغيير الحالة",
+    "statusNowAvailable": "أصبحت متاحاً",
+    "statusNowUnavailable": "أصبحت غير متاح"
+  },
+  "editOrderPage": {
+    "title": "تعديل الطلب",
+    "description": "يمكنك تعديل بيانات طلبك أو حذفه"
+  },
+  "editOrderForm": {
+    "titleLabel": "عنوان الطلب",
+    "titlePlaceholder": "أدخل عنوان الطلب",
+    "descriptionLabel": "وصف الطلب",
+    "descriptionPlaceholder": "اشرح تفاصيل طلبك",
+    "budgetLabel": "الميزانية (اختياري)",
+    "budgetPlaceholder": "أدخل الميزانية بالريال",
+    "expectedDurationLabel": "مدة التنفيذ المتوقعة (اختياري)",
+    "expectedDurationPlaceholder": "مثال: 3 أيام، أسبوع",
+    "skillsLabel": "المهارات المطلوبة",
+    "skillsHint": "اختر المهارات الفرعية",
+    "submit": "حفظ التعديلات",
+    "submitting": "جاري الحفظ...",
+    "updateSuccess": "تم تعديل الطلب بنجاح",
+    "updateError": "فشل في تعديل الطلب",
+    "deleteSuccess": "تم حذف الطلب بنجاح",
+    "deleteError": "فشل في حذف الطلب",
+    "cancel": "إلغاء",
+    "deleteOrder": "حذف الطلب",
+    "confirmDeleteTitle": "تأكيد حذف الطلب",
+    "confirmDeleteMessage": "هل أنت متأكد من حذف هذا الطلب؟ لن تتمكن من استرجاعه بعد الحذف.",
+    "confirmDeleteButton": "نعم، احذف"
+  },
+  "customerOrdersTabs": {
+    "tabLabels": {
+      "inProgress": "قيد التنفيذ",
+      "open": "بانتظار الموافقة",
+      "closed": "المكتملة"
+    },
+    "emptyStates": {
+      "inProgress": "لا يوجد طلبات قيد التنفيذ حالياً",
+      "open": "لا يوجد طلبات بانتظار الموافقة",
+      "closed": "لا يوجد طلبات مكتملة"
+    },
+    "viewOrder": "عرض",
+    "payNow": "ادفع دلوقتي",
+    "paid": "تم الدفع",
+    "awaitingDelivery": "في انتظار التسليم",
+    "edit": "تعديل",
+    "offersWaitingReview": "عروض قيد المراجعة",
+    "details": "تفاصيل",
+    "report": "تبليغ",
+    "currency": "ريال"
+  },
+  "workerProposalsTabs": {
+    "tabLabels": {
+      "inProgress": "قيد التنفيذ",
+      "pending": "بانتظار العروض",
+      "closed": "المكتملة"
+    },
+    "emptyStates": {
+      "inProgress": "لا يوجد طلبات قيد التنفيذ",
+      "pending": "لا يوجد عروض بانتظار الموافقة",
+      "closed": "لا يوجد طلبات مكتملة"
+    },
+    "customerData": "بيانات العميل",
+    "workerData": "بيانات المشتغل",
+    "executionDuration": "مدة التنفيذ",
+    "offerValue": "قيمة العرض",
+    "view": "عرض",
+    "deliverOrder": "سلّم الطلب",
+    "delivered": "تم التسليم",
+    "cancelOffer": "إلغاء العرض",
+    "completed": "مكتمل",
+    "currency": "ريال"
+  },
+  "workerAdsManager": {
+    "title": "إعلاناتي",
+    "addAd": "إضافة إعلان",
+    "emptyState": "لا يوجد إعلانات بعد",
+    "addFirstAd": "أضف إعلانك الأول",
+    "deleteSuccess": "تم حذف الإعلان",
+    "deleteError": "فشل حذف الإعلان",
+    "active": "نشط",
+    "inactive": "غير نشط",
+    "currency": "ريال"
+  },
+  "notificationsList": {
+    "title": "الإشعارات",
+    "markAllRead": "وضع الكل مقروء",
+    "markAllReadSuccess": "تم وضع جميع الإشعارات كمقروءة",
+    "emptyState": "لا توجد إشعارات بعد",
+    "newLabel": "جديد",
+    "deleteButton": "حذف",
+    "errorGeneric": "حدث خطأ",
+    "typeLabels": {
+      "ORDER_CREATED": "طلب جديد",
+      "PROPOSAL_SUBMITTED": "عرض جديد",
+      "PROPOSAL_ACCEPTED": "قبول عرض",
+      "PROPOSAL_REJECTED": "رفض عرض",
+      "PAYMENT_SUCCEEDED": "دفع ناجح",
+      "PAYMENT_FAILED": "فشل الدفع",
+      "MESSAGE_RECEIVED": "رسالة",
+      "REVIEW_RECEIVED": "تقييم",
+      "AD_APPROVED": "إعلان",
+      "AD_REJECTED": "إعلان",
+      "SYSTEM_ANNOUNCEMENT": "إشعار"
+    },
+    "defaultType": "إشعار"
+  },
+  "workerWalletPage": {
+    "currentBalanceTitle": "الرصيد الحالي",
+    "availableForWithdrawal": "متاح للسحب",
+    "totalEarnedTitle": "إجمالي المكتسب",
+    "transactionsTitle": "سجل المعاملات",
+    "noTransactions": "لا توجد معاملات بعد",
+    "transactionsHint": "ستظهر مدفوعاتك هنا بعد إتمام الأوردرات",
+    "transactionFallback": "معاملة",
+    "orderLabel": "أوردر"
+  },
+  "workerProfilePage": {
+    "personalInfoTitle": "معلوماتك الشخصية",
+    "aboutMeTitle": "نبذة عني",
+    "skillsTitle": "مجالات الاختصاص",
+    "certificationsTitle": "الشهادات والدورات",
+    "languagesTitle": "اللغات",
+    "verificationsTitle": "توثيقات",
+    "externalProfilesTitle": "مواقع شغلي الأخري",
+    "externalProfilesEmpty": "أضف روابط حساباتك على منصات العمل الحر",
+    "badgesTitle": "أوسمة",
+    "badgesEmpty": "لا توجد أوسمة بعد",
+    "noDataMessage": "لم تُضف بيانات بعد",
+    "addNowLink": "أضف الآن",
+    "addBioHint": "أضف نبذة تعريفية عن نفسك لتظهر للعملاء",
+    "addSkillsHint": "أضف مجالات اختصاصك حتى يتمكن العملاء من إيجادك",
+    "addCertificationsHint": "أضف شهاداتك ودوراتك التدريبية",
+    "addLanguagesHint": "أضف اللغات التي تتحدثها",
+    "completeProfileTitle": "أكمل بروفايلك",
+    "completeProfileHint": "البروفايل المكتمل يزيد فرصك في الحصول على طلبات",
+    "completeProfileButton": "أكمل البيانات",
+    "documentLabel": "وثيقة",
+    "email": "البريد الإلكتروني",
+    "phone": "رقم الجوال",
+    "country": "بلد الإقامة",
+    "gender": "النوع",
+    "male": "ذكر",
+    "female": "أنثى",
+    "verifyEmail": "البريد الإلكتروني",
+    "verifyPhone": "رقم الجوال",
+    "verifyNationalId": "الهوية الوطنية"
+  },
+  "customerProfilePage": {
+    "personalInfoTitle": "معلوماتك الشخصية",
+    "emailLabel": "البريد الإلكتروني",
+    "phoneLabel": "رقم الجوال",
+    "countryLabel": "بلد الإقامة",
+    "cityLabel": "المدينة",
+    "nationalityLabel": "الجنسية",
+    "genderLabel": "النوع",
+    "genderMale": "ذكر",
+    "genderFemale": "أنثى",
+    "completionTitle": "اكتمال الحساب",
+    "completedLabel": "مكتمل",
+    "completeProfileHint": "أكمل بياناتك لتحصل على فرص أفضل",
+    "profileComplete": "حسابك مكتمل",
+    "verificationsTitle": "التوثيقات",
+    "verifyEmail": "البريد الإلكتروني",
+    "verifyPhone": "رقم الجوال",
+    "verifyNationalId": "الهوية الوطنية"
+  },
+  "editProfileForm": {
+    "personalInfoTitle": "معلوماتك الشخصية",
+    "firstNameLabel": "الاسم الأول",
+    "firstNamePlaceholder": "الاسم الأول",
+    "lastNameLabel": "الاسم الأخير",
+    "lastNamePlaceholder": "الاسم الأخير",
+    "emailLabel": "البريد الإلكتروني",
+    "phoneLabel": "رقم الجوال",
+    "genderLabel": "النوع",
+    "nationalityLabel": "الجنسية",
+    "jobTitleLabel": "المسمى الوظيفي",
+    "jobTitlePlaceholder": "المسمى الوظيفي",
+    "nationalityPlaceholder": "الجنسية",
+    "accountTypeTitle": "نوع الحساب",
+    "individual": "فرد",
+    "company": "مؤسسة",
+    "nationalIdLabel": "رقم الهوية الوطنية أو جواز السفر",
+    "aboutMeTitle": "نبذة عني",
+    "bioPlaceholder": "اكتب هنا...",
+    "locationTitle": "موقعك",
+    "categoryTitle": "التصنيف",
+    "skillsTitle": "مجالات الاختصاص",
+    "skillsHint": "ستتم رؤيتك من قبل العملاء المهتمين، لذا من الضروري أن المحتوى المقدم يعكس ما ستبرز في الصفحة الخاصة بك، تأكد من أنك لا تضع المعلومات في الصفحة غير الصادقة.",
+    "skillSubSpecialization": "اختر التخصص الفرعي من",
+    "addSkill": "إضافة مجال",
+    "certificationsTitle": "الشهادات والدورات",
+    "certificateName": "اسم الشهادة",
+    "certificateNamePlaceholder": "اسم الشهادة",
+    "certificateLevel": "الكفاءة",
+    "addCertification": "أضف شهادة",
+    "languagesTitle": "اللغات",
+    "languageLabel": "اللغة",
+    "languageLevel": "الكفاءة",
+    "addLanguage": "أضف لغة",
+    "badgesTitle": "الأوسمة",
+    "addBadge": "أضف وسم",
+    "portfolioTitle": "صور الأعمال والشهادات",
+    "portfolioLabel": "صور الأعمال والشهادات",
+    "externalProfilesTitle": "مواقع شغلك الأخرى",
+    "platformLabel": "المنصة",
+    "profileLinkLabel": "الرابط",
+    "platformPlaceholder": "اختر منصة",
+    "platformNamePlaceholder": "اسم المنصة",
+    "profileUrlPlaceholder": "رابط الحساب",
+    "addExternalProfile": "أضف رابط منصة",
+    "saveChanges": "حفظ التغييرات",
+    "saveSuccess": "تم الحفظ بنجاح",
+    "saveError": "حدث خطأ",
+    "validation": {
+      "firstNameRequired": "الاسم الأول مطلوب",
+      "lastNameRequired": "الاسم الأخير مطلوب",
+      "fullNameRequired": "الاسم مطلوب",
+      "nationalityRequired": "الجنسية مطلوبة",
+      "countryRequired": "البلد مطلوب",
+      "cityRequired": "المدينة مطلوبة",
+      "jobTitleRequired": "المسمى الوظيفي مطلوب",
+      "platformRequired": "اختر المنصة",
+      "profileUrlRequired": "رابط الحساب مطلوب"
+    }
+  },
+  "paymentPage": {
+    "breadcrumbs": {
+      "orders": "أوردراتي",
+      "programming": "برمجة",
+      "webDesign": "تصميم مواقع"
+    },
+    "successTitle": "تم الدفع بنجاح!",
+    "successMessage": "تم تأكيد الدفع وسيتم إشعار الفريلانسر للبدء في العمل.",
+    "viewOrder": "عرض الأوردر",
+    "cancelMessage": "تم إلغاء عملية الدفع. يمكنك المحاولة مجدداً.",
+    "headerTitle": "تفاصيل الدفع",
+    "headerSubtitle": "راجع التفاصيل قبل الإتمام",
+    "orderSummaryTitle": "ملخص الأوردر",
+    "orderNameLabel": "اسم الأوردر",
+    "freelancerLabel": "الفريلانسر",
+    "deliveryDurationLabel": "مدة التسليم",
+    "orderValueLabel": "قيمة الأوردر",
+    "platformFeeLabel": "عمولة المنصة",
+    "totalPaidLabel": "الإجمالي المدفوع",
+    "paymentSecureNote": "الدفع مؤمّن بواسطة Stripe",
+    "payNowButton": "إتمام الدفع الآن",
+    "paymentFooter": "سيتم تحويل مبلغ الفريلانسر بعد إتمام العمل وتأكيدك"
+  },
+  "orderActions": {
+    "editOrder": "تعديل الإعلان",
+    "cancelEdit": "إلغاء التعديل",
+    "titleLabel": "عنوان الإعلان",
+    "titlePlaceholder": "أدخل عنوان الإعلان",
+    "budgetLabel": "الميزانية (ريال)",
+    "budgetPlaceholder": "أدخل الميزانية",
+    "descLabel": "وصف الإعلان",
+    "descPlaceholder": "أدخل وصف الإعلان",
+    "save": "حفظ التعديلات",
+    "saving": "جاري الحفظ...",
+    "cancel": "إلغاء",
+    "activate": "تفعيل",
+    "pause": "إيقاف",
+    "delete": "حذف",
+    "deleting": "جاري...",
+    "confirmDelete": "هل أنت متأكد من حذف هذا الإعلان؟",
+    "messages": {
+      "updateSuccess": "تم تحديث الإعلان بنجاح",
+      "updateError": "حدث خطأ أثناء التحديث",
+      "serverError": "فشل الاتصال بالسيرفر",
+      "activateSuccess": "تم تفعيل الإعلان",
+      "pauseSuccess": "تم إيقاف الإعلان مؤقتاً",
+      "statusError": "حدث خطأ أثناء تغيير الحالة",
+      "deleteSuccess": "تم حذف الإعلان",
+      "deleteError": "حدث خطأ أثناء الحذف"
+    }
+  },
+
+  "proposalActions": {
+    "accept": "قبول",
+    "accepting": "جاري القبول...",
+    "reject": "رفض",
+    "rejecting": "جاري الرفض...",
+    "messages": {
+      "acceptSuccess": "تم قبول العرض بنجاح ✓",
+      "acceptError": "حدث خطأ أثناء القبول",
+      "rejectSuccess": "تم رفض العرض",
+      "rejectError": "حدث خطأ أثناء الرفض",
+      "serverError": "فشل الاتصال بالسيرفر"
+    }
+  },
+
+  "workerProposal": {
+    "validation": {
+      "invalidPrice": "أدخل قيمة صحيحة",
+      "priceMin": "القيمة يجب أن تكون أكبر من 0",
+      "durationRequired": "أدخل مدة التنفيذ",
+      "descMin": "اكتب تفاصيل عرضك (10 أحرف على الأقل)"
+    },
+    "messages": {
+      "sendSuccess": "تم إرسال عرضك بنجاح!",
+      "sendError": "حدث خطأ أثناء إرسال العرض",
+      "cancelConfirm": "هل أنت متأكد من إلغاء عرضك؟",
+      "cancelSuccess": "تم إلغاء عرضك",
+      "error": "حدث خطأ",
+      "serverError": "فشل الاتصال بالسيرفر",
+      "notOpen": "هذا الإعلان لا يقبل عروضاً حالياً"
+    },
+    "states": {
+      "acceptedTitle": "تم قبول عرضك!",
+      "rejectedTitle": "تم رفض عرضك",
+      "cancelledTitle": "تم إلغاء عرضك",
+      "newOfferTitle": "أضف عرضك الآن",
+      "currentOfferTitle": "عرضك الحالي",
+      "waiting": "في انتظار رد صاحب الإعلان",
+      "tryOtherOrders": "يمكنك تقديم عرض جديد على إعلانات أخرى"
+    },
+    "form": {
+      "priceLabel": "قيمة العرض",
+      "durationLabel": "مدة التنفيذ",
+      "descLabel": "تفاصيل العرض",
+      "pricePlaceholder": "000",
+      "durationPlaceholder": "000",
+      "currency": "ريال",
+      "day": "يوم",
+      "days": "ايام",
+      "sendBtn": "ارسال",
+      "sending": "جاري الإرسال...",
+      "cancelBtn": "إلغاء عرضي",
+      "cancelling": "جاري الإلغاء..."
+    }
+  },
+
+  "workerOrderPage": {
+    "breadcrumbs": {
+      "ads": "الاعلانات",
+      "programming": "برمجة",
+      "webDesign": "تصميم مواقع"
+    },
+    "detailsCard": {
+      "title": "التفاصيل",
+      "statusLabel": "حالة العرض",
+      "proposalsCount": "عدد العروض",
+      "budget": "الميزانية",
+      "expectedDuration": "المدة المتوقعة",
+      "locationLabel": "المكان",
+      "locationValue": "السعودية، الرياض",
+      "publishDateLabel": "تاريخ النشر",
+      "publishDateValue": "قبل 30 دقيقة",
+      "currency": "ريال"
+    },
+    "customerCard": {
+      "title": "صاحب الطلب",
+      "verified": "عميل موثق",
+      "completionRate": "نسبة الإتمام",
+      "countryLabel": "الدولة",
+      "defaultCountry": "السعودية"
+    },
+    "projectCard": {
+      "attachments": "الملفات المرفقة",
+      "fallbackFileName": "ملف مرفق"
+    },
+    "paymentConfirmedTitle": "تم تأكيد الدفع",
+    "paymentConfirmedMessage": "قام العميل بالدفع بنجاح. سيتم تحويل مبلغك قريباً.",
+    "awaitingPaymentTitle": "في انتظار الدفع",
+    "awaitingPaymentMessage": "تم تسليم الأوردر، في انتظار تأكيد الدفع من العميل.",
+    "deliveryFormTitle": "تسليم الطلب..",
+    "deliveryFormHint": "أرسل تفاصيل التسليم والملفات للعميل",
+    "deliveryConfirmedLabel": "تم تسليم الأوردر وتأكيد الدفع ✓",
+    "deliveryPendingLabel": "تم تسليم الأوردر — في انتظار تأكيد الدفع",
+    "statuses": {
+      "OPEN": "تلقي العروض",
+      "PAUSED": "متوقف",
+      "IN_PROGRESS": "قيد التنفيذ",
+      "CLOSED": "مغلق",
+      "CANCELLED": "ملغي"
+    }
+  },
+  "workers": {
+    "detailTitle": "بيانات الحساب",
+    "searchPlaceholder": "ابحث باسم المشتغل أو المهنة",
+    "searchCityPlaceholder": "ابحث بالمدينة (مثال: الرياض)",
+    "filtersTitle": "الأشغال والمجالات",
+    "locationTitle": "الموقع",
+    "loadingSkills": "جاري تحميل المجالات المتاحة...",
+    "noResults": "لا توجد نتائج تطابق خيارات البحث الحالية.",
+    "profileCompletion": "نسبة اكتمال الحساب:",
+    "defaultJobTitle": "مشتغل مستقل",
+    "noBio": "لا توجد نبذة تعريفية مضافة لهذا المشتغل حالياً.",
+    "contactTitle": "التواصل",
+    "specialtiesTitle": "مجالات الاختصاص",
+    "certificationsTitle": "الشهادات والدورات",
+    "languagesTitle": "اللغات",
+    "verificationsTitle": "توثيقات",
+    "badgesTitle": "أوسمة",
+    "externalProfilesTitle": "مواقع شغلي الأخري",
+    "aboutMeTitle": "نبذة عني",
+    "portfolioTitle": "صور الاعمال والشهادات",
+    "portfolioEmpty": "لا توجد صور أعمال مضافة.",
+    "myAdsTitle": "إعلاناتي",
+    "adsEmpty": "لا توجد إعلانات حالياً.",
+    "loadingPage": "جاري التحميل...",
+    "notFoundWorker": "لم يتم العثور على المشتغل.",
+    "lastSeen": "آخر تواجد:",
+    "stats": {
+      "clients": "عدد العملاء",
+      "completedJobs": "الأشغال المنجزة",
+      "requestsResponse": "الرد على الطلبات",
+      "doneNotices": "الإشعار المنجز",
+      "reviews": "التقييمات"
+    },
+    "actionButtons": {
+      "chat": "شغلي",
+      "phone": "الهاتف",
+      "email": "البريد",
+      "message": "رسالة"
+    }
+  },
+  "footer": {
+    "aboutShogl": "معلومات عن شغل",
+    "faq": "الأسئلة الشائعة",
+    "rights": "ضمان حقوقك",
+    "contactUs": "تواصل معنا",
+    "terms": "شروط الاستخدام",
+    "links": "روابط",
+    "partners": "الشركاء",
+    "articles": "المقالات",
+    "helpCenter": "مركز المساعدة",
+    "pages": "صفحات",
+    "register": "تسجيل جديد",
+    "becomePartner": "قدم كشريك",
+    "allCategories": "تصفح كل الفئات",
+    "downloadApp": "حمل تطبيق شغل",
+    "followUs": "تابعنا",
+    "copyRights": "جميع الحقوق محفوظة لمنصة شغل"
+  },
+  "mainPage": {
+    "greeting": "مرحبا ايها العالم!",
+    "testButton": "اختبار"
+  },
+  "articlesPage": {
+    "pageTitle": "المدونة والدروس",
+    "pageDescription": "مقالات تعليمية ونصائح من خبراء العمل الحر لمساعدتك على النجاح في مسيرتك المهنية.",
+    "searchPlaceholder": "ابحث عن مقال أو موضوع...",
+    "categories": ["كل المقالات", "برمجة", "تصميم", "تسويق", "عمل حر", "نصائح"],
+    "readMore": "اقرأ المقال كاملاً",
+    "newsletterTitle": "اشترك في النشرة البريدية",
+    "newsletterDescription": "احصل على إشعارات بأحدث المقالات، الدروس، والفرص الحصرية مباشرة في بريدك الإلكتروني.",
+    "newsletterPlaceholder": "أدخل بريدك الإلكتروني",
+    "newsletterButton": "اشترك الآن"
+  },
+  "becomePartnerPage": {
+    "badge": "برنامج الشراكات الرسمي",
+    "titleLine1": "لنصنع قصص نجاح",
+    "titleLine2": "مشتركة ومستدامة",
+    "description": "انضم إلى شبكة شركاء \"شغل\" وساهم في تمكين المستقلين وأصحاب المشاريع عبر تقديم خدماتك أو تقنياتك لجمهورنا العريض في الشرق الأوسط.",
+    "highlights": ["توثيق رسمي", "تكامل تقني متطور", "دعم تسويقي مكثف"],
+    "benefits": [
+      {
+        "title": "نمو سريع",
+        "description": "وصول مباشر لأكثر من 500,000 مستخدم نشط في الوطن العربي."
+      },
+      {
+        "title": "تحليلات دقيقة",
+        "description": "لوحة تحكم خاصة لمتابعة أداء خدماتك ونسب التحويل بدقة."
+      },
+      {
+        "title": "استهداف ذكي",
+        "description": "عرض خدماتك للفئة المهتمة فعلياً بمجالك المهني والتقني."
+      }
+    ],
+    "howToStartTitle": "كيف تبدأ الشراكة؟",
+    "howToStartDescription": "نحن نؤمن بالبساطة والفعالية. ثلاث خطوات فقط تفصلك عن بدء تعاوننا الاستراتيجي.",
+    "steps": [
+      {
+        "title": "قدم طلبك الإلكتروني",
+        "description": "املأ النموذج المقابل بالبيانات الأساسية ونوع الشراكة التي تطمح إليها."
+      },
+      {
+        "title": "مراجعة الطلب والتدقيق",
+        "description": "يقوم فريقنا بمراجعة طلبك والتأكد من مطابقة معايير جودة المنصة خلال 48 ساعة."
+      },
+      {
+        "title": "توقيع الاتفاقية والانطلاق",
+        "description": "نحدد معاً نموذج العمل الأنسب ونبدأ فوراً في التكامل والظهور للمستخدمين."
+      }
+    ],
+    "formTitle": "طلب انضمام",
+    "formSubtitle": "يرجى تزويدنا بالمعلومات الصحيحة لسرعة التواصل.",
+    "organizationLabel": "اسم المؤسسة",
+    "organizationPlaceholder": "شركة أو مؤسسة...",
+    "contactPersonLabel": "المسؤول عن التواصل",
+    "contactPersonPlaceholder": "الاسم الكامل",
+    "emailLabel": "البريد الرسمي",
+    "emailPlaceholder": "name@company.com",
+    "partnershipTypeLabel": "نوع الشراكة",
+    "partnershipOptions": [
+      "شراكة تقنية (Integration / API)",
+      "شراكة تسويقية (Growth)",
+      "مزود خدمات لوجستية",
+      "أخرى"
+    ],
+    "partnershipDescLabel": "نبذة عن الشراكة",
+    "partnershipDescPlaceholder": "كيف يمكننا التعاون معاً لتحقيق القيمة المضافة؟",
+    "submitButton": "إرسال الطلب الآن"
+  },
+  "categoriesPage": {
+    "pageTitle": "تصفح المجالات",
+    "pageDescription": "استكشف آلاف الفرص في مختلف التخصصات الإبداعية والتقنية.",
+    "searchPlaceholder": "عن ماذا تبحث؟ (مثلاً: تصميم سيرة ذاتية)...",
+    "missingSkillTitle": "هل تمتلك مهارة لم نذكرها هنا؟",
+    "missingSkillDescription": "سواء كنت محترفاً في مجال نادر أو مبتدئاً طموحاً، منصة \"شغل\" تفتح لك الأبواب لعرض خدماتك المبتكرة والوصول للعملاء المناسبين في الوطن العربي.",
+    "addServiceButton": "أضف خدمتك الآن"
+  },
+  "contactUsPage": {
+    "pageTitle": "خلينا نسمع منك",
+    "pageDescription": "سواء كان لديك اقتراح، مشكلة، أو ترغب في الانضمام إلينا كشريك، نحن هنا للاستماع إليك.",
+    "methods": [
+      {
+        "title": "واتساب (المساعدة الفورية)",
+        "detail": "+966 500 000 000",
+        "link": "https://wa.me/966500000000"
+      },
+      {
+        "title": "البريد الإلكتروني",
+        "detail": "support@shogol.com",
+        "link": "mailto:support@shogol.com"
+      },
+      {
+        "title": "دردشة مباشرة",
+        "detail": "تحدث مع أحد موظفينا الآن",
+        "link": "#"
+      }
+    ],
+    "backToHome": "العودة للرئيسية"
+  },
+  "faqPage": {
+    "pageTitle": "الأسئلة الشائعة",
+    "faqs": [
+      {
+        "question": "نسيت كلمة المرور الخاصة بي، ماذا أفعل؟",
+        "answer": "يمكنك استعادة الوصول لحسابك بسهولة؛ انقر فوق \"تسجيل الدخول\" ثم \"هل نسيت كلمة المرور؟\". أدخل بريدك الإلكتروني أو رقم هاتفك المسجل، وسنرسل لك فوراً تعليمات إعادة تعيين كلمة المرور عبر رسالة نصية أو بريد إلكتروني."
+      },
+      {
+        "question": "كيف يمكنني توثيق حسابي في منصة شغل؟",
+        "answer": "لضمان أمان التعاملات، يمكنك توثيق حسابك عبر الانتقال إلى إعدادات الحساب، ثم قسم \"التوثيق\"، ورفع صورة من الهوية الوطنية أو جواز السفر. يتم مراجعة الطلب من قبل فريقنا خلال 24 ساعة."
+      },
+      {
+        "question": "ما هو نظام الضمان (Escrow) وكيف يحميني؟",
+        "answer": "نظام الضمان يقوم بحجز مبلغ المشروع بمجرد موافقتك على العرض. يظل المبلغ في حوزة المنصة ولا يتم تحويله للمستقل إلا بعد ضغطك على زر \"استلام العمل\"، مما يضمن حقك في استرداد ميزانيتك إذا لم يتم تنفيذ العمل."
+      },
+      {
+        "question": "كيف يمكنني الحصول على فاتورة لطلبي؟",
+        "answer": "يمكنك الحصول على فاتورة رسمية لجميع تعاملاتك المالية من خلال الدخول إلى \"حسابي\"، ثم \"العمليات المالية\"، واختيار المشروع المطلوب والضغط على \"تحميل الفاتورة\" بصيغة PDF."
+      }
+    ]
+  },
+  "guaranteePage": {
+    "pageTitle": "ضمان حقوقك",
+    "pageDescription": "نحن هنا لنضمن لك تجربة عمل احترافية وآمنة تماماً عبر أنظمة حماية متطورة.",
+    "heroTitle": "أمانك المالي والقانوني هو غايتنا الأولى",
+    "heroDescription": "منصة شغل توفر لك الغطاء القانوني والتقني الذي يضمن وصول كل ذي حق إلى حقه دون عناء، من خلال نظام وسيط موثوق.",
+    "heroBadges": ["دفع مؤمن بالكامل", "تحكيم عادل ومستقل"],
+    "items": [
+      {
+        "title": "حماية المدفوعات (Escrow)",
+        "description": "عند التعاقد، يتم حجز مبلغ المشروع في نظام 'شغل' المؤمن، ولا يتم تحويله للمشتغل إلا بعد تأكيدك باستلام العمل وفق الشروط."
+      },
+      {
+        "title": "نظام فض النزاعات",
+        "description": "في حال وجود خلاف، يتدخل فريق الدعم كطرف محايد لمراجعة مسودة العمل والمراسلات والتحكيم بما يضمن حق الطرف المتضرر."
+      },
+      {
+        "title": "هوية موثقة",
+        "description": "نتبع سياسات صارمة في توثيق الحسابات عبر الهوية الرسمية لضمان أن جميع الأطراف في المنصة أشخاص حقيقيون ومسؤولون."
+      },
+      {
+        "title": "سياسة الاسترداد",
+        "description": "إذا لم يلتزم المشتغل ببدء العمل أو تنفيذ المتطلبات المتفق عليها، يحق لك المطالبة باسترداد كامل المبلغ إلى رصيدك."
+      }
+    ],
+    "tipTitle": "نصيحة ذهبية لضمان حقك",
+    "tipText": "تذكر دائماً: احرص على أن تكون جميع الاتفاقات، التعديلات، وعمليات تسليم الملفات داخل صندوق المحادثة الخاص بالمنصة. التواصل خارج المنصة يفقدك حقك التلقائي في الحماية والتحكيم المالي."
+  },
+  "helpPage": {
+    "pageTitle": "مركز المساعدة",
+    "pageDescription": "أهلاً بك، كيف يمكننا مساعدتك اليوم؟",
+    "searchPlaceholder": "ابحث عن حل لمشكلتك (مثلاً: سحب الأرباح)...",
+    "categories": [
+      {
+        "title": "الحساب والأمان",
+        "description": "إدارة حسابك، كلمة المرور، وإعدادات الخصوصية",
+        "count": "12"
+      },
+      {
+        "title": "الطلبات والتسليم",
+        "description": "تتبع مشاريعك ومعرفة آلية استلام الأعمال",
+        "count": "8"
+      },
+      {
+        "title": "الدفع والفواتير",
+        "description": "كل ما يخص شحن الرصيد وسحب الأرباح",
+        "count": "10"
+      },
+      {
+        "title": "الشركاء والعملاء",
+        "description": "دليل التعامل بين المشتغل وصاحب المشروع",
+        "count": "6"
+      },
+      {
+        "title": "المشكلات التقنية",
+        "description": "حلول برمجية للمشاكل الشائعة في المنصة",
+        "count": "9"
+      },
+      {
+        "title": "التواصل مع الدعم",
+        "description": "كيفية فتح تذكرة دعم والتحدث مع الفريق",
+        "count": "4"
+      }
+    ],
+    "popularArticlesHeading": "الأسئلة الأكثر شيوعاً",
+    "popularArticles": [
+      "كيف أقوم بتوثيق حسابي بالهوية الوطنية؟",
+      "ما هي عمولة منصة شغل على المشاريع؟",
+      "كيف يمكنني استرداد أموالي في حال إلغاء الطلب؟",
+      "طريقة إضافة مهارات جديدة لملفي الشخصي",
+      "كيف أضمن حقي عند التعامل مع مشتغل جديد؟"
+    ],
+    "supportTitle": "لم تجد إجابة لسؤالك؟",
+    "supportDescription": "فريق الدعم الفني متواجد لمساعدتك على مدار الساعة عبر نظام التذاكر",
+    "supportButton": "فتح تذكرة دعم الآن"
+  },
+  "partnersPage": {
+    "pageTitle": "منصات موثوقة",
+    "pageDescription": "إليك قائمة بأبرز منصات العمل الحر لمساعدتك في توسيع نطاق عملك المهني.",
+    "platforms": [
+      {
+        "name": "Upwork",
+        "url": "https://www.upwork.com",
+        "logo": "/images/upwork.png",
+        "description": "المنصة العالمية الرائدة للمشاريع الكبيرة والتعاقدات طويلة الأمد."
+      },
+      {
+        "name": "مستقل - Mostaql",
+        "url": "https://mostaql.com",
+        "logo": "/images/mostaql.png",
+        "description": "أكبر منصة عربية تجمع بين أصحاب المشاريع وأفضل المستقلين العرب."
+      },
+      {
+        "name": "Freelancer",
+        "url": "https://www.freelancer.com",
+        "logo": "/images/freelancer.png",
+        "description": "سوق عالمي ضخم للمسابقات والمشاريع في مختلف التخصصات."
+      },
+      {
+        "name": "خمسات - Khamsat",
+        "url": "https://khamsat.com",
+        "logo": "/images/khamsat.svg",
+        "description": "السوق العربي الأول لبيع وشراء الخدمات المصغرة بأسعار تبدأ من 5$."
+      }
+    ],
+    "tipTitle": "نصيحة للمستقلين",
+    "tipDescription": "التواجد في أكثر من منصة يزيد من فرصك، لكن احرص دائماً على بناء معرض أعمال (Portfolio) قوي وموحد يعكس مهاراتك الحقيقية.",
+    "partnerCtaTitle": "هل تملك منصة عمل حر؟",
+    "partnerCtaDescription": "نحن نرحب دائماً بالتعاون مع المنصات التي تخدم مجتمع المستقلين العرب وتساهم في تطوير سوق العمل.",
+    "partnerCtaButton": "تواصل معنا للإضافة"
+  },
+  "termsPage": {
+    "pageTitle": "شروط الاستخدام",
+    "updatedAt": "آخر تحديث لهذه الشروط: 15 مايو 2026",
+    "sections": [
+      {
+        "content": "باستخدامك لمنصة شغل، فأنت تقر بموافقتك الكاملة على شروط الاستخدام المذكورة هنا. تعمل المنصة كوسيط تقني يربط بين أصحاب المشاريع والمستقلين، وهي تلتزم بتوفير أفضل المعايير التقنية لحماية بياناتك، مع التأكيد على أنك مسؤول مسؤولية كاملة عن دقة المعلومات التي تضيفها في ملفك الشخصي وعن سرية بيانات دخولك.",
+        "bullets": [
+          "يلتزم المستخدم بتقديم معلومات حقيقية ومحدثة عن هويته وخبراته المهنية.",
+          "يُمنع منعاً باتاً إنشاء أكثر من حساب لنفس الشخص أو الكيان التجاري.",
+          "يحق للمنصة تجميد الحسابات التي يشتبه في قيامها بنشاطات مشبوهة أو مخالفة للآداب العامة."
+        ]
+      },
+      {
+        "content": "نحن في \"شغل\" نولي أهمية قصوى للأمان المالي. يلتزم أصحاب المشاريع بدفع ميزانية المشروع للمنصة (نظام الضمان) قبل البدء، ولا يتم تحويل هذه الأموال للمستقل إلا بعد تسليم العمل المتفق عليه واعتماده من قبل صاحب المشروع.",
+        "bullets": [
+          "يُحظر تماماً الاتفاق على الدفع أو تحويل الأموال خارج القنوات الرسمية للمنصة.",
+          "تقتطع المنصة نسبة عمولة ثابتة مقابل توفير بيئة العمل والحماية القانونية والتقنية.",
+          "في حال إلغاء المشروع، تخضع عملية استرداد المبالغ لسياسة الاسترجاع الخاصة بالمنصة والتحقق من نسبة الإنجاز."
+        ]
+      },
+      {
+        "content": "تلتزم بعدم استخدام المنصة لأي غرض غير مشروع أو مخالف لهذه الشروط. يُحظر عليك نشر أي محتوى مسيء أو مضلل أو ينتهك حقوق الملكية الفكرية للآخرين. في حال نشوب نزاع بين الطرفين، يتم اللجوء لنظام التحكيم الداخلي في المنصة كخطوة أولى وإلزامية.",
+        "bullets": [
+          "تعتمد المنصة سجل الرسائل والملفات المرفقة داخل الموقع كمرجع وحيد لفض النزاعات.",
+          "جميع الحقوق الفكرية للمنتج النهائي تنتقل لصاحب المشروع فور دفع كامل القيمة المتفق عليها.",
+          "يحق للمنصة تعديل هذه الشروط في أي وقت، ويعتبر استمرارك في استخدام الموقع قبولاً لهذه التعديلات."
+        ]
+      }
+    ]
+  },
+  "auth": {
+    "register": {
+      "common": {
+        "next": "التالي",
+        "back": "رجوع",
+        "submit": "تسجيل",
+        "skip": "تخطي",
+        "haveAccount": "لديك حساب بالفعل؟",
+        "login": "تسجيل الدخول",
+        "required": "هذا الحقل مطلوب",
+        "unknownStep": "خطوة غير معروفة",
+        "backToStart": "العودة للبداية",
+        "loading": "جاري التحميل..."
+      },
+      "errors": {
+        "firstName": "الاسم الأول مطلوب",
+        "lastName": "اسم العائلة مطلوب",
+        "email": "البريد الإلكتروني غير صحيح",
+        "password": "كلمة المرور يجب أن تكون 8 أحرف على الأقل",
+        "emailExists": "هذا البريد الإلكتروني مسجل بالفعل",
+        "mismatch": "كلمات المرور غير متطابقة"
+      },
+      "validations": {
+        "phone_invalid": "رقم الجوال يجب أن يكون 10 أرقام على الأقل",
+        "email_invalid": "البريد الإلكتروني غير صحيح",
+        "password_min": "كلمة المرور يجب أن تكون 8 أحرف على الأقل",
+        "password_upper": "يجب أن تحتوي على حرف كبير واحد على الأقل",
+        "password_number": "يجب أن تحتوي على رقم واحد على الأقل",
+        "name_min": "الاسم يجب أن يكون حرفين على الأقل",
+        "bio_min": "النبذة التعريفية يجب أن تكون 10 أحرف على الأقل",
+        "skills_min": "يجب اختيار مهارة واحدة على الأقل",
+        "required": "هذا الحقل مطلوب"
+      },
+      "phone": {
+        "title": "رقم الجوال",
+        "createAccount": "إنشاء حساب",
+        "placeholder": "05xxxxxxxx",
+        "hint": "برجاء إدخال رقم الجوال لإرسال رمز التأكيد",
+        "agreeTerms": "أوافق على الشروط والأحكام",
+        "termsLink": "الشروط والأحكام",
+        "send": "إرسال",
+        "invalidPhone": "رقم الجوال غير صحيح",
+        "alert": "حدث خطأ في إرسال الكود",
+        "alreadyRegistered": "هذا الرقم مسجل بالفعل، يرجى تسجيل الدخول."
+      },
+      "otp": {
+        "title": "رمز التحقق",
+        "hint": "تم إرسال الرمز إلى",
+        "resendHint": "تم إرسال الكود إلى",
+        "didNotReceive": "لم يصلك الرمز؟",
+        "resend": "إعادة إرسال رمز التأكيد",
+        "seconds": "ثانية",
+        "next": "التالي",
+        "invalidCode": "الكود غير صحيح",
+        "alreadyHaveAccount": "لديك حساب بالفعل؟",
+        "login": "تسجيل الدخول"
+      },
+      "accountType": {
+        "title": "نوع الحساب",
+        "description": "حدد نوع الحساب، لا تقلق يمكن تغيير هذا لاحقاً",
+        "worker": "حساب مشتغل",
+        "customer": "حساب مستخدم",
+        "back": "رجوع",
+        "next": "التالي"
+      },
+      "entity": {
+        "title": "هوية المشتغل",
+        "description": "هل أنت فرد أم مؤسسة/ شركة؟",
+        "individual": "حساب فرد",
+        "company": "حساب شركة",
+        "back": "رجوع",
+        "next": "التالي",
+        "submit": "متابعة"
+      },
+      "customerDetails": {
+        "title": "بيانات الحساب",
+        "workerTitle": "بيانات العامل",
+        "description": "من فضلك أدخل بياناتك الشخصية لإنشاء الحساب",
+        "workerDescription": "أدخل بياناتك الشخصية لإنشاء حساب عامل جديد",
+        "firstName": "الاسم الأول",
+        "lastName": "اسم العائلة",
+        "email": "البريد الإلكتروني",
+        "password": "كلمة المرور",
+        "confirmPassword": "تأكيد كلمة المرور",
+        "next": "التالي",
+        "back": "رجوع",
+        "placeholders": {
+          "firstName": "اسمك الأول",
+          "lastName": "اسم العائلة",
+          "email": "example@mail.com",
+          "password": "••••••••"
+        },
+        "errors": {
+          "mismatch": "كلمات المرور غير متطابقة",
+          "invalidEmail": "يرجى إدخال بريد إلكتروني صحيح"
+        }
+      },
+      "customerLocation": {
+        "title": "معلومات الموقع",
+        "description": "يرجى تحديد موقعك الجغرافي وجنسيتك لإكمال ملفك الشخصي",
+        "nationality": "الجنسية",
+        "country": "دولة الإقامة",
+        "city": "مدينة الإقامة",
+        "placeholder": "اختيار البلد",
+        "loading": "جاري التسجيل...",
+
+        "submit": "تسجيل",
+        "back": "رجوع"
+      },
+      "workerSkills": {
+        "title": "أخبرنا على مهاراتك",
+        "searchPlaceholder": "ابحث هنا...",
+        "chooseSkill": "اختيار المهارة",
+        "or": "أو",
+        "selectedCount": "مهارات",
+        "instruction": "اختر على الأقل مهارة واحدة لنساعدك على ترشيح الوظائف المناسبة إليك",
+        "categoryTitle": "اختيار التصنيف",
+        "noSkillsSelected": "لم يتم اختيار مهارات بعد...",
+        "next": "التالي",
+        "back": "رجوع"
+      },
+      "stepIndividualBio": {
+        "title": "الاسم والنبذة",
+        "subtitle": "من فضلك استخدم اسمك الحقيقي",
+        "fullNameLabel": "اسم الفرد",
+        "fullNamePlaceholder": "الاسم الأول والأخير",
+        "jobTitleLabel": "الوصف المختصر",
+        "jobTitlePlaceholder": "مثال - مطور ويب - خبير صيانة",
+        "bioLabel": "نبذة عني",
+        "bioPlaceholder": "أكتب نبذة",
+        "next": "التالي",
+        "prev": "رجوع"
+      },
+      "stepIndividualInfo": {
+        "title": "معلومات الفرد",
+        "subtitle": " أكمل بياناتك الشخصية للتحقق من الحساب",
+        "genderLabel": "النوع",
+        "male": "ذكر",
+        "female": "أنثى",
+        "idLabel": "رقم الهوية",
+        "idPlaceholder": "ادخل رقم الهوية",
+        "nationalityLabel": "الجنسية",
+        "nationalityPlaceholder": "سعودي",
+        "attachmentsLabel": "صور الاعمال والشهادات",
+        "uploadBtn": "تحميل الملفات",
+        "next": "التالي",
+        "prev": "رجوع"
+      },
+      "stepCompanyBio": {
+        "title": "بيانات الشركة",
+        "subtitle": "أدخل الاسم التجاري الرسمي للمؤسسة",
+        "companyNameLabel": "اسم الشركة",
+        "companyNamePlaceholder": "اسم الشركة الرسمي",
+        "shortDescriptionLabel": "تخصص الشركة",
+        "shortDescriptionPlaceholder": "مثال - شركة مقاولات - صيانة إلكترونيات",
+        "aboutLabel": "نبذة عن الشركة",
+        "aboutPlaceholder": "اكتب نبذة عن الشركة",
+        "next": "التالي",
+        "prev": "رجوع"
+      },
+      "stepCompanyInfo": {
+        "title": "معلومات الشركة (اختياري)",
+        "subtitle": "بيانات توثيق اختيارية لتأكيد هوية الشركة ومصداقيتها",
+        "commercialIdLabel": "رقم السجل التجاري",
+        "commercialIdPlaceholder": "ادخل رقم السجل التجاري",
+        "nationalityLabel": "الجنسية",
+        "nationalityPlaceholder": "سعودي",
+        "attachmentsLabel": "صور الاعمال والشهادات",
+        "uploadBtn": "تحميل الملفات",
+        "skip": "تخطي",
+        "next": "التالي",
+        "prev": "رجوع"
+      },
+      "sharedLocation": {
+        "title": "معلومات الموقع",
+        "description": "أين تقع منطقة عملك المفضلة؟",
+        "countryLabel": "الدولة",
+        "countryPlaceholder": "اختيار الدولة",
+        "cityLabel": "المدينة/المحافظة",
+        "cityPlaceholder": "اختيار المدينة",
+        "districtLabel": "الحي",
+        "districtPlaceholder": "اختيار الحي",
+        "loading": "جاري التسجيل...",
+        "submit": "تسجيل",
+        "prev": "رجوع",
+        "company": {
+          "verificationSubtitle": "بيانات توثيق اختيارية لتأكيد هوية الشركة ومصداقيتها",
+          "locationSubtitle": "حدد مقر عمل الشركة الرئيسي لتسهيل وصول الباحثين عن عمل إليكم"
+        }
+      }
+    },
+    "login": {
+      "title": "تسجيل الدخول",
+      "subtitle": "سجل دخولك للمتابعة",
+      "success": "تم تسجيل الدخول بنجاح",
+      "serverError": "حدث خطأ أثناء الاتصال بالسيرفر",
+      "fields": {
+        "email": {
+          "label": "البريد الإلكتروني",
+          "placeholder": "example@mail.com",
+          "errorRequired": "البريد الإلكتروني مطلوب",
+          "errorInvalid": "صيغة البريد الإلكتروني غير صحيحة"
+        },
+        "password": {
+          "label": "كلمة المرور",
+          "placeholder": "********",
+          "errorRequired": "كلمة المرور مطلوبة"
+        }
+      },
+      "forgotPassword": "نسيت كلمة المرور؟",
+      "submit": "دخول",
+      "noAccount": "ليس لديك حساب؟",
+      "createNewAccount": "أنشئ حساباً الآن"
+    }
+  },
+  "messages": {
+    "startConversation": "مراسلة",
+    "greeting": "👋 مرحباً، أود التواصل معك",
+    "startConversationFailed": "فشل بدء المحادثة",
+    "sendMessageFailed": "فشل إرسال الرسالة",
+    "allMessages": "جميع الرسائل",
+    "searchPlaceholder": "ابحث هنا ...",
+    "noConversations": "لا توجد محادثات",
+    "chooseConversation": "اختر محادثة للبدء",
+    "profile": "الملف الشخصي",
+    "startConversationText": "ابدأ المحادثة",
+    "sendMessagePlaceholder": "إرسال رسالة ...",
+    "defaultUserName": "مستخدم",
+    "defaultCompanyType": "شركة",
+    "defaultCustomerType": "مستخدم",
+    "time": {
+      "now": "الآن",
+      "minutesAgo": "دقيقة",
+      "hoursAgo": "ساعة",
+      "daysAgo": "يوم"
+    }
+  },
+  "workerPage": {
+    "completionRate": "نسبة اكتمال الحساب",
+    "lastSeen": "آخر تواجد:",
+    "since": "منذ",
+    "profileCompletion": "نسبة اكتمال الحساب",
+    "contact": "التواصل",
+    "chat": "محادثة",
+    "phone": "هاتف",
+    "email": "بريد",
+    "specialties": "مجالات الاختصاص",
+    "certifications": "الشهادات والدورات",
+    "languages": "اللغات",
+    "verifications": "توثيقات",
+    "verificationEmail": "البريد الالكتروني",
+    "verificationFreelance": "وثيقة العمل الحر",
+    "verificationPhone": "رقم الجوال",
+    "verificationNationalId": "الهوية الوطنية",
+    "portfolio": "صور الاعمال والشهادات",
+    "externalProfiles": "مواقع شغلي الأخري",
+    "badges": "أوسمة",
+    "myAds": "إعلاناتي",
+    "noAds": "لا توجد إعلانات حالياً"
+  },
+  "adsPage": {
+    "breadcrumbAds": "الإعلانات",
+    "nextAd": "الإعلان التالي",
+    "verified": "موثق",
+    "details": "تفاصيل الإعلان",
+    "report": "إرسال بلاغ",
+    "share": "مشاركة",
+    "favorite": "مفضلة",
+    "call": "اتصال",
+    "whatsapp": "واتس اب",
+    "sendMessage": "إرسال رسالة",
+    "askPlaceholder": "اكتب سؤالك للمعلن هنا",
+    "send": "إرسال",
+    "contactForm": "نموذج التواصل",
+    "similarAds": "إعلانات مشابهة",
+    "rating": "التقييم",
+    "reviews": "تقييمات",
+    "ago": "قبل",
+    "currency": "ريال"
+  }
+}

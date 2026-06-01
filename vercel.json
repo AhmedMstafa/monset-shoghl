@@ -1,0 +1,11 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/reset",
+      "schedule": "0 3 * * *",
+      "headers": {
+        "Authorization": "Bearer ${CRON_SECRET}"
+      }
+    }
+  ]
+}
