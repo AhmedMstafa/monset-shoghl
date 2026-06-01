@@ -58,7 +58,6 @@ export default async function PublicOrderPage({
   const customer = order.customer;
   const proposalsCount = order.proposals?.length ?? 0;
 
-  // جلب الحالة من الـ JSON
   const statusLabel =
     t.orderStatus[order.status as keyof typeof t.orderStatus] || order.status;
 
@@ -72,7 +71,6 @@ export default async function PublicOrderPage({
   return (
     <div className="min-h-screen bg-[#F4F7F6] pb-16 pt-4 font-sans antialiased">
       <div className="container mx-auto px-4 max-w-[1100px]">
-        {/* Breadcrumbs */}
         <nav className="flex items-center gap-1 text-[11px] text-[#A0AEC0] mb-4 justify-start">
           <Link
             href="/orders"
@@ -95,7 +93,6 @@ export default async function PublicOrderPage({
         </nav>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          {/* Sidebar */}
           <div className="lg:col-span-3 space-y-4">
             <div className="bg-white rounded-md shadow-sm border border-[#EDF2F7] p-5 text-right">
               <h3 className="font-bold text-[#4A5568] text-[13px] mb-4 border-b border-[#F7FAFC] pb-2">
@@ -149,7 +146,6 @@ export default async function PublicOrderPage({
                 </div>
               </div>
 
-              {/* Social Links */}
               <div className="flex justify-center gap-3 mt-8 pt-4 border-t border-[#F7FAFC]">
                 {[Facebook, Twitter, Linkedin, Share2].map((Icon, i) => (
                   <div
@@ -162,7 +158,6 @@ export default async function PublicOrderPage({
               </div>
             </div>
 
-            {/* Customer Info */}
             <div className="bg-white rounded-md shadow-sm border border-[#EDF2F7] p-5 text-right">
               <h3 className="font-bold text-[#4A5568] text-[13px] mb-4 border-b border-[#F7FAFC] pb-2">
                 {t.orderPage.owner}
@@ -194,7 +189,6 @@ export default async function PublicOrderPage({
             </div>
           </div>
 
-          {/* Main Content */}
           <div className="lg:col-span-9 space-y-5 text-right">
             <div className="bg-white rounded-md shadow-sm border border-[#EDF2F7] overflow-hidden">
               <div className="p-8">
@@ -205,7 +199,6 @@ export default async function PublicOrderPage({
                   {order.description}
                 </p>
 
-                {/* Skills */}
                 {order.requiredSkills?.length > 0 && (
                   <div className="flex flex-wrap gap-2 mb-4 justify-end">
                     {order.requiredSkills.map((skillItem) => (
@@ -220,7 +213,6 @@ export default async function PublicOrderPage({
                 )}
               </div>
 
-              {/* Attachments */}
               {order.attachments?.length > 0 && (
                 <div className="bg-[#FBFDFD] px-8 py-5 border-t border-[#F7FAFC]">
                   <h4 className="text-[13px] font-bold mb-3 text-[#4A5568]">
@@ -247,7 +239,6 @@ export default async function PublicOrderPage({
               )}
             </div>
 
-            {/* Auth CTA */}
             <div className="bg-white rounded-md border border-[#EDF2F7] shadow-sm p-8 text-center">
               <div className="flex flex-col items-center gap-4">
                 <div className="w-14 h-14 rounded-full bg-[#1ebba3]/10 flex items-center justify-center">
@@ -280,7 +271,6 @@ export default async function PublicOrderPage({
               </div>
             </div>
 
-            {/* Proposals Preview */}
             {proposalsCount > 0 && (
               <div className="bg-white rounded-md border border-[#EDF2F7] shadow-sm overflow-hidden">
                 <div className="px-6 py-4 border-b border-[#F7FAFC] flex items-center justify-between">

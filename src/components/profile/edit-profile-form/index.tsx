@@ -502,7 +502,6 @@ function WorkerForm({ profile, lookups }: WorkerFormProps) {
     },
   });
 
-  // useFieldArray للـ skills / certifications / languages
   const {
     fields: skillFields,
     append: appendSkill,

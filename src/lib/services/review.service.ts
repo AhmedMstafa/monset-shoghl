@@ -1,6 +1,3 @@
-// ═══════════════════════════════════════════════════════════════════════════
-// review.service.ts
-// ═══════════════════════════════════════════════════════════════════════════
 import { client, prisma } from '../prisma';
 import { CreateReviewInput } from '@/lib/validations/review.validator';
 import { NotificationService } from './notification.service';

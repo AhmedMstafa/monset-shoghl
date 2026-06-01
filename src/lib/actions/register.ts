@@ -132,7 +132,6 @@ export async function registerUserAction(
       data.entityType === 'COMPANY' &&
       data.companyDetails
     ) {
-      // ✅ أنشئ WorkerProfile للشركة عشان تقدر تعمل Ads وProposals
       await createWorker(user.id, {
         firstName: data.companyDetails.companyName,
         lastName: '',
@@ -144,14 +143,12 @@ export async function registerUserAction(
         bio: data.companyDetails.shortDescription || '',
       });
 
-      // ✅ أنشئ CompanyDetails
       await createCompany(user.id, {
         ...data.companyDetails,
         ...commonLocation,
         ...connectUser,
       });
 
-      // ✅ أضف Skills للشركة
       if (skills && skills.length > 0) {
         for (const id of skills) {
           try {
@@ -165,7 +162,6 @@ export async function registerUserAction(
         }
       }
 
-      // ✅ أضف SubSkills للشركة
       if (subSkills && subSkills.length > 0) {
         for (const id of subSkills) {
           try {
@@ -179,7 +175,6 @@ export async function registerUserAction(
         }
       }
 
-      // ✅ أضف Portfolio للشركة
       if (portfolioImages && portfolioImages.length > 0) {
         for (const img of portfolioImages) {
           try {

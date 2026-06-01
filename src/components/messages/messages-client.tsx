@@ -79,7 +79,6 @@ export default function MessagesClient({
     const content = input.trim();
     setInput('');
 
-    // optimistic update
     const optimistic: MessageItem = {
       id: Date.now(),
       content,

@@ -51,6 +51,3 @@ export async function POST(request: Request) {
 
   return new Response('Success', { status: 200 });
 }
-
-// stripe listen --forward-to http://localhost:3000/api/stripe/webhook
-// stripe trigger checkout.session.completed

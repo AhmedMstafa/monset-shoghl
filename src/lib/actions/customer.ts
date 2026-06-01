@@ -13,7 +13,6 @@ import { updateUser } from '../services/user.service';
 
 const PROFILE_PATH = '/customer-dashboard/profile';
 
-// ── Get My Profile ────────────────────────────────────────────────────────────
 export async function getMyCustomerProfileAction(): Promise<
   ActionResponse<{
     userId?: number;

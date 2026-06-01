@@ -6,16 +6,13 @@ import {
   UpdateAttachmentInput,
 } from '../validations/ad.validator';
 
-// ─── Shared attachment where ──────────────────────────────────────────────────
 const activeAttachments = {
   where: { deletedAt: null },
   orderBy: { createdAt: 'desc' as const },
 };
 
-// ─── create ───────────────────────────────────────────────────────────────────
 export const AdService = {
   async create(workerId: number, data: CreateAdsInput) {
-    // select فقط الحقل اللي محتاجه بدل جلب كل الـ user
     const user = await prisma.user.findUnique({
       where: { id: workerId },
       select: { accountType: true },
@@ -28,11 +25,10 @@ export const AdService = {
     return prisma.ad.create({ data: { ...data, workerId } });
   },
 
-  // ─── update ─────────────────────────────────────────────────────────────────
   async update(adId: number, workerId: number, data: UpdateAdInput) {
     const ad = await prisma.ad.findFirst({
       where: { id: adId, workerId, deletedAt: null },
-      select: { id: true }, // select الـ id بس — مش محتاج كل الـ ad
+      select: { id: true },
     });
 
     if (!ad) throw new Error('Ad not found or you do not own it');
@@ -40,7 +36,6 @@ export const AdService = {
     return prisma.ad.update({ where: { id: adId }, data });
   },
 
-  // ─── getMyAds ────────────────────────────────────────────────────────────────
   async getMyAds(workerId: number) {
     return prisma.ad.findMany({
       where: { workerId, deletedAt: null },
@@ -52,8 +47,6 @@ export const AdService = {
     });
   },
 
-  // ─── getAllAds ────────────────────────────────────────────────────────────────
-  // إضافة pagination — بدونها لما البيانات تكبر هيجيب كل حاجة دفعة واحدة
   async getAllAds(page = 1, limit = 20) {
     return prisma.ad.findMany({
       where: { deletedAt: null, isActive: true },
@@ -78,7 +71,6 @@ export const AdService = {
     });
   },
 
-  // ─── softDelete ───────────────────────────────────────────────────────────────
   async softDelete(adId: number, workerId: number) {
     const ad = await prisma.ad.findFirst({
       where: { id: adId, workerId, deletedAt: null },
@@ -100,7 +92,6 @@ export const AdService = {
     ]);
   },
 
-  // ─── addAttachment ────────────────────────────────────────────────────────────
   async addAttachment(
     adId: number,
     workerId: number,
@@ -116,7 +107,6 @@ export const AdService = {
     return prisma.attachment.create({ data: { ...data, adId } });
   },
 
-  // ─── getAttachments ───────────────────────────────────────────────────────────
   async getAttachments(adId: number) {
     return prisma.attachment.findMany({
       where: { adId, deletedAt: null },
@@ -124,7 +114,6 @@ export const AdService = {
     });
   },
 
-  // ─── updateAttachment ─────────────────────────────────────────────────────────
   async updateAttachment(
     attachmentId: number,
     workerId: number,
@@ -141,7 +130,6 @@ export const AdService = {
     return prisma.attachment.update({ where: { id: attachmentId }, data });
   },
 
-  // ─── softDeleteAttachment ─────────────────────────────────────────────────────
   async softDeleteAttachment(attachmentId: number, workerId: number) {
     const attachment = await prisma.attachment.findFirst({
       where: { id: attachmentId, ad: { workerId } },
@@ -157,7 +145,6 @@ export const AdService = {
     });
   },
 
-  // ─── getAdById ────────────────────────────────────────────────────────────────
   async getAdById(adId: number) {
     return prisma.ad.findFirst({
       where: { id: adId, deletedAt: null, isActive: true },
@@ -183,7 +170,6 @@ export const AdService = {
     });
   },
 
-  // ─── getSimilarAds ────────────────────────────────────────────────────────────
   async getSimilarAds(categoryId: number, excludeId: number, limit = 4) {
     return prisma.ad.findMany({
       where: {
@@ -210,7 +196,6 @@ export const AdService = {
     });
   },
 
-  // ─── getCategories ────────────────────────────────────────────────────────────
   async getCategories() {
     return prisma.category.findMany({ orderBy: { name: 'asc' } });
   },

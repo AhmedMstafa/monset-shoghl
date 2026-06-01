@@ -21,7 +21,6 @@ import {
 import { Input } from '@/components/ui/input';
 import { InputGroup, InputGroupTextarea } from '@/components/ui/input-group';
 
-// ─── Local form type منفصل عن الـ zod ────────────────────────────────────────
 type EditOrderFormValues = {
   title: string;
   description: string;
@@ -65,7 +64,6 @@ export default function EditOrderForm({
 
   const selectedSubSkillIds = form.watch('subSkillIds') ?? [];
 
-  // ── Submit ────────────────────────────────────────────────────────────────────
   const onSubmit = (data: EditOrderFormValues) => {
     if (!data.title || data.title.length < 5) {
       form.setError('title', {
@@ -100,7 +98,6 @@ export default function EditOrderForm({
     });
   };
 
-  // ── Delete ────────────────────────────────────────────────────────────────────
   const handleDelete = () => {
     startDeleteTransition(async () => {
       try {
@@ -116,7 +113,6 @@ export default function EditOrderForm({
     });
   };
 
-  // ── Toggle subskill ───────────────────────────────────────────────────────────
   const toggleSubSkill = (subId: number) => {
     const current = [...selectedSubSkillIds];
     const index = current.indexOf(subId);
@@ -135,7 +131,7 @@ export default function EditOrderForm({
         className="space-y-10 text-right"
       >
         <FieldGroup className="space-y-8">
-          {/* Title */}
+
           <Controller
             name="title"
             control={form.control}
@@ -154,7 +150,7 @@ export default function EditOrderForm({
             )}
           />
 
-          {/* Description */}
+
           <Controller
             name="description"
             control={form.control}
@@ -176,7 +172,7 @@ export default function EditOrderForm({
             )}
           />
 
-          {/* Budget */}
+
           <Controller
             name="budget"
             control={form.control}
@@ -201,7 +197,7 @@ export default function EditOrderForm({
             )}
           />
 
-          {/* Expected Duration */}
+
           <Controller
             name="expectedDuration"
             control={form.control}
@@ -221,7 +217,7 @@ export default function EditOrderForm({
             )}
           />
 
-          {/* Skills */}
+
           <Field>
             <FieldLabel className="text-sm font-bold text-gray-700 mb-4 block">
               {t.skillsLabel}
@@ -283,7 +279,7 @@ export default function EditOrderForm({
           </Field>
         </FieldGroup>
 
-        {/* Footer */}
+
         <div className="flex items-center justify-between pt-6 border-t border-gray-100">
           <Button
             type="button"
@@ -317,7 +313,7 @@ export default function EditOrderForm({
         </div>
       </form>
 
-      {/* Confirm Delete Modal */}
+
       {showConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
           <div
