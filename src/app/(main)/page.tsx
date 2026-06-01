@@ -28,7 +28,7 @@ export default async function LandingPage() {
         <div className="container mx-auto px-6 max-w-5xl text-center">
           <div className="relative w-full h-auto aspect-video max-w-4xl mx-auto">
             <Image
-              src="/images/how-it-works-section.png"
+              src="/images/how-it-works.png"
               alt={landing.howItWorks.imageAlt}
               width={1200}
               height={675}
