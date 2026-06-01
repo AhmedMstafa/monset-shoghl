@@ -1,9 +1,12 @@
-import { prisma } from '@/lib/prisma';
 import { AddAdForm } from '@/components/ad';
+import { getAllLookupsAction } from '@/lib/actions/lookup';
 import { ad } from '@/dictionaries/ar.json';
 
 export default async function AddAdPage() {
-  const categories = (await prisma.category.findMany()) || [];
+  const lookupsResult = await getAllLookupsAction();
+  const categories = lookupsResult.success
+    ? (lookupsResult.data?.categories ?? [])
+    : [];
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f0f4f8]">
