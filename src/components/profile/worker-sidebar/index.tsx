@@ -24,7 +24,6 @@ import { toast } from 'sonner';
 import { uploadToCloudinary } from '@/lib/cloudinary';
 import type { ProfileSidebarProps } from '@/types/profile';
 
-// ── Menu Items (worker) ───────────────────────────────────────────────────────
 const BASE_PATH = '/worker-dashboard/profile';
 const t = dictionary.profileSidebar;
 
@@ -41,7 +40,6 @@ const menuItems = [
   { id: 'edit', name: t.editAccount, icon: User, path: '/edit' },
 ];
 
-// ─────────────────────────────────────────────────────────────────────────────
 export default function WorkerSidebar({
   profile,
   onToggleAvailability,
@@ -59,7 +57,6 @@ export default function WorkerSidebar({
   const fullName =
     `${profile?.firstName ?? ''} ${profile?.lastName ?? ''}`.trim();
 
-  // ── Toggle Availability ───────────────────────────────────────────────────
   function handleToggleAvailability() {
     if (!onToggleAvailability) return;
     const prev = isOnline;
@@ -75,7 +72,6 @@ export default function WorkerSidebar({
     });
   }
 
-  // ── Image Upload ──────────────────────────────────────────────────────────
   async function handleImageChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file || !onSaveImage) return;
@@ -100,7 +96,6 @@ export default function WorkerSidebar({
     }
   }
 
-  // ── Active check — exact match للـ profile root ───────────────────────────
   function isActive(path: string) {
     const full = `${BASE_PATH}${path}`;
     if (path === '') return pathname === full || pathname === BASE_PATH + '/';
@@ -109,12 +104,10 @@ export default function WorkerSidebar({
 
   return (
     <Card className="w-full h-fit sticky top-6 overflow-hidden border-none shadow-lg rounded-2xl">
-      {/* ── Profile Header ── */}
       <div
         className="px-5 pt-6 pb-4 bg-white border-b border-slate-100 text-center"
         dir="rtl"
       >
-        {/* Avatar */}
         <div className="relative w-24 h-24 mx-auto mb-3">
           <img
             src={imageUrl ?? '/profile-man.png'}
@@ -152,7 +145,6 @@ export default function WorkerSidebar({
           </div>
         </div>
 
-        {/* Name + job title */}
         <h3 className="font-bold text-lg text-slate-800 mt-3">
           {fullName || t.userFallback}
         </h3>
@@ -168,7 +160,6 @@ export default function WorkerSidebar({
           </p>
         )}
 
-        {/* Completion */}
         <div className="mt-4 space-y-1">
           <div className="flex justify-between text-xs font-semibold">
             <span className="text-slate-400">{t.completed}</span>
@@ -182,7 +173,6 @@ export default function WorkerSidebar({
           </div>
         </div>
 
-        {/* Status toggle */}
         <div className="mt-3 flex items-center justify-between text-xs">
           <span className="text-slate-400">{t.status}</span>
           {onToggleAvailability ? (
@@ -219,7 +209,6 @@ export default function WorkerSidebar({
         </div>
       </div>
 
-      {/* ── Navigation ── */}
       <div className="px-3 pb-5 pt-3 bg-white space-y-0.5" dir="rtl">
         <p className="px-3 py-2 text-xs font-bold text-slate-400 tracking-wider">
           {t.sectionTitle}

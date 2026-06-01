@@ -19,7 +19,6 @@ export default async function ProfilePage() {
 
   return (
     <div className="space-y-5 animate-in fade-in duration-500" dir="rtl">
-      {/* ── المعلومات الشخصية ── */}
       <Card className="border-none shadow-sm rounded-2xl">
         <CardHeader className="border-b border-slate-100 pb-3">
           <SectionTitle>{t.personalInfoTitle}</SectionTitle>
@@ -38,7 +37,6 @@ export default async function ProfilePage() {
       </Card>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {/* ── اكتمال الحساب ── */}
         <Card className="border-none shadow-sm rounded-2xl">
           <CardHeader className="border-b border-slate-100 pb-3">
             <SectionTitle>{t.completionTitle}</SectionTitle>
@@ -69,7 +67,6 @@ export default async function ProfilePage() {
           </CardContent>
         </Card>
 
-        {/* ── التوثيقات ── */}
         <Card className="border-none shadow-sm rounded-2xl">
           <CardHeader className="border-b border-slate-100 pb-3">
             <SectionTitle>{t.verificationsTitle}</SectionTitle>
@@ -88,7 +85,6 @@ export default async function ProfilePage() {
   );
 }
 
-// ── UI helpers ────────────────────────────────────────────────────────────────
 function SectionTitle({ children }: SectionTitleProps) {
   return (
     <div className="flex flex-col items-start gap-1">

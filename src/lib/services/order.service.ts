@@ -5,12 +5,10 @@ import {
   UpdateOrderInput,
 } from '@/lib/validations/order.validator';
 
-// ─── Shared include ───────────────────────────────────────────────────────────
 const requiredSkillsInclude = {
   include: { skill: true, subSkill: true },
 } as const;
 
-// ─── createOrder ──────────────────────────────────────────────────────────────
 export async function createOrder(customerId: number, data: CreateOrderInput) {
   let skillsData: { skillId: number; subSkillId: number | null }[] = [];
 
@@ -54,7 +52,6 @@ export async function createOrder(customerId: number, data: CreateOrderInput) {
     },
   });
 
-  // fire-and-forget الـ notification — مش محتاج تنتظرها
   void NotificationService.create({
     userId: customerId,
     type: client.NotificationType.ORDER_CREATED,
@@ -66,7 +63,6 @@ export async function createOrder(customerId: number, data: CreateOrderInput) {
   return order;
 }
 
-// ─── findOrderById ────────────────────────────────────────────────────────────
 export async function findOrderById(orderId: number) {
   const order = await prisma.order.findUnique({
     where: { id: orderId },
@@ -88,12 +84,10 @@ export async function findOrderById(orderId: number) {
     },
   });
 
-  // deletedAt check في الـ app layer بدل query ثانية
   if (!order || order.deletedAt !== null) return null;
   return order;
 }
 
-// ─── findCustomerOrders ───────────────────────────────────────────────────────
 export async function findCustomerOrders(customerId: number) {
   return prisma.order.findMany({
     where: { customerId, deletedAt: null },
@@ -106,8 +100,6 @@ export async function findCustomerOrders(customerId: number) {
   });
 }
 
-// ─── findAllOrders ────────────────────────────────────────────────────────────
-// إضافة pagination — ضروري لما الـ orders تكتر
 export async function findAllOrders(page = 1, limit = 20) {
   return prisma.order.findMany({
     where: { status: 'OPEN', deletedAt: null },
@@ -122,7 +114,6 @@ export async function findAllOrders(page = 1, limit = 20) {
   });
 }
 
-// ─── updateOrder ──────────────────────────────────────────────────────────────
 export async function updateOrder(
   orderId: number,
   customerId: number,
@@ -164,7 +155,6 @@ export async function updateOrder(
   });
 }
 
-// ─── deleteOrder ──────────────────────────────────────────────────────────────
 export async function deleteOrder(orderId: number, customerId: number) {
   const order = await findOrderById(orderId);
 
@@ -179,7 +169,6 @@ export async function deleteOrder(orderId: number, customerId: number) {
   });
 }
 
-// ─── toggleOrderStatus ────────────────────────────────────────────────────────
 export async function toggleOrderStatus(
   orderId: number,
   customerId: number,
@@ -196,7 +185,6 @@ export async function toggleOrderStatus(
   });
 }
 
-// ─── closeOrder ───────────────────────────────────────────────────────────────
 export async function closeOrder(orderId: number, customerId: number) {
   const order = await findOrderById(orderId);
 
@@ -209,7 +197,6 @@ export async function closeOrder(orderId: number, customerId: number) {
   });
 }
 
-// ─── findCustomerOrdersByStatus ───────────────────────────────────────────────
 export async function findCustomerOrdersByStatus(
   customerId: number,
   status?: 'IN_PROGRESS' | 'OPEN' | 'CLOSED',

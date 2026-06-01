@@ -87,7 +87,6 @@ export async function handleCheckoutCompleted(event: Stripe.Event) {
   const orderId = Number(orderIdStr);
   const customerId = Number(customerIdStr);
 
-  // update الـ payment والـ order في transaction واحدة
   const order = await prisma.$transaction(async (tx) => {
     await tx.payment.update({
       where: { id: paymentId },
@@ -114,7 +113,6 @@ export async function handleCheckoutCompleted(event: Stripe.Event) {
     });
     const workerAmount = payment?.workerAmount ?? 0;
 
-    // إضافة للمحفظة وإشعار الـ worker في نفس الوقت
     await Promise.all([
       creditWallet(
         workerId,

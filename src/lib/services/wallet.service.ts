@@ -1,6 +1,5 @@
 import { prisma } from '@/lib/prisma';
 
-// ─── getOrCreateWallet ────────────────────────────────────────────────────────
 export async function getOrCreateWallet(workerId: number) {
   return prisma.wallet.upsert({
     where: { workerId },
@@ -9,13 +8,12 @@ export async function getOrCreateWallet(workerId: number) {
     include: {
       transactions: {
         orderBy: { createdAt: 'desc' },
-        take: 20, // pagination بدل ما تجيب كل الـ transactions
+        take: 20,
       },
     },
   });
 }
 
-// ─── getWalletByWorkerId ──────────────────────────────────────────────────────
 export async function getWalletByWorkerId(workerId: number) {
   return prisma.wallet.findUnique({
     where: { workerId },
@@ -28,8 +26,6 @@ export async function getWalletByWorkerId(workerId: number) {
   });
 }
 
-// ─── creditWallet ─────────────────────────────────────────────────────────────
-// دمج الـ upsert والـ transaction في $transaction واحدة لضمان consistency
 export async function creditWallet(
   workerId: number,
   amount: number,

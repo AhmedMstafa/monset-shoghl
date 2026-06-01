@@ -31,8 +31,6 @@ import type {
 } from '@/types/worker';
 import { logger } from '@/lib/logger';
 
-// Use WorkerListItem and helper props from types
-
 function FilterSection({
   title,
   children,

@@ -7,7 +7,6 @@ export const proxy = auth((req: NextAuthRequest) => {
   const { nextUrl } = req;
   const isLoggedIn = !!req.auth;
 
-  // مثال: حماية مسارات الـ dashboard
   if (nextUrl.pathname.startsWith('/dashboard') && !isLoggedIn) {
     return Response.redirect(new URL('/login', nextUrl));
   }

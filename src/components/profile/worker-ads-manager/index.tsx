@@ -28,7 +28,6 @@ import type {
 
 const t = dictionary.workerAdsManager;
 
-// ─────────────────────────────────────────────────────────────────────────────
 export default function WorkerAdsManager({
   ads: initialAds,
 }: WorkerAdsManagerProps) {
@@ -183,7 +182,6 @@ function AdCard({ ad, onDeleted }: WorkerAdCardProps) {
             {ad.description}
           </p>
 
-          {/* footer */}
           <div className="flex items-center gap-4 text-xs text-slate-400 flex-wrap pt-1">
             {ad.price && (
               <span className="flex items-center gap-1">

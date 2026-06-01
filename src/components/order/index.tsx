@@ -51,7 +51,6 @@ export function AddOrderForm({ availableSkills }: AddOrderFormProps) {
   const selectedSubSkillIds = form.watch('subSkillIds') ?? [];
 
   const onSubmit = async (data: OrderFormValues) => {
-    // validation يدوي
     if (!data.title || data.title.length < 5) {
       form.setError('title', {
         message: 'العنوان يجب أن يكون 5 حروف على الأقل',

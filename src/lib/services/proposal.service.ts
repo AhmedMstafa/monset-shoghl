@@ -2,13 +2,11 @@ import { prisma, client } from '../prisma';
 import { NotificationService } from './notification.service';
 import { CreateProposalInput } from '@/lib/validations/proposal.validator';
 
-// ─── createProposal ───────────────────────────────────────────────────────────
 export async function createProposal(
   orderId: number,
   workerId: number,
   data: CreateProposalInput,
 ) {
-  // جلب الـ order والتحقق من عدم وجود proposal في نفس الوقت بدل query ثانية
   const [order, exists] = await Promise.all([
     prisma.order.findUnique({
       where: { id: orderId },
@@ -39,7 +37,6 @@ export async function createProposal(
   return proposal;
 }
 
-// ─── getOrderProposals ────────────────────────────────────────────────────────
 export async function getOrderProposals(orderId: number) {
   return prisma.proposal.findMany({
     where: { orderId },
@@ -48,7 +45,6 @@ export async function getOrderProposals(orderId: number) {
   });
 }
 
-// ─── acceptProposal ───────────────────────────────────────────────────────────
 export async function acceptProposal(proposalId: number, customerId: number) {
   const proposal = await prisma.proposal.findUnique({
     where: { id: proposalId },
@@ -59,7 +55,6 @@ export async function acceptProposal(proposalId: number, customerId: number) {
   if (proposal.order.customerId !== customerId) throw new Error('Forbidden');
   if (proposal.status !== 'PENDING') throw new Error('Invalid proposal state');
 
-  // كل العمليات في transaction واحدة
   const [updatedProposal] = await prisma.$transaction([
     prisma.proposal.update({
       where: { id: proposalId },
@@ -75,7 +70,6 @@ export async function acceptProposal(proposalId: number, customerId: number) {
     }),
   ]);
 
-  // إشعارين بشكل parallel
   await Promise.all([
     NotificationService.create({
       userId: proposal.workerId,
@@ -96,7 +90,6 @@ export async function acceptProposal(proposalId: number, customerId: number) {
   return updatedProposal;
 }
 
-// ─── rejectProposal ───────────────────────────────────────────────────────────
 export async function rejectProposal(proposalId: number, customerId: number) {
   const proposal = await prisma.proposal.findUnique({
     where: { id: proposalId },
@@ -122,7 +115,6 @@ export async function rejectProposal(proposalId: number, customerId: number) {
   return updatedProposal;
 }
 
-// ─── cancelProposal ───────────────────────────────────────────────────────────
 export async function cancelProposal(proposalId: number, workerId: number) {
   const proposal = await prisma.proposal.findUnique({
     where: { id: proposalId },
@@ -149,7 +141,6 @@ export async function cancelProposal(proposalId: number, workerId: number) {
   return updatedProposal;
 }
 
-// ─── findWorkerProposalsByOrderStatus ─────────────────────────────────────────
 export async function findWorkerProposalsByOrderStatus(
   workerId: number,
   orderStatus: 'IN_PROGRESS' | 'OPEN' | 'CLOSED',

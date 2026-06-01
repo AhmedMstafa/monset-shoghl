@@ -25,7 +25,6 @@ const COMPLETION_FIELDS: {
   { key: 'hasSocials', source: 'details', weight: 5 },
 ];
 
-// TOTAL_WEIGHT ثابت = 100 — حسبناه مرة واحدة بدل ما نحسبه كل call
 const TOTAL_WEIGHT = COMPLETION_FIELDS.reduce((s, f) => s + f.weight, 0);
 
 function calculateWorkerCompletionRate(
@@ -64,8 +63,6 @@ function calculateWorkerCompletionRate(
   return Math.round((earned / TOTAL_WEIGHT) * 100);
 }
 
-// ─── Shared include ──────────────────────────────────────────────────────────
-// بدل ما نكرر نفس الـ include في كل دالة
 const workerFullInclude = {
   user: {
     select: {
@@ -94,7 +91,6 @@ const workerFullInclude = {
   },
 } as const;
 
-// ─── createWorker ─────────────────────────────────────────────────────────────
 export async function createWorker(userId: number, data: WorkerProfileInput) {
   const user = await prisma.user.findUnique({
     where: { id: userId },
@@ -111,7 +107,6 @@ export async function createWorker(userId: number, data: WorkerProfileInput) {
     [],
   );
 
-  // دمج الـ update والـ create في transaction واحدة بدل query منفصلة
   const [, worker] = await prisma.$transaction([
     prisma.user.update({ where: { id: userId }, data: { completionRate } }),
     prisma.workerProfile.create({
@@ -134,18 +129,13 @@ export async function createWorker(userId: number, data: WorkerProfileInput) {
   return worker;
 }
 
-// ─── findWorkerById ───────────────────────────────────────────────────────────
 export async function findWorkerById(userId: number) {
-  // findUnique أسرع من findFirst لأنه يستخدم الـ PK مباشرة
   return prisma.workerProfile.findUnique({
     where: { userId },
     include: workerFullInclude,
   });
 }
 
-// ─── getAllActiveWorkers ───────────────────────────────────────────────────────
-// المشكلة الكبيرة: كان بيعمل query منفصلة لكل worker لجلب reviews (N+1 problem)
-// الحل: جلب كل البيانات في query واحدة وحساب كل حاجة في الـ app layer
 export async function getAllActiveWorkers() {
   const workers = await prisma.workerProfile.findMany({
     where: { user: { accountStatus: 'ACTIVE' } },
@@ -155,7 +145,6 @@ export async function getAllActiveWorkers() {
         where: { status: 'ACCEPTED', order: { status: 'CLOSED' } },
         select: { order: { select: { customerId: true } } },
       },
-      // جلب الـ reviews مع الـ workers في نفس الـ query بدل call منفصلة لكل worker
       reviews: {
         select: {
           rating: true,
@@ -189,7 +178,6 @@ export async function getAllActiveWorkers() {
   });
 }
 
-// ─── updateWorker ─────────────────────────────────────────────────────────────
 export async function updateWorker(
   userId: number,
   data: UpdateWorkerProfileInput,
@@ -225,7 +213,6 @@ export async function updateWorker(
   return updated;
 }
 
-// ─── recalculateWorkerCompletion ──────────────────────────────────────────────
 export async function recalculateWorkerCompletion(userId: number) {
   const worker = await findWorkerById(userId);
   if (!worker) return;
@@ -241,7 +228,6 @@ export async function recalculateWorkerCompletion(userId: number) {
   return completionRate;
 }
 
-// ─── softDeleteWorker ─────────────────────────────────────────────────────────
 export async function softDeleteWorker(userId: number) {
   return prisma.user.update({
     where: { id: userId },

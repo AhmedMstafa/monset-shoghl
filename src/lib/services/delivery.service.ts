@@ -7,7 +7,6 @@ export async function createDelivery(
   workerId: number,
   data: CreateDeliveryInput,
 ) {
-  // جلب الـ order والتحقق من عدم وجود delivery في نفس الوقت
   const [order, existing] = await Promise.all([
     prisma.order.findUnique({
       where: { id: orderId },

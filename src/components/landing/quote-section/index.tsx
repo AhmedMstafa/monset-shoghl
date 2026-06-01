@@ -1,4 +1,3 @@
-// components/QuoteSection.tsx
 import { Clock, TrendingUp } from 'lucide-react';
 import { landing } from '@/dictionaries/ar.json';
 

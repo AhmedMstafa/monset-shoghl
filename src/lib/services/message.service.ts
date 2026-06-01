@@ -1,8 +1,6 @@
 import { unstable_noStore as noStore } from 'next/cache';
 import { prisma } from '@/lib/prisma';
 
-// ─── Shared participant user select ──────────────────────────────────────────
-// بدل ما نكرر نفس الـ select في كل دالة
 const participantUserSelect = {
   select: {
     id: true,
@@ -25,12 +23,10 @@ const senderSelect = {
   },
 } as const;
 
-// ─── getOrCreateConversation ──────────────────────────────────────────────────
 export async function getOrCreateConversation(
   userId1: number,
   userId2: number,
 ) {
-  // البحث عن conversation موجودة بين اليوزرين
   const existing = await prisma.conversation.findFirst({
     where: {
       AND: [
@@ -63,7 +59,6 @@ export async function getOrCreateConversation(
   });
 }
 
-// ─── getUserConversations ─────────────────────────────────────────────────────
 export async function getUserConversations(userId: number) {
   noStore();
 
@@ -71,14 +66,12 @@ export async function getUserConversations(userId: number) {
     where: { participants: { some: { userId } } },
     include: {
       participants: { include: { user: participantUserSelect } },
-      // آخر message بس — مش كل الـ messages
       messages: { orderBy: { createdAt: 'desc' }, take: 1 },
     },
     orderBy: { updatedAt: 'desc' },
   });
 }
 
-// ─── getConversationMessages ──────────────────────────────────────────────────
 export async function getConversationMessages(
   conversationId: number,
   userId: number,
@@ -94,7 +87,6 @@ export async function getConversationMessages(
 
   if (!participant) throw new Error('غير مصرح لك');
 
-  // mark as read + جلب الـ conversation في نفس الوقت بدل sequential
   const [, conversation] = await Promise.all([
     prisma.message.updateMany({
       where: { conversationId, senderId: { not: userId }, isRead: false },
@@ -117,7 +109,6 @@ export async function getConversationMessages(
   return conversation;
 }
 
-// ─── sendMessage ──────────────────────────────────────────────────────────────
 export async function sendMessage(
   conversationId: number,
   senderId: number,
@@ -135,7 +126,6 @@ export async function sendMessage(
       data: { conversationId, senderId, content },
       include: { sender: senderSelect },
     }),
-    // تحديث updatedAt للـ conversation عشان تطلع فوق في الـ list
     prisma.conversation.update({
       where: { id: conversationId },
       data: { updatedAt: new Date() },
@@ -145,8 +135,6 @@ export async function sendMessage(
   return message;
 }
 
-// ─── getUnreadCount ───────────────────────────────────────────────────────────
-// index على (conversationId, isRead) بيخلي الـ count دي سريعة
 export async function getUnreadCount(userId: number) {
   noStore();
 
