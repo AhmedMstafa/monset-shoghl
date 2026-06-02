@@ -17,14 +17,23 @@ const prisma = new client.PrismaClient({ adapter });
 
 // ─── helpers ──────────────────────────────────────────────────────────────────
 const pick = <T>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];
-const pickN = <T>(arr: T[], n: number): T[] =>
-  [...arr].sort(() => 0.5 - Math.random()).slice(0, n);
 const rand = (min: number, max: number) =>
   Math.floor(Math.random() * (max - min + 1)) + min;
 const randFloat = (min: number, max: number) =>
   parseFloat((Math.random() * (max - min) + min).toFixed(1));
 
-// ─── بيانات ──────────────────────────────────────────────────────────────────
+// صورة بشر من randomuser — index ثابت عشان ما تتغيرش
+const workerAvatar = (index: number, female: boolean) =>
+  `https://randomuser.me/api/portraits/${female ? 'women' : 'men'}/${index + 1}.jpg`;
+
+const customerAvatar = (index: number, female: boolean) =>
+  `https://randomuser.me/api/portraits/${female ? 'women' : 'men'}/${index + 21}.jpg`;
+
+// صورة ثابتة بـ seed للأوردرات والإعلانات
+const picsumUrl = (seed: number, w = 800, h = 600) =>
+  `https://picsum.photos/seed/${seed}/${w}/${h}`;
+
+// ─── بيانات ───────────────────────────────────────────────────────────────────
 const WORKER_FIRST = [
   'أحمد',
   'محمد',
@@ -116,8 +125,6 @@ const ORDER_TITLES = [
   'كتابة سكريبت لفيديو تعليمي',
   'برمجة متجر إلكتروني على Shopify',
   'تصميم بنر إعلاني لحملة رمضان',
-  'تحليل بيانات وعمل تقرير Excel',
-  'عمل موشن جرافيك لمنتج غذائي',
 ];
 const DURATIONS = ['3 أيام', 'أسبوع', 'أسبوعان', 'شهر'];
 const PROPOSAL_DESC = [
@@ -140,10 +147,9 @@ function makeEmail(first: string, last: string, suffix: string) {
 }
 
 // ─── main ─────────────────────────────────────────────────────────────────────
-async function main() {
+export async function main() {
   logger.log('🗑  مسح البيانات القديمة...');
 
-  // الحذف بالترتيب الصحيح (child قبل parent)
   await prisma.message.deleteMany();
   await prisma.conversationParticipant.deleteMany();
   await prisma.conversation.deleteMany();
@@ -174,7 +180,7 @@ async function main() {
   await prisma.language.deleteMany();
   await prisma.tag.deleteMany();
 
-  // ── Lookup data (نفس بياناتك الأصلية) ────────────────────────────────────
+  // ── Lookup data ───────────────────────────────────────────────────────────
   logger.log('📚 إنشاء بيانات الـ Lookup...');
 
   await prisma.category.createMany({
@@ -348,7 +354,6 @@ async function main() {
     skipDuplicates: true,
   });
 
-  // جلب الـ subSkills الفعلية من الـ DB
   const allSubSkills = await prisma.subSkill.findMany({
     select: { id: true, skillId: true },
   });
@@ -356,16 +361,17 @@ async function main() {
   const specs = await prisma.specialization.findMany({ select: { id: true } });
   const categories = await prisma.category.findMany({ select: { id: true } });
 
-  // ── 100 Workers ───────────────────────────────────────────────────────────
-  logger.log('👷 إنشاء 100 مشتغل...');
+  // ── 10 Workers ────────────────────────────────────────────────────────────
+  logger.log('👷 إنشاء 10 مشتغلين...');
   const workerIds: number[] = [];
 
-  for (let i = 0; i < 100; i++) {
+  for (let i = 0; i < 10; i++) {
     const firstName = pick(WORKER_FIRST);
     const lastName = pick(LAST_NAMES);
     const isEgypt = i % 2 === 0;
     const country = isEgypt ? 'مصر' : 'السعودية';
     const city = isEgypt ? pick(CITIES_EG) : pick(CITIES_SA);
+    const isFemale = i % 3 === 0;
 
     const user = await prisma.user.create({
       data: {
@@ -375,11 +381,12 @@ async function main() {
         accountType: 'WORKER',
         accountStatus: 'ACTIVE',
         isOnline: Math.random() > 0.5,
+        image: workerAvatar(i, isFemale),
         workerProfile: {
           create: {
             firstName,
             lastName,
-            gender: i % 3 === 0 ? 'FEMALE' : 'MALE',
+            gender: isFemale ? 'FEMALE' : 'MALE',
             nationality: country,
             country,
             city,
@@ -395,7 +402,6 @@ async function main() {
       },
     });
 
-    // skill + subSkill + language + specialization
     const subSkill = pick(allSubSkills);
     await prisma.workerProfileDetail.create({
       data: {
@@ -408,7 +414,6 @@ async function main() {
       },
     });
 
-    // wallet
     await prisma.wallet.create({
       data: { workerId: user.id, balance: randFloat(0, 5000) },
     });
@@ -416,16 +421,17 @@ async function main() {
     workerIds.push(user.id);
   }
 
-  // ── 100 Customers ─────────────────────────────────────────────────────────
-  logger.log('🧑‍💼 إنشاء 100 كاستمر...');
+  // ── 10 Customers ──────────────────────────────────────────────────────────
+  logger.log('🧑‍💼 إنشاء 10 كاستمرز...');
   const customerIds: number[] = [];
 
-  for (let i = 0; i < 100; i++) {
+  for (let i = 0; i < 10; i++) {
     const firstName = pick(CUSTOMER_FIRST);
     const lastName = pick(LAST_NAMES);
     const isEgypt = i % 2 === 0;
     const country = isEgypt ? 'مصر' : 'السعودية';
     const city = isEgypt ? pick(CITIES_EG) : pick(CITIES_SA);
+    const isFemale = i % 4 === 0;
 
     const user = await prisma.user.create({
       data: {
@@ -435,11 +441,13 @@ async function main() {
         accountType: 'CUSTOMER',
         accountStatus: 'ACTIVE',
         isOnline: Math.random() > 0.6,
+        // index + 21 عشان ما تتكرر مع الـ workers
+        image: customerAvatar(i, isFemale),
         customerProfile: {
           create: {
             firstName,
             lastName,
-            gender: i % 4 === 0 ? 'FEMALE' : 'MALE',
+            gender: isFemale ? 'FEMALE' : 'MALE',
             nationality: country,
             country,
             city,
@@ -451,20 +459,22 @@ async function main() {
     customerIds.push(user.id);
   }
 
-  // ── 100 Orders + 100 Proposals ────────────────────────────────────────────
-  logger.log('📋 إنشاء 100 أوردر و 100 طلب...');
+  // ── 10 Orders + 10 Proposals ──────────────────────────────────────────────
+  logger.log('📋 إنشاء 10 أوردرات و10 بروبوزالز...');
 
-  // توزيع الـ statuses: 50 OPEN, 30 IN_PROGRESS, 20 CLOSED
+  // 5 OPEN, 3 IN_PROGRESS, 2 CLOSED
   const statusPool: client.OrderStatus[] = [
-    ...Array(50).fill('OPEN'),
-    ...Array(30).fill('IN_PROGRESS'),
-    ...Array(20).fill('CLOSED'),
+    ...Array(5).fill('OPEN'),
+    ...Array(3).fill('IN_PROGRESS'),
+    ...Array(2).fill('CLOSED'),
   ];
 
-  for (let i = 0; i < 100; i++) {
+  for (let i = 0; i < 10; i++) {
     const customerId = pick(customerIds);
     const status = statusPool[i];
     const subSkill = pick(allSubSkills);
+    // seed يبدأ من 100 — ثابت لكل أوردر
+    const orderSeed = 100 + i;
 
     const order = await prisma.order.create({
       data: {
@@ -477,19 +487,20 @@ async function main() {
         requiredSkills: {
           create: [{ skillId: subSkill.skillId, subSkillId: subSkill.id }],
         },
+        attachments: {
+          create: [
+            {
+              fileUrl: picsumUrl(orderSeed),
+              fileType: 'IMAGE',
+            },
+          ],
+        },
       },
     });
 
-    // ── proposal واحدة لكل أوردر (= 100 proposal) ────────────────────────
     const workerId = pick(workerIds);
-
-    // تجنب تكرار نفس الـ worker على نفس الـ order
     const proposalStatus: client.ProposalStatus =
-      status === 'OPEN'
-        ? 'PENDING'
-        : status === 'IN_PROGRESS'
-          ? 'ACCEPTED'
-          : 'ACCEPTED';
+      status === 'OPEN' ? 'PENDING' : 'ACCEPTED';
 
     const proposal = await prisma.proposal.create({
       data: {
@@ -510,14 +521,44 @@ async function main() {
     }
   }
 
+  // ── 10 Ads ────────────────────────────────────────────────────────────────
+  logger.log('📢 إنشاء 10 إعلانات...');
+
+  for (let i = 0; i < 10; i++) {
+    // seed يبدأ من 200 — مختلف عن الأوردرات
+    const adSeed = 200 + i;
+
+    await prisma.ad.create({
+      data: {
+        workerId: pick(workerIds),
+        title: pick(ORDER_TITLES),
+        description: pick(BIOS),
+        price: rand(50, 2000),
+        isActive: Math.random() > 0.2,
+        categoryId: pick(categories).id,
+        attachments: {
+          create: [
+            {
+              type: 'IMAGE',
+              url: picsumUrl(adSeed),
+            },
+          ],
+        },
+      },
+    });
+  }
+
   // ── ملخص ──────────────────────────────────────────────────────────────────
-  const [users, orders, proposals, workers, customers] = await Promise.all([
-    prisma.user.count(),
-    prisma.order.count(),
-    prisma.proposal.count(),
-    prisma.workerProfile.count(),
-    prisma.customerProfile.count(),
-  ]);
+  const [users, orders, proposals, workers, customers, ads] = await Promise.all(
+    [
+      prisma.user.count(),
+      prisma.order.count(),
+      prisma.proposal.count(),
+      prisma.workerProfile.count(),
+      prisma.customerProfile.count(),
+      prisma.ad.count(),
+    ],
+  );
 
   logger.log('\n✅ Seed اكتمل بنجاح!');
   logger.log(`   👤 Users total : ${users}`);
@@ -525,6 +566,7 @@ async function main() {
   logger.log(`   🧑 Customers   : ${customers}`);
   logger.log(`   📋 Orders      : ${orders}`);
   logger.log(`   📨 Proposals   : ${proposals}`);
+  logger.log(`   📢 Ads         : ${ads}`);
   logger.log('\n🔑 كلمة السر لأي حساب: Demo@1234');
 }
 
@@ -534,5 +576,3 @@ main()
     process.exit(1);
   })
   .finally(() => prisma.$disconnect());
-
-//npx tsx prisma/seed.ts
